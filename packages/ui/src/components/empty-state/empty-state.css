@@ -1,0 +1,80 @@
+/* EmptyState: a container query, so it also stacks in a narrow column of a
+   wide page. The art is the site's 180 pixels, as steps of the ladder. */
+.ll-empty-state {
+  box-sizing: border-box;
+  container-type: inline-size;
+  width: 100%;
+  margin: 0;
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  overflow-wrap: anywhere;
+}
+.ll-empty-state-layout {
+  --empty-state-art: calc(var(--ll-s-15) * 15);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: var(--empty-state-art) minmax(0, 1fr);
+  gap: var(--ll-s-5);
+  align-items: center;
+  padding: var(--ll-s-6);
+}
+.ll-empty-state-art {
+  color: var(--ll-accent);
+}
+.ll-empty-state-art > svg,
+.ll-empty-state-art > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ll-empty-state-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ll-s-15);
+  min-width: 0;
+}
+.ll-empty-state-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--ll-type-h3-family);
+  font-size: var(--ll-type-h3-size);
+  font-weight: var(--ll-type-h3-weight);
+  font-style: var(--ll-type-h3-style);
+  line-height: var(--ll-type-h3-line-height);
+  letter-spacing: var(--ll-type-h3-tracking);
+  text-transform: var(--ll-type-h3-case);
+  color: var(--ll-fg);
+}
+.ll-empty-state-body {
+  max-width: 50ch;
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  line-height: var(--ll-type-body-sm-line-height);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  text-transform: var(--ll-type-body-sm-case);
+  color: var(--ll-fg-dim);
+}
+.ll-empty-state-action {
+  margin-top: var(--ll-s-1);
+}
+
+@container (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-empty-state-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ll-s-3);
+    justify-items: center;
+    padding: var(--ll-s-4) var(--ll-s-3);
+    text-align: center;
+  }
+  .ll-empty-state-art {
+    width: 100%;
+    max-width: var(--empty-state-art);
+  }
+  .ll-empty-state-text {
+    align-items: center;
+  }
+}

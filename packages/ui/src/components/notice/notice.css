@@ -1,0 +1,73 @@
+/* Notice: what just happened, in one line or two. The tone colours the edge
+   and the icon; the words stay in the text colours. */
+.ll-notice {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ll-s-15) var(--ll-s-2);
+  width: 100%;
+  min-width: 0;
+  padding: var(--ll-s-2);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  border-left: 2px solid var(--ll-fg-mute);
+}
+.ll-notice--success {
+  border-left-color: var(--ll-success);
+}
+.ll-notice--warn {
+  border-left-color: var(--ll-warn);
+}
+.ll-notice--danger {
+  border-left-color: var(--ll-danger);
+}
+.ll-notice-icon {
+  display: flex;
+  flex: none;
+  color: var(--ll-fg-dim);
+}
+.ll-notice--success .ll-notice-icon {
+  color: var(--ll-success);
+}
+.ll-notice--warn .ll-notice-icon {
+  color: var(--ll-warn);
+}
+.ll-notice--danger .ll-notice-icon {
+  color: var(--ll-danger);
+}
+.ll-notice-text {
+  flex: 1 1 calc(var(--ll-s-8) * 2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-notice-title,
+.ll-notice-body {
+  margin: 0;
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  line-height: var(--ll-type-body-sm-line-height);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  color: var(--ll-fg-dim);
+}
+.ll-notice-title {
+  font-weight: var(--ll-type-button-weight);
+  color: var(--ll-fg);
+}
+.ll-notice-action {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+/* Read, not seen: the icon already shows the tone. */
+.ll-notice-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

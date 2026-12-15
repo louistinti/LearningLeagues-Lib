@@ -1,0 +1,122 @@
+/* Checkbox: the native input is the 24 pixel target; its pseudo-elements draw
+   the 16 pixel box and the tick. Both are borders, so they stay visible when
+   the system forces its own colours. */
+.ll-checkbox {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ll-s-1);
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  cursor: pointer;
+}
+.ll-checkbox-control {
+  box-sizing: border-box;
+  position: relative;
+  flex: none;
+  width: var(--ll-s-3);
+  height: var(--ll-s-3);
+  margin: 0;
+  /* The drawn box, not the target around it, sits on the left edge. */
+  margin-inline-start: calc(-1 * var(--ll-s-05));
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: inherit;
+}
+.ll-checkbox-control::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  inset: var(--ll-s-05);
+  background: var(--ll-bg);
+  border: 1px solid var(--ll-fg-mute);
+}
+.ll-checkbox-control:checked::before {
+  background: var(--ll-accent);
+  border-color: var(--ll-accent);
+}
+.ll-checkbox-control:checked::after {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: 6px;
+  left: 9px;
+  width: 6px;
+  height: 10px;
+  border: solid var(--ll-bg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.ll-checkbox:hover .ll-checkbox-control:enabled::before {
+  border-color: var(--ll-accent);
+}
+.ll-checkbox-control:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-checkbox-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-wrap: break-word;
+}
+.ll-checkbox-label {
+  color: var(--ll-fg-dim);
+  font-family: var(--ll-type-body-family);
+  font-size: var(--ll-type-body-size);
+  font-weight: var(--ll-type-body-weight);
+  font-style: var(--ll-type-body-style);
+  letter-spacing: var(--ll-type-body-tracking);
+  line-height: var(--ll-type-body-line-height);
+}
+.ll-checkbox-help {
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+}
+
+/* Row: a line of a checklist. Each row has its own frame; stacked rows, bare
+   or in list items, overlap by one line so the frames read as one. */
+.ll-checkbox--row {
+  gap: var(--ll-s-15);
+  width: auto;
+  padding: var(--ll-s-2) var(--ll-s-3);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+}
+.ll-checkbox--row + .ll-checkbox--row,
+li + li > .ll-checkbox--row {
+  margin-top: -1px;
+}
+.ll-checkbox--row:hover {
+  background: var(--ll-surface-2);
+}
+.ll-checkbox--row .ll-checkbox-control:checked ~ .ll-checkbox-text .ll-checkbox-label {
+  color: var(--ll-fg-mute);
+  text-decoration-line: line-through;
+}
+
+.ll-checkbox:has(.ll-checkbox-control:disabled) {
+  cursor: not-allowed;
+}
+.ll-checkbox--row:has(.ll-checkbox-control:disabled) {
+  background: var(--ll-surface);
+}
+.ll-checkbox-control:disabled::before {
+  border-color: var(--ll-border);
+}
+.ll-checkbox-control:disabled:checked::before {
+  background: var(--ll-fg-mute);
+  border-color: var(--ll-fg-mute);
+}
+.ll-checkbox-control:disabled ~ .ll-checkbox-text .ll-checkbox-label {
+  color: var(--ll-fg-mute);
+}

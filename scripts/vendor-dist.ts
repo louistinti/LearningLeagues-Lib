@@ -13,7 +13,9 @@ const write = args.includes("--write");
 const targetIdx = args.indexOf("--target");
 const target = targetIdx >= 0 ? args[targetIdx + 1] : undefined;
 
-const FILES = ["ll-lib.css", "ll-lib.jsx"];
+// The Markdown catalogue travels with the code, so an agent working in the
+// consuming repository reads the API of the version it actually runs.
+const FILES = ["ll-lib.css", "ll-lib.jsx", "ll-lib.md"];
 const DEST_DIR = "lib"; // inside the consuming repository
 
 if (!target) {
@@ -79,10 +81,11 @@ if (unwired.length) {
 
 for (const f of FILES) {
   const dest = join(target, DEST_DIR, f);
-  const header = `/* VENDORED from LearningLeagues-Lib @ ${sha} (dist/${f}).
+  const [open, close] = f.endsWith(".md") ? ["<!--", "-->"] : ["/*", "*/"];
+  const header = `${open} VENDORED from LearningLeagues-Lib @ ${sha} (dist/${f}).
  * GENERATED twice over: by \`pnpm dist:build\`, then pinned here by
  * \`node scripts/vendor-dist.ts --write\`. Never edit in this repository:
- * bump the pin by re-running the vendoring at a new lib commit. */\n\n`;
+ * bump the pin by re-running the vendoring at a new lib commit. ${close}\n\n`;
   const content = header + readFileSync(join("dist", f), "utf8");
   if (write) {
     mkdirSync(join(target, DEST_DIR), { recursive: true });

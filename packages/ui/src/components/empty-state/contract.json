@@ -1,0 +1,34 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "EmptyState",
+  "rfc": "EmptyState.rfc.md",
+  "variants": [],
+  "props": {
+    "title": { "type": "ReactNode", "note": "what is missing, as a short sentence" },
+    "headingLevel": {
+      "type": "2 | 3 | 4",
+      "default": "3",
+      "optional": true,
+      "note": "the rank of the title in the page; the look does not change"
+    },
+    "eyebrow": { "type": "string", "optional": true, "note": "short label above the title" },
+    "children": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "one or two sentences: why it is empty and what to do"
+    },
+    "art": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "a decorative drawing, hidden from screen readers; the library's line sigil when left out. An svg drawn in currentColor takes the accent"
+    },
+    "action": { "type": "ReactNode", "optional": true, "note": "one Button, or one link" }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A box holding a hidden drawing, then the eyebrow, a heading of the given level, the text and the action.",
+    "keyboard": "Only the action takes the focus, with its own behaviour.",
+    "decisions": "The drawing is always hidden. It is not a live region: a page that empties a list after a search announces the result itself."
+  }
+}

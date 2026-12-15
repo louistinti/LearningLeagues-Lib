@@ -1,0 +1,84 @@
+/* DescriptionList: one term and its text per row. The term column is a
+   multiple of a spacing step: 96 pixels for spec, 200 for glossary. The text
+   drops under the term when the container leaves it too little room. */
+.ll-description-list {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.ll-description-list-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  border-bottom: 1px dashed var(--ll-rule);
+}
+.ll-description-list-row:last-child {
+  border-bottom: 0;
+}
+.ll-description-list--spec > .ll-description-list-row {
+  gap: var(--ll-s-05) var(--ll-s-2);
+  padding: var(--ll-s-15) 0;
+}
+.ll-description-list--glossary > .ll-description-list-row {
+  gap: var(--ll-s-05) var(--ll-s-3);
+  padding: var(--ll-s-2) 0;
+}
+
+.ll-description-list-term,
+.ll-description-list-text {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.ll-description-list--spec .ll-description-list-term {
+  flex: 0 0 calc(var(--ll-s-6) * 2);
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: uppercase;
+}
+.ll-description-list--glossary .ll-description-list-term {
+  flex: 0 1 calc(var(--ll-s-5) * 5);
+  color: var(--ll-fg);
+  font-family: var(--ll-type-h3-family);
+  font-size: var(--ll-type-h3-size);
+  font-weight: var(--ll-type-h3-weight);
+  font-style: var(--ll-type-h3-style);
+  line-height: var(--ll-type-h3-line-height);
+  letter-spacing: var(--ll-type-h3-tracking);
+}
+
+.ll-description-list-text {
+  flex: 1 1 calc(var(--ll-s-5) * 4);
+  color: var(--ll-fg-dim);
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  line-height: var(--ll-type-body-sm-line-height);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+}
+.ll-description-list--glossary .ll-description-list-text {
+  flex-basis: calc(var(--ll-s-5) * 6);
+  font-family: var(--ll-type-body-family);
+  font-size: var(--ll-type-body-size);
+  font-weight: var(--ll-type-body-weight);
+  font-style: var(--ll-type-body-style);
+  line-height: var(--ll-type-body-line-height);
+  letter-spacing: var(--ll-type-body-tracking);
+}
+
+@media (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-description-list .ll-description-list-term,
+  .ll-description-list .ll-description-list-text {
+    flex-basis: 100%;
+  }
+}

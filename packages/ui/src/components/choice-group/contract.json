@@ -1,0 +1,82 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "ChoiceGroup",
+  "rfc": "ChoiceGroup.rfc.md",
+  "variants": ["rows", "cards"],
+  "props": {
+    "label": {
+      "type": "string",
+      "note": "the question"
+    },
+    "hideLabel": {
+      "type": "boolean",
+      "default": "false",
+      "optional": true,
+      "note": "hides the question on screen and keeps it for screen readers; for a heading that already asks it"
+    },
+    "options": {
+      "type": "{ value: string; label: ReactNode; description?: ReactNode; disabled?: boolean }[]",
+      "note": "in display order; values are unique"
+    },
+    "value": {
+      "type": "string",
+      "optional": true,
+      "note": "controlled value; pass it with onChange, and \"\" for nothing picked yet"
+    },
+    "defaultValue": {
+      "type": "string",
+      "optional": true,
+      "note": "start value when the form keeps the state; not with value"
+    },
+    "onChange": {
+      "type": "(value: string) => void",
+      "optional": true,
+      "note": "receives the value of the picked option"
+    },
+    "markers": {
+      "type": "boolean",
+      "default": "false",
+      "optional": true,
+      "note": "A, B, C before the options, for the eye only; they bind no keyboard key"
+    },
+    "name": {
+      "type": "string",
+      "optional": true,
+      "note": "form field name; generated when absent"
+    },
+    "layout": {
+      "type": "\"rows\" | \"cards\"",
+      "default": "rows",
+      "optional": true,
+      "note": "cards sit side by side, as many as fit"
+    },
+    "error": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "turns on the error state; the word Error: is written before it"
+    },
+    "help": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "a hint under the question"
+    },
+    "required": {
+      "type": "boolean",
+      "default": "false",
+      "optional": true,
+      "note": "writes (required) after the question"
+    },
+    "id": {
+      "type": "string",
+      "optional": true,
+      "note": "id of the group, for a link from an error summary"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A fieldset with role radiogroup, named by its legend, around native radios. Each radio is named by its label; a description describes it. An error sets aria-invalid on the group and describes it. The error sits in a live region that is always in the page.",
+    "keyboard": "Tab enters the group on the picked option, or the first one. The arrows move and pick, Space picks. All native.",
+    "decisions": "The radio covers its whole option, so the option is the target and carries the focus ring. Picked shows a filled diamond and the 2 pixel bar, hovered a raised surface without accent, focused the ring: three different looks. All marks are borders, visible in Windows high contrast. Markers are hidden from screen readers."
+  }
+}

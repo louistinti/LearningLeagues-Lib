@@ -1,0 +1,58 @@
+/* Badge: a static mono label in a 1px box. The capitals are CSS, so screen
+   readers get the author's casing. */
+.ll-badge {
+  box-sizing: border-box;
+  display: inline-block;
+  /* Never stretched by a grid or a flex row. */
+  width: fit-content;
+  height: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--ll-s-05) var(--ll-s-125);
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ll-fg-dim);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: uppercase;
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+.ll-badge--neutral {
+  border-color: var(--ll-border);
+}
+.ll-badge--accent {
+  color: var(--ll-accent);
+}
+.ll-badge--success {
+  color: var(--ll-success);
+}
+.ll-badge--danger {
+  color: var(--ll-danger);
+}
+.ll-badge--warn {
+  color: var(--ll-warn);
+}
+
+/* Soft keeps a transparent border so both variants have the same size. */
+.ll-badge--soft {
+  border-color: transparent;
+  background: var(--ll-surface-2);
+}
+/* Accent keeps surface-2: accent-soft is gold whatever the accent of the page. */
+.ll-badge--soft.ll-badge--warn {
+  background: var(--ll-accent-soft);
+}
+.ll-badge--soft.ll-badge--success {
+  background: var(--ll-success-soft);
+}
+.ll-badge--soft.ll-badge--danger {
+  background: var(--ll-danger-soft);
+}

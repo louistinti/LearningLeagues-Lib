@@ -1,0 +1,38 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "DataTable",
+  "rfc": "DataTable.rfc.md",
+  "variants": [],
+  "props": {
+    "caption": {
+      "type": "string",
+      "note": "the name of the table, shown in the line above it and read by screen readers"
+    },
+    "hideCaption": {
+      "type": "boolean",
+      "default": "false",
+      "optional": true,
+      "note": "hides the caption from the eye only, when a title just above says the same"
+    },
+    "columns": {
+      "type": "{ key: string; label: ReactNode; align?: \"start\" | \"end\"; mono?: boolean; rowHeader?: boolean }[]",
+      "note": "in display order. key reads the cell from row.cells. align \"end\" for numbers. mono for codes, ranks and numbers, which then never wrap. rowHeader on the one column that names the row"
+    },
+    "rows": {
+      "type": "{ id: string; cells: Record<string, ReactNode>; highlight?: boolean }[]",
+      "note": "already sorted. id is unique. cells is keyed by column key; a missing key leaves an empty cell. highlight marks the reader's own row and writes \"· You\" after its name"
+    },
+    "note": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "a short text at the right of the caption line, such as the number of players"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A native table with a caption, th scope=\"col\" headers and, for the rowHeader column, th scope=\"row\". The caption line above the table is a copy hidden from screen readers, so the name is read once.",
+    "keyboard": "Nothing to do while the table fits. When it is wider than its frame, the frame becomes a tab stop and the arrow keys scroll it.",
+    "decisions": "The frame is measured: it gets role region, the caption as its name and tabindex 0 only while it overflows, so a table that fits adds no useless stop and no landmark. On the server it is never focusable. A highlighted row is said in words: the component writes \"· You\" after the row header, or in the first cell when no column is a row header. A mark on the right edge shows that the table goes on, until its last column is in view."
+  }
+}

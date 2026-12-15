@@ -1,0 +1,3046 @@
+{
+  "$generated": "pnpm catalog:build (scripts/generate-catalog.ts). Do not edit.",
+  "rules": [
+    "Render a library component whenever one covers the need. Never rebuild its markup or its CSS in the product.",
+    "If no component covers the need, say so and compose existing ones inside product layout. Never fork a component or target its `ll-*` classes from product CSS.",
+    "Every colour, space, font and layer comes from a `--ll-*` token. Never write a hex colour or a pixel size that a token already holds.",
+    "The library ships no margin: the product places components with its own layout elements and the `--ll-s-*` ladder.",
+    "One dark palette, no light mode. The accent changes with `data-accent` (ambre, bleu, rouge, violet, jade) or `data-role` (top, jungle, mid, adc, support) on any element; its subtree follows.",
+    "Square corners everywhere: no border-radius, no drop shadow, no gradient.",
+    "Visible copy never uses an em dash. Use a period or a colon.",
+    "Uppercase labels are CSS: write the source text in normal case so screen readers read words."
+  ],
+  "components": [
+    {
+      "name": "ArrowLink",
+      "category": "navigation",
+      "status": "draft",
+      "description": "A small mono link in the accent colour, with an arrow. It can point back, or open another site in a new tab.",
+      "useWhen": "A quiet link to the next thing to read, at the foot of a card or a section. For the main action of a page, use Button.",
+      "renders": [
+        "Icon"
+      ],
+      "props": {
+        "href": {
+          "type": "string",
+          "note": "where the link goes"
+        },
+        "children": {
+          "type": "ReactNode",
+          "note": "the words of the link, without an arrow"
+        },
+        "direction": {
+          "type": "\"forward\" | \"back\"",
+          "default": "forward",
+          "optional": true,
+          "note": "back puts a left arrow before the words; ignored with external"
+        },
+        "external": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "opens a new tab, shows the external icon and says so to screen readers"
+        },
+        "onClick": {
+          "type": "(e: MouseEvent) => void",
+          "optional": true
+        }
+      },
+      "examples": [
+        {
+          "label": "Foot of a card",
+          "code": "<ArrowLink href=\"Support.html\">Full profile</ArrowLink>"
+        },
+        {
+          "label": "Back",
+          "code": "<ArrowLink href=\"Glossary.html\" direction=\"back\">Back to the glossary</ArrowLink>"
+        },
+        {
+          "label": "Another site",
+          "code": "<ArrowLink href=\"https://www.leagueoflegends.com/en-us/news/tags/patch-notes/\" external={true}>Official patch notes</ArrowLink>"
+        }
+      ],
+      "do": [
+        "Use external for every link that leaves the site.",
+        "Let the card or the section place it and draw any rule above it."
+      ],
+      "dont": [
+        "Don't type an arrow in the text: the component draws it.",
+        "Don't use it inside a sentence: write a plain link."
+      ],
+      "keyboard": "Tab reaches it, Enter follows it. All native."
+    },
+    {
+      "name": "Badge",
+      "category": "data-display",
+      "status": "draft",
+      "description": "A one or two word label in mono capitals, outlined or on a soft fill, in five tones. It is static: it never filters, opens or removes anything.",
+      "useWhen": "A short fact attached to something: a difficulty, a result, a region, a patch. For a rank use TierBadge, for a label above a title use Eyebrow, for something to click use Button.",
+      "renders": [],
+      "props": {
+        "children": {
+          "type": "ReactNode",
+          "note": "one or two words, in normal case"
+        },
+        "tone": {
+          "type": "\"neutral\" | \"accent\" | \"success\" | \"danger\" | \"warn\"",
+          "default": "neutral",
+          "optional": true,
+          "note": "the colour of the text; accent follows the page accent, warn is always amber"
+        },
+        "variant": {
+          "type": "\"outline\" | \"soft\"",
+          "default": "outline",
+          "optional": true,
+          "note": "a 1px border, or a tinted fill without a visible border; both have the same size"
+        }
+      },
+      "examples": [
+        {
+          "label": "Accent",
+          "code": "<Badge tone=\"accent\">EUW</Badge>"
+        },
+        {
+          "label": "Neutral",
+          "code": "<Badge>Patch 26.X</Badge>"
+        },
+        {
+          "label": "Success, soft",
+          "code": "<Badge tone=\"success\" variant=\"soft\">Win</Badge>"
+        },
+        {
+          "label": "Danger, soft",
+          "code": "<Badge tone=\"danger\" variant=\"soft\">Loss</Badge>"
+        }
+      ],
+      "do": [
+        "Keep it to one or two words, written in normal case: the capitals are CSS.",
+        "Use success for easy or won, danger for hard or lost, warn for take care, accent for the one to notice.",
+        "Pick one variant per group of badges."
+      ],
+      "dont": [
+        "Don't make it clickable or use it as a filter.",
+        "Don't put a sentence in it.",
+        "Don't use an outline danger badge in the highlighted row of a DataTable: the contrast is too low there."
+      ],
+      "keyboard": "Nothing to do: a badge is never focusable."
+    },
+    {
+      "name": "BarChart",
+      "category": "data-display",
+      "status": "draft",
+      "description": "Vertical accent bars over dashed gridlines, with each value printed above its bar. It fills the width it is given and starts at zero.",
+      "useWhen": "One value for each of two to eight categories, to compare their size: KDA per role, games per day of the week. For a value over time use LineChart, for a ranking with long names use RankedList.",
+      "renders": [],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "names the chart for screen readers; it is not shown, so put a title above"
+        },
+        "data": {
+          "type": "{ label: string; value: number }[]",
+          "note": "two to eight bars, in display order. A negative or non-finite value draws no bar and its number is still printed. An empty list shows \"No data\""
+        },
+        "max": {
+          "type": "number",
+          "optional": true,
+          "note": "the top of the scale, cut in four; a higher value fills the whole height. Without it, the top is the next round number. 0 or less is ignored"
+        },
+        "format": {
+          "type": "(n: number) => string",
+          "optional": true,
+          "default": "up to 2 decimals, commas for thousands",
+          "note": "writes the printed values and the axis; keep it short and without the unit"
+        },
+        "unit": {
+          "type": "string",
+          "optional": true,
+          "note": "\"%\", \"LP\": shown once above the axis, read after each value"
+        }
+      },
+      "examples": [
+        {
+          "label": "KDA per role",
+          "code": "<BarChart label=\"KDA per role\" unit=\"KDA\" data={[{\"label\":\"Top\",\"value\":1.8},{\"label\":\"Jng\",\"value\":2.5},{\"label\":\"Mid\",\"value\":2.1},{\"label\":\"Adc\",\"value\":3.1},{\"label\":\"Sup\",\"value\":3.7}]} />"
+        },
+        {
+          "label": "Percentages, out of 100",
+          "code": "<BarChart label=\"Win rate per patch\" unit=\"%\" max={100} data={[{\"label\":\"26.1\",\"value\":48},{\"label\":\"26.2\",\"value\":52},{\"label\":\"26.3\",\"value\":0},{\"label\":\"26.4\",\"value\":61}]} />"
+        },
+        {
+          "label": "Nothing to show yet",
+          "code": "<BarChart label=\"Games per day\" data={[]} />"
+        }
+      ],
+      "do": [
+        "Keep labels to three or four letters when there are more than four bars.",
+        "Put the unit in unit: it is shown once above the axis and read after each value.",
+        "Set max when the scale has a known end, such as 100 for a percentage."
+      ],
+      "dont": [
+        "Don't pass negative values: they are drawn as an empty bar, with the number still printed.",
+        "Don't go over eight bars: the values collide on a phone.",
+        "Don't repeat the numbers in a table below: the chart already prints them."
+      ],
+      "keyboard": "Nothing to do: nothing is focusable and nothing is hidden behind a hover."
+    },
+    {
+      "name": "Breadcrumb",
+      "category": "navigation",
+      "status": "draft",
+      "description": "The path from the home page to the current one. Every step but the last is a link; the last one is the page you are on.",
+      "useWhen": "Where the page sits in the site, above its title. For moving through the sections of one page, use Toc.",
+      "renders": [
+        "Icon"
+      ],
+      "props": {
+        "items": {
+          "type": "{ label: ReactNode; href?: string }[]",
+          "note": "from the home page to the current page; the last one is never a link"
+        },
+        "label": {
+          "type": "string",
+          "default": "Breadcrumb",
+          "optional": true,
+          "note": "name of the navigation region, read by screen readers"
+        }
+      },
+      "examples": [
+        {
+          "label": "Role guide",
+          "code": "<Breadcrumb items={[{\"label\":\"Home\",\"href\":\"index.html\"},{\"label\":\"Roles\",\"href\":\"index.html#roles\"},{\"label\":\"Support\"}]} />"
+        },
+        {
+          "label": "A step without a page of its own",
+          "code": "<Breadcrumb label=\"You are here\" items={[{\"label\":\"Home\",\"href\":\"index.html\"},{\"label\":\"Macro\"},{\"label\":\"Wave management\",\"href\":\"Waves.html\"},{\"label\":\"How to freeze a lane when the enemy jungler is near\"}]} />"
+        }
+      ],
+      "do": [
+        "Start with Home.",
+        "Use the same words as the titles of the pages."
+      ],
+      "dont": [
+        "Don't use it on the home page.",
+        "Don't add a separator in the labels: the component draws it."
+      ],
+      "keyboard": "Tab reaches each link, Enter follows it. All native. The current page is not focusable."
+    },
+    {
+      "name": "Button",
+      "category": "action",
+      "status": "stable",
+      "description": "Action trigger: accent-filled primary with corner brackets, outlined secondary. Renders a native <a> when href is set (all measured site usages navigate), a native <button> otherwise.",
+      "useWhen": "A click that does something or leads somewhere important: start, submit, open a page. One primary per view.",
+      "renders": [],
+      "props": {
+        "variant": {
+          "type": "\"primary\" | \"secondary\"",
+          "default": "primary",
+          "optional": true
+        },
+        "href": {
+          "type": "string",
+          "optional": true,
+          "note": "renders a native <a> with identical chrome; type is then ignored"
+        },
+        "type": {
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "default": "button",
+          "note": "button rendering only",
+          "optional": true
+        },
+        "current": {
+          "type": "boolean",
+          "default": "false",
+          "note": "emits aria-current=\"page\" on either rendering; secondary shows the filled state, primary only the attribute (RFC §5)",
+          "optional": true
+        },
+        "onClick": {
+          "type": "(e: MouseEvent) => void",
+          "optional": true
+        }
+      },
+      "examples": [
+        {
+          "label": "Primary action",
+          "code": "<Button variant=\"primary\">Start a league</Button>"
+        },
+        {
+          "label": "Secondary action",
+          "code": "<Button variant=\"secondary\">View the rules</Button>"
+        },
+        {
+          "label": "Link rendering (href set)",
+          "code": "<Button variant=\"primary\" href=\"#\">Open the guide</Button>"
+        },
+        {
+          "label": "Current: you are here (secondary, href)",
+          "code": "<Button variant=\"secondary\" href=\"#\" current={true}>Role quiz</Button>"
+        }
+      ],
+      "do": [
+        "Write the label in sentence case: the uppercase is CSS.",
+        "Use href when the action navigates; type only applies to the <button> rendering.",
+        "Put inline SVG glyphs inside children: the site's Explore-arrow pattern (RFC §3.2).",
+        "Set current on the one Button that leads to the page being viewed: the site's nav CTA on the Quiz page."
+      ],
+      "dont": [
+        "Don't fake a disabled state product-side: disabled is arbitrated out of v1 and returns via RFC (§7, 2026-08-14).",
+        "Don't wrap Button in an <a>: use the href prop instead.",
+        "Don't use secondary for the view's main call-to-action.",
+        "Don't use current as a toggle or a selection: that is aria-pressed, not aria-current."
+      ],
+      "keyboard": "Native activation, no custom key handling; focus ring only on :focus-visible: 2px accent outline, 3px offset, both variants."
+    },
+    {
+      "name": "Callout",
+      "category": "feedback",
+      "status": "stable",
+      "description": "An emphasised aside inside a guide section: a typed tag (Key concept / Pro tip / Trap: a decorative glyph and a mono label in the live accent), an optional serif title, a body of rich inline content. Not interactive.",
+      "useWhen": "One takeaway set apart from the prose: a key concept, a pro tip or a trap to avoid.",
+      "renders": [],
+      "props": {
+        "type": {
+          "type": "\"key\" | \"pro\" | \"trap\"",
+          "note": "required, no fallback (RFC §7 Q5); selects the tag label and glyph"
+        },
+        "title": {
+          "type": "string",
+          "optional": true,
+          "note": "optional serif title; absent → no <h3> is rendered"
+        },
+        "children": {
+          "type": "ReactNode",
+          "note": "the body: rich inline content (bold, glossary terms)"
+        }
+      },
+      "examples": [
+        {
+          "label": "Key concept",
+          "code": "<Callout type=\"key\" title=\"Shove, then leave\">Fast-push the wave with your abilities, then roam while the enemy is stuck last-hitting under their tower.</Callout>"
+        },
+        {
+          "label": "Pro tip",
+          "code": "<Callout type=\"pro\" title=\"Priority is permission\">Only roam when the enemy must choose between following you and losing CS.</Callout>"
+        },
+        {
+          "label": "Trap",
+          "code": "<Callout type=\"trap\" title=\"Don't roam into nothing\">A roam that gets no kill, no tower and no vision is just lost farm and a missed wave.</Callout>"
+        },
+        {
+          "label": "No title",
+          "code": "<Callout type=\"pro\">Title is optional: without it the tag leads straight into the body.</Callout>"
+        }
+      ],
+      "do": [
+        "Put one Key concept per section, first in the grid.",
+        "Write the title as a short sentence; the tag already says the type.",
+        "Keep the body to two or three sentences; bold the one phrase to remember."
+      ],
+      "dont": [
+        "Don't use a Callout outside a guide section: it is not a generic card.",
+        "Don't write the title in capitals; the tag is the only uppercase element.",
+        "Don't make the body a bare link or a list: that is another component."
+      ],
+      "keyboard": "Nothing to do: no interactive element inside the component. Interactive children (glossary terms) keep their own semantics, product-side."
+    },
+    {
+      "name": "Card",
+      "category": "layout",
+      "status": "draft",
+      "description": "The library's framed surface. Every part is optional: media on top, an eyebrow, a title, a small note at the top right, a body and a footer. With an address the whole card is a link named by its title.",
+      "useWhen": "A framed block for one thing: a lesson, a role, a skill, a champion, a panel. For a tip or a warning inside an article use Callout, for a mistake with its fix use ErrorCard, for a screen with nothing to show use EmptyState.",
+      "renders": [
+        "Eyebrow"
+      ],
+      "props": {
+        "children": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "the body, in small body text"
+        },
+        "title": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "the heading; required with href or onClick, because it names the link"
+        },
+        "headingLevel": {
+          "type": "2 | 3 | 4",
+          "default": "3",
+          "optional": true,
+          "note": "the rank of the title in the page; the look does not change"
+        },
+        "eyebrow": {
+          "type": "string",
+          "optional": true,
+          "note": "short category above the title, rendered by Eyebrow outside the heading"
+        },
+        "meta": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "a short fact at the top right, such as 12 min"
+        },
+        "media": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "an image or a drawing across the full width, above everything; give a decorative image an empty alt"
+        },
+        "footer": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "text or controls under a dashed rule, pinned to the bottom of the card; its links and buttons stay clickable on a clickable card"
+        },
+        "corners": {
+          "type": "\"none\" | \"pair\" | \"all\"",
+          "default": "none",
+          "optional": true,
+          "note": "accent brackets: pair marks the top left and bottom right corners, all marks the four"
+        },
+        "rail": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "a 2 pixel accent line on the left edge"
+        },
+        "href": {
+          "type": "string",
+          "optional": true,
+          "note": "makes the whole card a link, carried by the title"
+        },
+        "onClick": {
+          "type": "(e: MouseEvent) => void",
+          "optional": true,
+          "note": "without href the title is a button and the whole card presses it"
+        },
+        "current": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "marks the card of the page or item being viewed: four corners, accent border and aria-current"
+        }
+      },
+      "examples": [
+        {
+          "label": "Lesson card, the whole card is a link",
+          "code": "<Card eyebrow=\"Vision\" meta=\"18 min\" title=\"Place your first wards\" corners=\"pair\" href=\"#\" footer=\"Iron to Gold\">When to place, when to wait, when to cancel. Four spots that change your game.</Card>"
+        },
+        {
+          "label": "Champion card, with media",
+          "code": "<Card\n  media={<img src=\"assets/leona.jpg\" alt=\"\" />}\n  eyebrow=\"Engage\"\n  meta=\"Easy\"\n  title=\"Leona\"\n  footer=\"Full profile soon\"\n>\n  Point-and-click engage. She teaches you when a fight is worth starting.\n</Card>"
+        },
+        {
+          "label": "Exercise, with the rail",
+          "code": "<Card rail={true} title=\"Ten minutes of last hits\" headingLevel={4}>Practice tool, no items, no abilities. Aim for 80 minions by minute ten.</Card>"
+        },
+        {
+          "label": "Where the reader is",
+          "code": "<Card title=\"Jungle\" href=\"#\" current={true} meta=\"Guide 2 of 5\">You set the pace of the map.</Card>"
+        }
+      ],
+      "do": [
+        "Set headingLevel to fit the page: 3 under a section title.",
+        "Use corners for the cards that matter most on the page, none for quiet panels.",
+        "Use the rail for an exercise inside an article.",
+        "Pass onClick without href when the card opens something on the same page, such as a Dialog."
+      ],
+      "dont": [
+        "Don't wrap a Card in a link or a button: pass href or onClick.",
+        "Don't put a card inside a card.",
+        "Don't repeat the title's destination as a second link in the footer.",
+        "Don't put a link inside the title of a clickable card."
+      ],
+      "keyboard": "Tab reaches the title, then the controls of the body and the footer. Enter opens the link, Enter or Space presses the button. The focus ring goes around the whole card."
+    },
+    {
+      "name": "Checkbox",
+      "category": "input",
+      "status": "draft",
+      "description": "A native checkbox with its label. The row variant is the checklist line of the role guides: full width, and struck through once done.",
+      "useWhen": "A yes or no that is submitted with a form, several answers to one question, or a line to tick off a checklist (variant row). For a setting that applies at once, use Switch. For one answer among several, use ChoiceGroup.",
+      "renders": [],
+      "props": {
+        "label": {
+          "type": "ReactNode",
+          "note": "the statement that is true when the box is ticked"
+        },
+        "checked": {
+          "type": "boolean",
+          "optional": true,
+          "note": "controlled state; pass it with onChange"
+        },
+        "defaultChecked": {
+          "type": "boolean",
+          "optional": true,
+          "note": "start state when the form keeps it; not with checked"
+        },
+        "onChange": {
+          "type": "(checked: boolean) => void",
+          "optional": true,
+          "note": "receives the new state, not the event"
+        },
+        "help": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "a second line under the label"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true
+        },
+        "name": {
+          "type": "string",
+          "optional": true,
+          "note": "form field name"
+        },
+        "value": {
+          "type": "string",
+          "default": "on",
+          "optional": true,
+          "note": "what the form sends when the box is ticked"
+        },
+        "id": {
+          "type": "string",
+          "optional": true,
+          "note": "id of the input; generated when absent"
+        },
+        "variant": {
+          "type": "\"plain\" | \"row\"",
+          "default": "plain",
+          "optional": true,
+          "note": "plain is as wide as its text; row is a full-width checklist line, struck through when ticked"
+        }
+      },
+      "examples": [
+        {
+          "label": "Checklist row, done",
+          "code": "<Checkbox variant=\"row\" label=\"I place a control ward every time I recall.\" defaultChecked={true} />"
+        },
+        {
+          "label": "Checklist row, controlled",
+          "code": "const [done, setDone] = React.useState(false);\n\n<Checkbox\n  variant=\"row\"\n  label=\"I track the enemy jungler for the first four minutes.\"\n  checked={done}\n  onChange={setDone}\n/>"
+        },
+        {
+          "label": "In a form, with help",
+          "code": "<Checkbox label=\"Send me the weekly recap\" help=\"One email every Monday. You can stop it at any time.\" name=\"recap\" value=\"weekly\" defaultChecked={true} />"
+        },
+        {
+          "label": "Disabled",
+          "code": "<Checkbox label=\"Share my progress with my team\" disabled={true} />"
+        }
+      ],
+      "do": [
+        "Stack rows in a list with no gap: their frames join into one.",
+        "Give several boxes of one question a fieldset with a legend."
+      ],
+      "dont": [
+        "Don't apply a setting as soon as it is ticked: use Switch for that.",
+        "Don't put a link in the label of a row: the whole line is already the target."
+      ],
+      "keyboard": "Tab reaches it, Space toggles it. All native."
+    },
+    {
+      "name": "ChoiceGroup",
+      "category": "input",
+      "status": "draft",
+      "description": "A question with one answer. Each option is a full-width row, or a card when the labels are short and the choice matters.",
+      "useWhen": "One answer among two to six, all visible: a quiz question, a short preference. With a longer list, use SelectField. If several answers can be true, use Checkbox for each.",
+      "renders": [],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "the question"
+        },
+        "hideLabel": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "hides the question on screen and keeps it for screen readers; for a heading that already asks it"
+        },
+        "options": {
+          "type": "{ value: string; label: ReactNode; description?: ReactNode; disabled?: boolean }[]",
+          "note": "in display order; values are unique"
+        },
+        "value": {
+          "type": "string",
+          "optional": true,
+          "note": "controlled value; pass it with onChange, and \"\" for nothing picked yet"
+        },
+        "defaultValue": {
+          "type": "string",
+          "optional": true,
+          "note": "start value when the form keeps the state; not with value"
+        },
+        "onChange": {
+          "type": "(value: string) => void",
+          "optional": true,
+          "note": "receives the value of the picked option"
+        },
+        "markers": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "A, B, C before the options, for the eye only; they bind no keyboard key"
+        },
+        "name": {
+          "type": "string",
+          "optional": true,
+          "note": "form field name; generated when absent"
+        },
+        "layout": {
+          "type": "\"rows\" | \"cards\"",
+          "default": "rows",
+          "optional": true,
+          "note": "cards sit side by side, as many as fit"
+        },
+        "error": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "turns on the error state; the word Error: is written before it"
+        },
+        "help": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "a hint under the question"
+        },
+        "required": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "writes (required) after the question"
+        },
+        "id": {
+          "type": "string",
+          "optional": true,
+          "note": "id of the group, for a link from an error summary"
+        }
+      },
+      "examples": [
+        {
+          "label": "Quiz question, controlled",
+          "code": "const [answer, setAnswer] = React.useState(\"\");\n\n<ChoiceGroup\n  label=\"Your lane is pushed. What do you do?\"\n  markers\n  value={answer}\n  options={[\n    { value: \"recall\", label: \"Recall at once, whatever my gold.\" },\n    { value: \"ward\", label: \"Ward the river, then look at the map.\" },\n    { value: \"trade\", label: \"Stay and trade under their tower.\" },\n  ]}\n  onChange={setAnswer}\n/>"
+        },
+        {
+          "label": "Cards with a description",
+          "code": "<ChoiceGroup label=\"How do you want to learn?\" layout=\"cards\" name=\"path\" defaultValue=\"basics\" options={[{\"value\":\"basics\",\"label\":\"Start with the basics\",\"description\":\"Waves, vision and trades, in order.\"},{\"value\":\"role\",\"label\":\"Go straight to my role\",\"description\":\"The guide of one lane, from draft to late game.\"}]} />"
+        },
+        {
+          "label": "In error, one option closed",
+          "code": "<ChoiceGroup label=\"Pick a format\" name=\"format\" error=\"Pick a format to continue.\" options={[{\"value\":\"solo\",\"label\":\"Solo queue\"},{\"value\":\"flex\",\"label\":\"Flex queue\"},{\"value\":\"clash\",\"label\":\"Clash\",\"description\":\"Opens on the next tournament weekend.\",\"disabled\":true}]} />"
+        }
+      ],
+      "do": [
+        "Use hideLabel when a heading right above already asks the question. Keep label anyway: screen readers need it.",
+        "Use markers when the text around refers to answer A or B.",
+        "For a controlled group with nothing picked yet, pass value=\"\"."
+      ],
+      "dont": [
+        "Don't use cards for long sentences: rows read faster.",
+        "Don't put links or buttons in an option: the whole option is the target."
+      ],
+      "keyboard": "Tab enters the group on the picked option, or the first one. The arrows move and pick, Space picks. All native."
+    },
+    {
+      "name": "DataTable",
+      "category": "data-display",
+      "status": "draft",
+      "description": "A framed table with mono headers and dashed rows. It can highlight the reader's own row, and it scrolls sideways inside its frame when it is too wide. It does not sort.",
+      "useWhen": "Rows that share the same columns, to compare or look up: a ladder, matchups, match history. For one name and one text per row use DescriptionList, for a ranking with bars use RankedList.",
+      "renders": [
+        "Icon"
+      ],
+      "props": {
+        "caption": {
+          "type": "string",
+          "note": "the name of the table, shown in the line above it and read by screen readers"
+        },
+        "hideCaption": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "hides the caption from the eye only, when a title just above says the same"
+        },
+        "columns": {
+          "type": "{ key: string; label: ReactNode; align?: \"start\" | \"end\"; mono?: boolean; rowHeader?: boolean }[]",
+          "note": "in display order. key reads the cell from row.cells. align \"end\" for numbers. mono for codes, ranks and numbers, which then never wrap. rowHeader on the one column that names the row"
+        },
+        "rows": {
+          "type": "{ id: string; cells: Record<string, ReactNode>; highlight?: boolean }[]",
+          "note": "already sorted. id is unique. cells is keyed by column key; a missing key leaves an empty cell. highlight marks the reader's own row and writes \"· You\" after its name"
+        },
+        "note": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "a short text at the right of the caption line, such as the number of players"
+        }
+      },
+      "examples": [
+        {
+          "label": "A ladder, with the reader's own row",
+          "code": "<DataTable caption=\"Weekly, cohort 14\" note=\"2,418 players\" columns={[{\"key\":\"rank\",\"label\":\"#\",\"mono\":true},{\"key\":\"player\",\"label\":\"Player\",\"rowHeader\":true},{\"key\":\"tier\",\"label\":\"Tier\",\"mono\":true},{\"key\":\"lp\",\"label\":\"LP\",\"mono\":true,\"align\":\"end\"},{\"key\":\"change\",\"label\":\"24h\",\"mono\":true,\"align\":\"end\"}]} rows={[{\"id\":\"wardingshogun\",\"cells\":{\"rank\":\"04\",\"player\":\"WardingShogun\",\"tier\":\"Platinum I\",\"lp\":198,\"change\":\"+22\"}},{\"id\":\"lumi\",\"highlight\":true,\"cells\":{\"rank\":\"05\",\"player\":\"Lumi\",\"tier\":\"Platinum II\",\"lp\":162,\"change\":\"+18\"}},{\"id\":\"bluepillbot\",\"cells\":{\"rank\":\"06\",\"player\":\"BluePillBot\",\"tier\":\"Platinum II\",\"lp\":154,\"change\":\"-10\"}}]} />"
+        },
+        {
+          "label": "Sentences in the cells",
+          "code": "<DataTable\n  caption=\"Support matchups\"\n  hideCaption\n  columns={[\n    { key: \"champion\", label: \"Matchup\", rowHeader: true },\n    { key: \"level\", label: \"Difficulty\", mono: true },\n    { key: \"win\", label: \"You win if\" },\n    { key: \"lose\", label: \"You lose if\" },\n  ]}\n  rows={[\n    {\n      id: \"blitzcrank\",\n      cells: {\n        champion: \"Blitzcrank\",\n        level: \"Hard\",\n        win: <strong>You stay behind your minions</strong>,\n        lose: \"You walk up before his hook is down\",\n      },\n    },\n    {\n      id: \"soraka\",\n      cells: {\n        champion: \"Soraka\",\n        level: \"Easy\",\n        win: <strong>You force short trades at level 2</strong>,\n        lose: \"You let her heal for ten minutes\",\n      },\n    },\n  ]}\n/>"
+        }
+      ],
+      "do": [
+        "Align numbers to the end and set mono on them.",
+        "Give the rows in the order you want: the table does not sort.",
+        "Keep the caption even when a title is above: hide it with hideCaption."
+      ],
+      "dont": [
+        "Don't use it to lay out a page.",
+        "Don't put red text in the highlighted row: the contrast is too low on that fill.",
+        "Don't add your own scrolling box around it."
+      ],
+      "keyboard": "Nothing to do while the table fits. When it is wider than its frame, the frame becomes a tab stop and the arrow keys scroll it."
+    },
+    {
+      "name": "DescriptionList",
+      "category": "data-display",
+      "status": "draft",
+      "description": "Rows of a term and its description, separated by dashed lines. Spec has a narrow mono term for settings, glossary a wide serif term for definitions. The two stack on phones.",
+      "useWhen": "Pairs of a name and its text: a rune page, a build path, glossary entries. For several values per line use DataTable, for one key figure use Stat.",
+      "renders": [],
+      "props": {
+        "items": {
+          "type": "{ term: ReactNode; description: ReactNode }[]",
+          "note": "one row each, in display order"
+        },
+        "variant": {
+          "type": "\"spec\" | \"glossary\"",
+          "default": "spec",
+          "optional": true,
+          "note": "spec is a 96 pixel mono term in capitals with small text, glossary a 200 pixel serif term with body text"
+        }
+      },
+      "examples": [
+        {
+          "label": "Spec: a build",
+          "code": "<DescriptionList items={[{\"term\":\"Starter\",\"description\":\"World Atlas, two Health Potions\"},{\"term\":\"First back\",\"description\":\"Boots and a Control Ward\"},{\"term\":\"Core\",\"description\":\"Moonstone Renewer, then Redemption\"},{\"term\":\"Situational\",\"description\":\"Mikael's Blessing against heavy crowd control\"}]} />"
+        },
+        {
+          "label": "Glossary: definitions",
+          "code": "<DescriptionList variant=\"glossary\" items={[{\"term\":\"Freeze\",\"description\":\"Keeping the minion wave in front of your tower, so your opponent must walk into danger to farm.\"},{\"term\":\"Roam\",\"description\":\"Leaving your lane for a short time to create an advantage somewhere else.\"},{\"term\":\"Wave management\",\"description\":\"Deciding where the minions meet, and when they reach a tower.\"}]} />"
+        }
+      ],
+      "do": [
+        "Use spec inside a card or a narrow column, glossary at the full width of the page.",
+        "Write terms in normal case: the capitals of spec are CSS."
+      ],
+      "dont": [
+        "Don't use it for steps in order.",
+        "Don't use it to lay out a form."
+      ],
+      "keyboard": "Nothing to do: nothing is focusable unless the caller passes a link."
+    },
+    {
+      "name": "Dialog",
+      "category": "layout",
+      "status": "draft",
+      "description": "A modal window, or a panel docked to the right edge. It takes the focus, keeps it, and gives it back on close. The page behind cannot be scrolled or reached.",
+      "useWhen": "Something that needs the reader's whole attention before they go back to the page: a detail view, a confirmation, a short form. For content that can stay in the page use Card, for one term use Gloss.",
+      "renders": [
+        "Eyebrow",
+        "IconButton"
+      ],
+      "props": {
+        "open": {
+          "type": "boolean",
+          "note": "renders nothing when false; modal when true"
+        },
+        "onClose": {
+          "type": "() => void",
+          "note": "called by Escape, the close button and a press on the backdrop; must set open to false"
+        },
+        "title": {
+          "type": "ReactNode",
+          "note": "the h2 at the top, which names the dialog"
+        },
+        "children": {
+          "type": "ReactNode",
+          "note": "the body; it scrolls when it is too tall"
+        },
+        "footer": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "the actions, always visible; put the Buttons side by side in a fragment"
+        },
+        "placement": {
+          "type": "\"center\" | \"side\"",
+          "default": "center",
+          "optional": true,
+          "note": "a centred window up to 640 pixels wide, or a full-height panel of 360 pixels on the right"
+        },
+        "closeLabel": {
+          "type": "string",
+          "default": "Close",
+          "optional": true,
+          "note": "the name of the close button, to translate"
+        },
+        "eyebrow": {
+          "type": "string",
+          "optional": true,
+          "note": "short category above the title"
+        }
+      },
+      "examples": [
+        {
+          "label": "Window with actions",
+          "code": "const [asking, setAsking] = React.useState(false);\n\n<Button variant=\"secondary\" onClick={() => setAsking(true)}>Retake the quiz</Button>\n<Dialog\n  open={asking}\n  onClose={() => setAsking(false)}\n  eyebrow=\"Role quiz\"\n  title=\"Start again?\"\n  footer={\n    <>\n      <Button variant=\"secondary\" onClick={() => setAsking(false)}>Keep my answers</Button>\n      <Button onClick={() => setAsking(false)}>Start again</Button>\n    </>\n  }\n>\n  Your seven answers will be erased. The last result stays in your history.\n</Dialog>"
+        },
+        {
+          "label": "Side panel",
+          "code": "const [open, setOpen] = React.useState(false);\n\n<Button variant=\"secondary\" onClick={() => setOpen(true)}>Read about wave control</Button>\n<Dialog\n  open={open}\n  onClose={() => setOpen(false)}\n  placement=\"side\"\n  eyebrow=\"Primary skill\"\n  title=\"Wave control\"\n>\n  Decide where the minions meet, and you decide who gets to leave the lane.\n</Dialog>"
+        }
+      ],
+      "do": [
+        "Use center for a choice or a detail view, side for details that follow a selection in the page.",
+        "Put the actions in footer: it stays visible while the body scrolls.",
+        "Give autoFocus to the first field when the dialog holds a form."
+      ],
+      "dont": [
+        "Don't open a dialog from a dialog.",
+        "Don't open one on page load: it needs a press from the reader.",
+        "Don't use it for a message that needs no answer."
+      ],
+      "keyboard": "Opening moves the focus to the close button, or to a child with autoFocus. Tab stays inside the dialog (the browser's own controls excepted). Escape closes. Closing returns the focus to the element that had it."
+    },
+    {
+      "name": "EmptyState",
+      "category": "feedback",
+      "status": "draft",
+      "description": "A framed block with a line drawing, a title, one or two sentences and one action. Two columns, stacked and centred when it is narrow.",
+      "useWhen": "The place of a list, a table or a result that has nothing to show yet, with what to do next. For a message about what just happened use Notice, for a tip next to content use Callout.",
+      "renders": [
+        "Eyebrow"
+      ],
+      "props": {
+        "title": {
+          "type": "ReactNode",
+          "note": "what is missing, as a short sentence"
+        },
+        "headingLevel": {
+          "type": "2 | 3 | 4",
+          "default": "3",
+          "optional": true,
+          "note": "the rank of the title in the page; the look does not change"
+        },
+        "eyebrow": {
+          "type": "string",
+          "optional": true,
+          "note": "short label above the title"
+        },
+        "children": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "one or two sentences: why it is empty and what to do"
+        },
+        "art": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "a decorative drawing, hidden from screen readers; the library's line sigil when left out. An svg drawn in currentColor takes the accent"
+        },
+        "action": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "one Button, or one link"
+        }
+      },
+      "examples": [
+        {
+          "label": "With an action",
+          "code": "<EmptyState\n  eyebrow=\"No matches\"\n  title=\"No games on this patch yet.\"\n  action={<Button variant=\"secondary\" href=\"#last-patch\">See the last patch</Button>}\n>\n  Play at least three ranked games on patch 26.12 to unlock your weekly recap.\n</EmptyState>"
+        },
+        {
+          "label": "Message only",
+          "code": "<EmptyState title=\"No term matches your search.\">Check the spelling, or look for the English name of the term.</EmptyState>"
+        }
+      ],
+      "do": [
+        "Offer one action, with the secondary Button when the page has a main action elsewhere.",
+        "Set headingLevel to fit the page."
+      ],
+      "dont": [
+        "Don't show it while the content is still loading.",
+        "Don't blame the reader or joke about the empty list.",
+        "Don't offer more than one action."
+      ],
+      "keyboard": "Only the action takes the focus, with its own behaviour."
+    },
+    {
+      "name": "ErrorCard",
+      "category": "data-display",
+      "status": "draft",
+      "description": "The mistake template of the role guides: a title, then Symptom, Cause and Fix in that order, with an optional number.",
+      "useWhen": "A common mistake taught in three steps: what it looks like, why it happens, how to fix it. It is lesson content. For a message about a problem in the product use Notice.",
+      "renders": [
+        "Eyebrow"
+      ],
+      "props": {
+        "title": {
+          "type": "ReactNode",
+          "note": "the mistake, in a few words"
+        },
+        "symptom": {
+          "type": "ReactNode",
+          "note": "what the player sees"
+        },
+        "cause": {
+          "type": "ReactNode",
+          "note": "why it happens"
+        },
+        "fix": {
+          "type": "ReactNode",
+          "note": "what to do instead"
+        },
+        "num": {
+          "type": "string",
+          "optional": true,
+          "note": "shown as given, such as 01; decorative"
+        },
+        "headingLevel": {
+          "type": "2 | 3 | 4",
+          "default": "3",
+          "optional": true,
+          "note": "the rank of the title in the page; the look does not change"
+        },
+        "labels": {
+          "type": "{ symptom?: string; cause?: string; fix?: string }",
+          "default": "{ symptom: \"Symptom\", cause: \"Cause\", fix: \"Fix\" }",
+          "optional": true,
+          "note": "to translate or reword the three labels; a missing one keeps its default"
+        }
+      },
+      "examples": [
+        {
+          "label": "Numbered mistake",
+          "code": "<ErrorCard num=\"01\" title=\"Warding too late\" symptom=\"You place the ward as the enemy jungler walks out of the river.\" cause=\"You wait for the danger before you think about vision.\" fix=\"Ward at 2:45, before the first gank is possible. Tie it to the wave, not to fear.\" />"
+        },
+        {
+          "label": "Without a number, other labels",
+          "code": "<ErrorCard title=\"Chasing past the river\" symptom=\"You win the trade, follow the kill, and die to three people.\" cause=\"You look at one health bar instead of the map.\" fix=\"Stop at the river unless you can name where all five enemies are.\" labels={{\"symptom\":\"What you see\",\"cause\":\"Why\",\"fix\":\"Do this\"}} />"
+        }
+      ],
+      "do": [
+        "Keep each part to one or two sentences, so the cards of one row stay close in height.",
+        "Pass num as you want it shown, such as 01: the product counts."
+      ],
+      "dont": [
+        "Don't use it to report an error of the product.",
+        "Don't rely on the number: screen readers skip it."
+      ],
+      "keyboard": "Nothing to do: the card is not interactive."
+    },
+    {
+      "name": "Eyebrow",
+      "category": "typography",
+      "status": "stable",
+      "description": "The library's one mono label: a short uppercase caption in JetBrains Mono, dimmed by default or in the live accent, set above a section title (eyebrow) or inside a card or a row (tag). Text only: no chrome, no states, laid out by its parent.",
+      "useWhen": "A short uppercase label above a title or inside a card or a row. Never a sentence.",
+      "renders": [],
+      "props": {
+        "tone": {
+          "type": "\"dim\" | \"accent\"",
+          "default": "dim",
+          "optional": true,
+          "note": "a colour and nothing else (RFC §7 Q10): fg/dim by default (§7 Q13, replacing Q3's mute) or accent/default, which follows the accent axis; emits ll-eyebrow--{tone}. No other tone, no size, no as prop (§7 Q4, Q7, Q13)"
+        },
+        "children": {
+          "type": "ReactNode",
+          "note": "the label: a short string or inline nodes: a category or a counter, never a sentence (§3.4); passed through untouched, the uppercase is CSS"
+        }
+      },
+      "examples": [
+        {
+          "label": "Accent tag",
+          "code": "<Eyebrow tone=\"accent\">Mech</Eyebrow>"
+        },
+        {
+          "label": "Section eyebrow",
+          "code": "<Eyebrow tone=\"dim\">Rift · Compass</Eyebrow>"
+        },
+        {
+          "label": "In a row",
+          "code": "<Eyebrow tone=\"dim\">Map</Eyebrow>"
+        }
+      ],
+      "do": [
+        "Place it before the h2 / h3 it captions: a sibling of the heading, never a child (§7 Q9).",
+        "Write the label as prose in the source (\"Rift compass\", not \"RIFT COMPASS\"): the capitals are CSS (§4.1).",
+        "Use tone=\"accent\" when the label should follow the page accent; keep the default dim otherwise (§3.1).",
+        "Keep positioning product-side: the parent's stack or row places the Eyebrow (§7 Q8)."
+      ],
+      "dont": [
+        "Don't put an Eyebrow inside a heading element: place it before the h2/h3, never inside, so the heading's accessible name stays the title alone (§7 Q9).",
+        "Don't add a glyph or an ornament: the quiz tag's diamond stays product-side (§7 Q5).",
+        "Don't turn it into a chip: no border, no padding: the bordered showcase chip is out of scope in v1 (§7 Q6).",
+        "Don't override its size, weight or tracking product-side: one recipe (§7 Q2, Q7)."
+      ],
+      "keyboard": "Nothing to do: no interactive element, nothing focusable: no a, button, input or tabindex is rendered by the component (RFC §3.3, §4.2). Interactive children are not expected; if the product nests one it keeps its own semantics, product-side."
+    },
+    {
+      "name": "Gloss",
+      "category": "typography",
+      "status": "draft",
+      "description": "A term with a dotted underline that opens a small bubble with its definition, by mouse, keyboard or touch. It takes the typography of the sentence around it.",
+      "useWhen": "A game term in a sentence that a new player may not know, at its first mention. For an explanation longer than two sentences use Callout, or link to the glossary.",
+      "renders": [],
+      "props": {
+        "children": {
+          "type": "ReactNode",
+          "note": "the term as the sentence writes it; text only, it becomes the content of a button"
+        },
+        "definition": {
+          "type": "ReactNode",
+          "note": "one or two short sentences; text or inline elements, never a block or a control"
+        },
+        "term": {
+          "type": "string",
+          "optional": true,
+          "note": "the heading of the bubble, when the sentence uses another form of the term"
+        }
+      },
+      "examples": [
+        {
+          "label": "Short form, with its full name",
+          "code": "<Gloss term=\"Creep Score\" definition=\"The number of minions you last-hit for gold.\">CS</Gloss>"
+        },
+        {
+          "label": "Another form of the word",
+          "code": "<Gloss term=\"Kiting\" definition=\"Attacking, then moving between each attack, so you deal damage without standing still.\">kite</Gloss>"
+        },
+        {
+          "label": "Definition only",
+          "code": "<Gloss definition=\"Holding the wave near your tower so it never pushes.\">freeze</Gloss>"
+        }
+      ],
+      "do": [
+        "Write it in the sentence, around the term: Aim for 80 <Gloss>CS</Gloss> by minute ten.",
+        "Pass term when the sentence uses a short or inflected form.",
+        "Keep the definition to one or two short sentences, with no link or button."
+      ],
+      "dont": [
+        "Don't put it inside a link, a button or a heading.",
+        "Don't put blocks such as paragraphs or lists in the definition: it has to fit in a sentence.",
+        "Don't use it for the help text of a form."
+      ],
+      "keyboard": "Tab reaches the term. Enter or Space opens and closes the bubble. Escape closes it, without closing a Dialog around it. Moving the focus away closes it."
+    },
+    {
+      "name": "Icon",
+      "category": "data-display",
+      "status": "draft",
+      "description": "The library's line icons, drawn on one 24-unit grid and coloured by the text around them. Decorative by default; a label turns the icon into an image with a name.",
+      "useWhen": "A small line drawing next to a word, in the colour of that word. For a button that shows only an icon, use IconButton.",
+      "renders": [],
+      "props": {
+        "name": {
+          "type": "\"alert\" | \"arrow-left\" | \"arrow-right\" | \"check\" | \"chevron-down\" | \"chevron-right\" | \"close\" | \"compass\" | \"crown\" | \"dot\" | \"external\" | \"eye\" | \"globe\" | \"hex\" | \"info\" | \"menu\" | \"minus\" | \"play\" | \"plus\" | \"search\" | \"shield\" | \"spark\" | \"sword\" | \"ward\"",
+          "note": "which drawing to show"
+        },
+        "size": {
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "default": "md",
+          "optional": true,
+          "note": "12, 16 or 24 pixels, from the spacing ladder"
+        },
+        "label": {
+          "type": "string",
+          "optional": true,
+          "note": "the meaning, for an icon that stands alone; leave it out beside a word"
+        }
+      },
+      "examples": [
+        {
+          "label": "Compass",
+          "code": "<Icon name=\"compass\" size=\"lg\" />"
+        },
+        {
+          "label": "Ward",
+          "code": "<Icon name=\"ward\" size=\"lg\" />"
+        },
+        {
+          "label": "Arrow, default size",
+          "code": "<Icon name=\"arrow-right\" />"
+        },
+        {
+          "label": "With a meaning of its own",
+          "code": "<Icon name=\"crown\" size=\"lg\" label=\"Rank 1\" />"
+        }
+      ],
+      "do": [
+        "Pass label only when the icon stands alone and means something.",
+        "Use sm inside small mono text, md beside body text, lg for a standalone mark."
+      ],
+      "dont": [
+        "Don't make an icon clickable by itself: use IconButton.",
+        "Don't draw a new inline SVG when a name here fits."
+      ],
+      "keyboard": "Nothing to do: an icon is never focusable."
+    },
+    {
+      "name": "IconButton",
+      "category": "action",
+      "status": "draft",
+      "description": "A square button that shows one icon. Its label is required and read by screen readers. With an address it becomes a link.",
+      "useWhen": "A compact action whose icon everyone knows: close, menu, search, previous, next. If the meaning needs a word, use Button.",
+      "renders": [
+        "Icon"
+      ],
+      "props": {
+        "icon": {
+          "type": "IconName",
+          "note": "any name of the Icon component"
+        },
+        "label": {
+          "type": "string",
+          "note": "what the button does, read by screen readers"
+        },
+        "href": {
+          "type": "string",
+          "optional": true,
+          "note": "renders a link instead of a button"
+        },
+        "type": {
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "default": "button",
+          "optional": true,
+          "note": "ignored with href"
+        },
+        "onClick": {
+          "type": "(e: MouseEvent) => void",
+          "optional": true
+        }
+      },
+      "examples": [
+        {
+          "label": "Close",
+          "code": "<IconButton icon=\"close\" label=\"Close\" />"
+        },
+        {
+          "label": "Open the menu",
+          "code": "<IconButton icon=\"menu\" label=\"Open menu\" />"
+        },
+        {
+          "label": "As a link",
+          "code": "<IconButton icon=\"arrow-right\" label=\"Next guide\" href=\"Mid.html\" />"
+        }
+      ],
+      "do": [
+        "Use it for close, menu, search, previous and next."
+      ],
+      "dont": [
+        "Don't use it when people could hesitate about the icon: use Button with a word.",
+        "Don't put two with the same label next to each other."
+      ],
+      "keyboard": "Tab reaches it. Enter activates both forms, Space activates the button. All native."
+    },
+    {
+      "name": "Kbd",
+      "category": "typography",
+      "status": "draft",
+      "description": "Small mono keycaps inside running text. Several keys are one combination, pressed together and joined by a plus.",
+      "useWhen": "A key or a key combination named in a sentence or a hint line. For a short label that is not a key use Badge.",
+      "renders": [],
+      "props": {
+        "keys": {
+          "type": "string[]",
+          "note": "the keys pressed together, in order, such as [\"Ctrl\", \"K\"]; an empty list renders nothing"
+        }
+      },
+      "examples": [
+        {
+          "label": "A combination",
+          "code": "<Kbd keys={[\"Ctrl\",\"K\"]} />"
+        },
+        {
+          "label": "One key",
+          "code": "<Kbd keys={[\"Backspace\"]} />"
+        },
+        {
+          "label": "Three keys",
+          "code": "<Kbd keys={[\"Ctrl\",\"Shift\",\"P\"]} />"
+        }
+      ],
+      "do": [
+        "Write the name printed on the key: Ctrl, Backspace, Enter.",
+        "Put it in the sentence that says what the key does."
+      ],
+      "dont": [
+        "Don't use symbols such as ⌫ or ⌘ alone: many screen readers skip them.",
+        "Don't use it as a button: it presses nothing."
+      ],
+      "keyboard": "Nothing to do: it only names keys. The page owns the shortcut."
+    },
+    {
+      "name": "LetterNav",
+      "category": "navigation",
+      "status": "draft",
+      "description": "A row of square chips, one per letter. A letter with no entry stays visible but is not a link.",
+      "useWhen": "Jumping to a letter in a long A to Z list such as the glossary. For the titled sections of a page, use Toc.",
+      "renders": [],
+      "props": {
+        "items": {
+          "type": "{ label: string; href?: string }[]",
+          "note": "one chip each, with unique labels; without href the letter is shown but is not a link"
+        },
+        "label": {
+          "type": "string",
+          "default": "Jump to a letter",
+          "optional": true,
+          "note": "name of the navigation region, read by screen readers"
+        }
+      },
+      "examples": [
+        {
+          "label": "The whole alphabet",
+          "code": "<LetterNav items={[{\"label\":\"A\",\"href\":\"#letter-a\"},{\"label\":\"B\",\"href\":\"#letter-b\"},{\"label\":\"C\",\"href\":\"#letter-c\"},{\"label\":\"D\",\"href\":\"#letter-d\"},{\"label\":\"E\",\"href\":\"#letter-e\"},{\"label\":\"F\",\"href\":\"#letter-f\"},{\"label\":\"G\",\"href\":\"#letter-g\"},{\"label\":\"H\",\"href\":\"#letter-h\"},{\"label\":\"I\",\"href\":\"#letter-i\"},{\"label\":\"J\",\"href\":\"#letter-j\"},{\"label\":\"K\",\"href\":\"#letter-k\"},{\"label\":\"L\",\"href\":\"#letter-l\"},{\"label\":\"M\",\"href\":\"#letter-m\"},{\"label\":\"N\"},{\"label\":\"O\"},{\"label\":\"P\",\"href\":\"#letter-p\"},{\"label\":\"Q\"},{\"label\":\"R\",\"href\":\"#letter-r\"},{\"label\":\"S\",\"href\":\"#letter-s\"},{\"label\":\"T\",\"href\":\"#letter-t\"},{\"label\":\"U\"},{\"label\":\"V\",\"href\":\"#letter-v\"},{\"label\":\"W\",\"href\":\"#letter-w\"},{\"label\":\"X\"},{\"label\":\"Y\"},{\"label\":\"Z\"}]} />"
+        },
+        {
+          "label": "Only the letters in use",
+          "code": "<LetterNav label=\"Jump to a champion letter\" items={[{\"label\":\"0-9\",\"href\":\"#letter-0-9\"},{\"label\":\"A\",\"href\":\"#letter-a\"},{\"label\":\"B\",\"href\":\"#letter-b\"},{\"label\":\"C\",\"href\":\"#letter-c\"},{\"label\":\"E\",\"href\":\"#letter-e\"},{\"label\":\"J\",\"href\":\"#letter-j\"},{\"label\":\"L\",\"href\":\"#letter-l\"},{\"label\":\"T\",\"href\":\"#letter-t\"}]} />"
+        }
+      ],
+      "do": [
+        "Leave out href when a letter has no entry.",
+        "Give each group a scroll-margin-top when the page has a sticky header."
+      ],
+      "dont": [
+        "Don't use it for words: the chips are made for one to three characters.",
+        "Don't use it to filter a list: these are links to places on the page."
+      ],
+      "keyboard": "Tab reaches each link, Enter follows it. All native. Letters without a link are skipped."
+    },
+    {
+      "name": "LineChart",
+      "category": "data-display",
+      "status": "draft",
+      "description": "One accent line over dashed gridlines. The last value is printed at the end of the line, and the axis shows the first, middle and last labels.",
+      "useWhen": "One value that changes over time: LP over a season, win rate per patch. For separate categories use BarChart, for the latest figure alone use Stat.",
+      "renders": [],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "names the chart for screen readers; it is not shown, so put a title above"
+        },
+        "data": {
+          "type": "{ label: string; value: number }[]",
+          "note": "in time order, evenly spaced. Negative values are drawn. A non-finite value is left out. One point is drawn alone in the middle. An empty list shows \"No data\""
+        },
+        "min": {
+          "type": "number",
+          "optional": true,
+          "note": "the bottom of the scale; without it, the round number under the lowest value. Lower values sit on the edge"
+        },
+        "max": {
+          "type": "number",
+          "optional": true,
+          "note": "the top of the scale; without it, the round number above the highest value. Higher values sit on the edge"
+        },
+        "format": {
+          "type": "(n: number) => string",
+          "optional": true,
+          "default": "up to 2 decimals, commas for thousands",
+          "note": "writes the axis, the last value and the values read by screen readers; put the unit here"
+        },
+        "unit": {
+          "type": "string",
+          "optional": true,
+          "note": "written once above the axis, and after each value for screen readers"
+        }
+      },
+      "examples": [
+        {
+          "label": "LP over nine matches",
+          "code": "<LineChart label=\"LP over the last nine matches\" min={0} max={80} data={[{\"label\":\"M1\",\"value\":20},{\"label\":\"M2\",\"value\":35},{\"label\":\"M3\",\"value\":28},{\"label\":\"M4\",\"value\":42},{\"label\":\"M5\",\"value\":38},{\"label\":\"M6\",\"value\":55},{\"label\":\"M7\",\"value\":48},{\"label\":\"M8\",\"value\":62},{\"label\":\"M9\",\"value\":70}]} />"
+        },
+        {
+          "label": "Scale chosen from the data, with a format",
+          "code": "<LineChart\n  label=\"Win rate per patch\"\n  format={(n) => `${n.toFixed(1)}%`}\n  data={[\n    { label: \"26.1\", value: 54.2 },\n    { label: \"26.2\", value: 53.1 },\n    { label: \"26.3\", value: 51.8 },\n    { label: \"26.4\", value: 52.4 },\n    { label: \"26.5\", value: 50.6 },\n  ]}\n/>"
+        },
+        {
+          "label": "A single point",
+          "code": "<LineChart label=\"LP since placement\" data={[{\"label\":\"Placement\",\"value\":40}]} />"
+        }
+      ],
+      "do": [
+        "Give the points in time order, at regular intervals.",
+        "Keep labels under ten characters: 26.4, M12, 3 Mar.",
+        "Put the unit in format, or in the title above the chart."
+      ],
+      "dont": [
+        "Don't draw two series with two charts on top of each other.",
+        "Don't use it for categories without an order."
+      ],
+      "keyboard": "Nothing to do: nothing is focusable and nothing is hidden behind a hover."
+    },
+    {
+      "name": "Menu",
+      "category": "navigation",
+      "status": "draft",
+      "description": "A button that opens a list. The list holds links, or a choice of which one item is checked. The whole menu works with the keyboard.",
+      "useWhen": "A short list that opens from a button, in a header or a toolbar: the role guides, the language. For a choice inside a form, use a select field. For two to four views of one content, use Tabs.",
+      "renders": [
+        "Icon"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "name of the button and of the list; it must contain the words trigger shows, such as Language: EN"
+        },
+        "trigger": {
+          "type": "ReactNode",
+          "default": "label",
+          "optional": true,
+          "note": "what the button shows before its chevron: text, or text with an Icon"
+        },
+        "items": {
+          "type": "({ label: ReactNode; href: string; current?: boolean; hint?: string } | { label: ReactNode; value: string; hint?: string })[]",
+          "note": "items with href are links, items with value are a choice; current marks the page you are on, hint is a short mono prefix such as a language code"
+        },
+        "value": {
+          "type": "string",
+          "optional": true,
+          "note": "the checked value of a choice; left out, the menu remembers the last one chosen"
+        },
+        "defaultValue": {
+          "type": "string",
+          "optional": true,
+          "note": "start value of a choice when the menu keeps the state; not with value"
+        },
+        "onChange": {
+          "type": "(value: string) => void",
+          "optional": true,
+          "note": "called with the value of the chosen item; links do not call it"
+        },
+        "align": {
+          "type": "\"start\" | \"end\"",
+          "default": "start",
+          "optional": true,
+          "note": "side of the button the list lines up with; it shifts or opens upwards by itself to stay in the window"
+        }
+      },
+      "examples": [
+        {
+          "label": "Links, one of them the current page",
+          "code": "<Menu label=\"Roles\" items={[{\"label\":\"Top\",\"href\":\"Top.html\"},{\"label\":\"Jungle\",\"href\":\"Jungle.html\"},{\"label\":\"Mid\",\"href\":\"Mid.html\"},{\"label\":\"ADC\",\"href\":\"ADC.html\"},{\"label\":\"Support\",\"href\":\"Support.html\",\"current\":true}]} />"
+        },
+        {
+          "label": "A choice, at the right end of a header",
+          "code": "const [lang, setLang] = React.useState(\"en\");\n\n<Menu\n  label={`Language: ${lang.toUpperCase()}`}\n  trigger={lang.toUpperCase()}\n  align=\"end\"\n  value={lang}\n  onChange={setLang}\n  items={[\n    { label: \"English\", value: \"en\", hint: \"EN\" },\n    { label: \"Français\", value: \"fr\", hint: \"FR\" },\n    { label: \"Español\", value: \"es\", hint: \"ES\" },\n    { label: \"Deutsch\", value: \"de\", hint: \"DE\" },\n  ]}\n/>"
+        }
+      ],
+      "do": [
+        "Mark the link of the page you are on with current.",
+        "Use align end when the button sits at the right side of a bar."
+      ],
+      "dont": [
+        "Don't hide the main action of a page in a menu.",
+        "Don't use it for more than about ten items."
+      ],
+      "keyboard": "Enter, Space and Down open the menu on its first item, Up on its last; a choice opens on the checked item. Up and Down wrap, Home and End jump, a letter goes to the next item that starts with it. Enter and Space choose. Escape closes and returns to the button. Tab closes and moves on from the button."
+    },
+    {
+      "name": "MetaStrip",
+      "category": "data-display",
+      "status": "draft",
+      "description": "The row of small mono facts at the foot of a hero: a dashed top rule, then a wrapping list of facts: each a key rendered by the library's Eyebrow, followed by an optional value in fg/mute: or in the accent, with valueTone. Text only, no states; the parent places it.",
+      "useWhen": "The row of short facts at the foot of a hero: difficulty, read time, patch.",
+      "renders": [
+        "Eyebrow"
+      ],
+      "props": {
+        "items": {
+          "type": "ReadonlyArray<{ label: ReactNode; value?: ReactNode }>",
+          "note": "the facts, in reading order, one <li> each (RFC §3.1). label is the key, rendered by the library's Eyebrow (§7 Q3); value is optional inline content after it: omitted (or null) for a key alone, then no space and no value span. Product content, passed through untouched. Empty → the component renders nothing. `label`, not `key`: key is reserved by React"
+        },
+        "tone": {
+          "type": "\"dim\" | \"accent\"",
+          "default": "dim",
+          "optional": true,
+          "note": "the key colour for the whole strip, forwarded to every key's Eyebrow as its own tone (§7 Q4): fg/dim by default, or accent/default, which follows the accent axis. One tone per strip"
+        },
+        "valueTone": {
+          "type": "\"mute\" | \"accent\"",
+          "default": "mute",
+          "optional": true,
+          "note": "the value colour for the whole strip (RFC §3.1, §7 adoption-checkpoint rows 2026-10-14: « P1 couleur: 1C accent · P1 portee: Roles seulement (option) »): fg/mute by default: the value span carries no modifier and inherits the strip's colour: or accent/default, which follows the accent axis (the value span adds ll-meta-strip-value--accent). Independent of tone (the keys'). The name is proposed by the implementing session, for the design lead's confirmation at PR. No other prop: no children, size, as, separator (§7 Q6), rating (§7 Q5), className or layout prop"
+        }
+      },
+      "examples": [
+        {
+          "label": "Accent keys",
+          "code": "<MetaStrip tone=\"accent\" items={[{\"label\":\"Read time\",\"value\":\"~15 min\"},{\"label\":\"Patch\",\"value\":\"26.12\"},{\"label\":\"Difficulty\",\"value\":\"Medium\"}]} />"
+        },
+        {
+          "label": "Dim keys (default)",
+          "code": "<MetaStrip items={[{\"label\":\"Read time\",\"value\":\"~15 min\"},{\"label\":\"Patch\",\"value\":\"26.12\"},{\"label\":\"Difficulty\",\"value\":\"Medium\"}]} />"
+        },
+        {
+          "label": "Accent values",
+          "code": "<MetaStrip valueTone=\"accent\" items={[{\"label\":\"Read time\",\"value\":\"~15 min\"},{\"label\":\"Patch\",\"value\":\"26.12\"},{\"label\":\"Difficulty\",\"value\":\"Medium\"}]} />"
+        },
+        {
+          "label": "Key alone",
+          "code": "<MetaStrip items={[{\"label\":\"Patch-stable\"},{\"label\":\"Read time\",\"value\":\"~15 min\"}]} />"
+        },
+        {
+          "label": "Many facts (wrapping)",
+          "code": "<MetaStrip items={[{\"label\":\"5 sections\",\"value\":\"· structured path\"},{\"label\":\"Read time\",\"value\":\"~40 min\"},{\"label\":\"Patch\",\"value\":\"26.12\"},{\"label\":\"Level\",\"value\":\"Iron to Platinum\"},{\"label\":\"Difficulty\",\"value\":\"Medium\"},{\"label\":\"Patch-stable\"}]} />"
+        }
+      ],
+      "do": [
+        "Pass the facts as data: items={[{ label: \"Read time\", value: \"~15 min\" }]} (RFC §3.1).",
+        "Omit value for a key alone ({ label: \"Patch-stable\" }): no empty value, no placeholder (RFC §3.4).",
+        "Use tone=\"accent\" when the keys should follow the page accent; keep the default dim otherwise (RFC §7 Q4).",
+        "Use valueTone=\"accent\" where the values are the highlights (the role guides: level, read time, patch); keep the default mute elsewhere (RFC §7 checkpoint rows 2026-10-14).",
+        "Place it as the last child of the hero's text column and let the column set its width (RFC §2.3)."
+      ],
+      "dont": [
+        "Don't put a symbol rating in a value (★★☆): write the level as a word (RFC §7 Q5).",
+        "Don't add separators between facts: the gap separates them; a · typed inside a value stays content (RFC §7 Q6).",
+        "Don't override the strip's size, tracking or gaps product-side: one recipe (RFC §7 Q2, Q7).",
+        "Don't put interactive content in a value: the strip is static text (RFC §4.2)."
+      ],
+      "keyboard": "Nothing to do: no interactive element, nothing focusable: no a, button, input or tabindex is rendered by the component (RFC §3.3, §4.2). Interactive content in a value is not expected; if the product passes one it keeps its own semantics and focus, product-side."
+    },
+    {
+      "name": "Notice",
+      "category": "feedback",
+      "status": "draft",
+      "description": "A one or two line message with a tone, an optional action and an optional dismiss button. Screen readers hear it when it appears.",
+      "useWhen": "A message of the product about what just happened or needs attention: settings saved, connection lost, patch out of date. For advice inside a guide use Callout, for one field use its error prop.",
+      "renders": [
+        "Icon",
+        "IconButton"
+      ],
+      "props": {
+        "tone": {
+          "type": "\"info\" | \"success\" | \"warn\" | \"danger\"",
+          "default": "info",
+          "optional": true,
+          "note": "danger for an error. Success, Warning or Error is read before the text"
+        },
+        "title": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "the fact, one short sentence"
+        },
+        "children": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "the next step, or the whole message when there is no title"
+        },
+        "action": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "one Button or ArrowLink"
+        },
+        "onDismiss": {
+          "type": "() => void",
+          "optional": true,
+          "note": "shows a close button; the page then removes the notice"
+        },
+        "dismissLabel": {
+          "type": "string",
+          "default": "Dismiss",
+          "optional": true,
+          "note": "name of that button"
+        },
+        "live": {
+          "type": "\"polite\" | \"assertive\" | \"off\"",
+          "default": "assertive for danger, polite otherwise",
+          "optional": true,
+          "note": "how screen readers announce it when it appears"
+        }
+      },
+      "examples": [
+        {
+          "label": "Saved",
+          "code": "<Notice tone=\"success\" title=\"Settings saved.\" />"
+        },
+        {
+          "label": "An error with a way out",
+          "code": "const [failed, setFailed] = React.useState(true);\n\n{failed && (\n  <Notice\n    tone=\"danger\"\n    title=\"Your results could not be saved.\"\n    action={<Button variant=\"secondary\" onClick={() => setFailed(false)}>Try again</Button>}\n    onDismiss={() => setFailed(false)}\n  >\n    Check your connection, then try again.\n  </Notice>\n)}"
+        },
+        {
+          "label": "A warning",
+          "code": "<Notice tone=\"warn\" live=\"off\">This guide was written for patch 26.11. Two items have changed since.</Notice>"
+        },
+        {
+          "label": "Information",
+          "code": "<Notice live=\"off\">Rankings are updated every Monday.</Notice>"
+        }
+      ],
+      "do": [
+        "Set live=\"off\" for a message that is already there when the page opens.",
+        "Put it next to what it talks about: above the form it answers, at the top of the page for the whole page."
+      ],
+      "dont": [
+        "Don't use it for lesson content: that is Callout.",
+        "Don't make an error disappear by itself after a delay."
+      ],
+      "keyboard": "Only the action and the close button take the focus. It never moves by itself."
+    },
+    {
+      "name": "ProgressBar",
+      "category": "feedback",
+      "status": "draft",
+      "description": "The thin bar that tells how far a task has got: a 4px border/soft track holding an accent fill whose length is value / max. Always announced as a named progressbar with a readable value; no states, no animation: the parent places it and prints the counter beside it.",
+      "useWhen": "How far a known task has gone: a checklist, a quiz, an XP rail. Not a measurement or a score.",
+      "renders": [],
+      "props": {
+        "value": {
+          "type": "number",
+          "note": "how far the task has got, in the unit of max; clamped to [0, max] for the fill and aria-valuenow alike; a non-finite value draws an empty fill and announces 0 (RFC §3.1, §3.4, §3.5 point 5)"
+        },
+        "max": {
+          "type": "number",
+          "note": "the total, no default (RFC §3.1); aria-valuemin is always 0. A max ≤ 0 or non-finite draws an empty fill and announces 0 of 0 (§3.5 point 5)"
+        },
+        "valueText": {
+          "type": "string",
+          "note": "the value as a person says it → aria-valuetext, on every render: '8 of 10 validated', 'Question 1 of 8'. Required (RFC §3.1, §7 checkpoint « PB texte lu: Obligatoire »)"
+        },
+        "label": {
+          "type": "string",
+          "optional": true,
+          "note": "accessible name as text → aria-label. Exactly one of label / labelledBy: the props type is a union that refuses both and neither (RFC §3.1, §7 Q5)"
+        },
+        "labelledBy": {
+          "type": "string",
+          "optional": true,
+          "note": "id of visible text that names the bar → aria-labelledby; preferred when the heading or caption is already on screen. Exactly one of label / labelledBy (RFC §3.1)"
+        }
+      },
+      "examples": [
+        {
+          "label": "Checklist",
+          "code": "<ProgressBar value={8} max={10} label=\"Ready for ranked\" valueText=\"8 of 10 validated\" />"
+        },
+        {
+          "label": "Experience",
+          "code": "<ProgressBar value={620} max={1000} label=\"Level 14 experience\" valueText=\"620 of 1000 XP\" />"
+        },
+        {
+          "label": "Quiz",
+          "code": "<ProgressBar value={1} max={8} label=\"Quiz progress\" valueText=\"Question 1 of 8\" />"
+        },
+        {
+          "label": "Not started",
+          "code": "<ProgressBar value={0} max={10} label=\"Ready for ranked\" valueText=\"0 of 10 validated\" />"
+        }
+      ],
+      "do": [
+        "Point labelledBy at the heading or caption that already names the task on screen; give that element an id (RFC §2.3).",
+        "Keep valueText in step with the visible counter: the quiz bar shows question 1 as 1 / 8, the same as its 'Q 01 / 08' (RFC §7 Q6).",
+        "Give the bar the width you want through its parent (a column, flex: 1); it fills the width it is given (RFC §3.4).",
+        "Set data-accent / data-role on an ancestor to change the fill colour; the track stays neutral (RFC §3.4)."
+      ],
+      "dont": [
+        "Don't pass both label and labelledBy, or neither: the type refuses it, and axe reds a nameless bar (RFC §4.3).",
+        "Don't use it for a score or a ranking among several items (RFC §7 Q1).",
+        "Don't add a transition, a radius, a margin or a height product-side: one recipe (RFC §7 Q2, Q4)."
+      ],
+      "keyboard": "Nothing to do: a progressbar is not interactive and nothing is focusable: no a, button, input or tabindex is rendered by the component (RFC §3.3, §4.2); the local suite asserts it."
+    },
+    {
+      "name": "PullQuote",
+      "category": "typography",
+      "status": "draft",
+      "description": "A serif italic sentence beside a 2 pixel accent line, with an optional source underneath.",
+      "useWhen": "One strong sentence that deserves to stand out of an article or a result, quoted or pulled from the text. For advice or a warning use Callout.",
+      "renders": [],
+      "props": {
+        "children": {
+          "type": "ReactNode",
+          "note": "the quoted sentence, as text or inline elements"
+        },
+        "source": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "who said it or where it comes from"
+        }
+      },
+      "examples": [
+        {
+          "label": "With a source",
+          "code": "<PullQuote source=\"Support guide, chapter one\">You win the lane with the wards nobody thanks you for.</PullQuote>"
+        },
+        {
+          "label": "Sentence only",
+          "code": "<PullQuote>You read the map before you read your own health bar. The jungle suits people who like to decide for everyone.</PullQuote>"
+        }
+      ],
+      "do": [
+        "Pass source when someone else said it.",
+        "Let the page set the width: 50 to 60 characters per line read best."
+      ],
+      "dont": [
+        "Don't add quotation marks: the line and the italic already say it.",
+        "Don't use two in the same section.",
+        "Don't use it as a heading."
+      ],
+      "keyboard": "Nothing to do: the quote is not interactive."
+    },
+    {
+      "name": "RankedList",
+      "category": "data-display",
+      "status": "draft",
+      "description": "An ordered list where each row shows its position, a label, a thin bar and the value as text. The first row takes the accent.",
+      "useWhen": "Results in order, best first, where the gap between them matters: quiz scores per role, top champions. For several columns use DataTable, for values without a ranking use BarChart.",
+      "renders": [],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "names the list for screen readers; it is not shown"
+        },
+        "items": {
+          "type": "{ id: string; label: ReactNode; value: number; valueText: string; icon?: ReactNode }[]",
+          "note": "already sorted, best first. value sets the length of the bar, clamped to 0 and max. valueText is the value as shown and read, such as \"14 pts\". icon is decoration and hidden: an Icon or an image up to 32 pixels"
+        },
+        "max": {
+          "type": "number",
+          "note": "the value of a full bar: the best score, or the highest possible one; 0 or less draws empty bars"
+        },
+        "highlightFirst": {
+          "type": "boolean",
+          "default": "true",
+          "optional": true,
+          "note": "paints the first row in the accent; turn it off when nobody has won"
+        }
+      },
+      "examples": [
+        {
+          "label": "Quiz result",
+          "code": "<RankedList label=\"Your roles, best match first\" max={14} items={[{\"id\":\"support\",\"label\":\"Support\",\"value\":14,\"valueText\":\"14 pts\"},{\"id\":\"mid\",\"label\":\"Mid\",\"value\":9,\"valueText\":\"9 pts\"},{\"id\":\"jungle\",\"label\":\"Jungle\",\"value\":6,\"valueText\":\"6 pts\"},{\"id\":\"adc\",\"label\":\"ADC\",\"value\":3,\"valueText\":\"3 pts\"},{\"id\":\"top\",\"label\":\"Top\",\"value\":0,\"valueText\":\"0 pts\"}]} />"
+        },
+        {
+          "label": "No winner yet",
+          "code": "<RankedList label=\"Most played champions\" max={100} highlightFirst={false} items={[{\"id\":\"lulu\",\"label\":\"Lulu\",\"value\":61,\"valueText\":\"61 games\"},{\"id\":\"thresh\",\"label\":\"Thresh\",\"value\":48,\"valueText\":\"48 games\"},{\"id\":\"renata\",\"label\":\"Renata Glasc\",\"value\":22,\"valueText\":\"22 games\"}]} />"
+        }
+      ],
+      "do": [
+        "Sort the items before you pass them: the list numbers them as they come.",
+        "Use the best score as max to fill the first bar, or the highest possible score to show how far everyone is from it."
+      ],
+      "dont": [
+        "Don't use it for progress through a task: use ProgressBar.",
+        "Don't give an icon to some rows only."
+      ],
+      "keyboard": "Nothing to do: nothing is focusable."
+    },
+    {
+      "name": "SectionHead",
+      "category": "layout",
+      "status": "draft",
+      "description": "The numbered head that opens a section: a serif italic number in the live accent with a short accent underline, alone in its own column beside an h2 title and an optional lede, the title's first line on the number's baseline; on narrow viewports the number and the title share one row and the lede runs full width below. One layout, no variant, no states: the page places it.",
+      "useWhen": "The numbered head that opens each section of a long page: number, title, optional lede.",
+      "renders": [],
+      "props": {
+        "num": {
+          "type": "string",
+          "note": "required: the section's number, rendered verbatim in its own column and hidden from assistive technology (RFC §3.1, §7 Q2, Q9). Two digits by product convention; the product computes it, the component never formats it"
+        },
+        "title": {
+          "type": "ReactNode",
+          "note": "required: the heading text, rendered inside the one h2; may hold an <em>, rendered italic in the live accent (§7 Q8); wraps freely (§7 Q7). Never an Eyebrow, the number or any label inside it (Eyebrow §7 Q9)"
+        },
+        "lede": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "the introductory paragraph under the title, type/body in fg/dim (§7 Q11, Q12); omitted (or empty) → no <p> is rendered at all"
+        },
+        "id": {
+          "type": "string",
+          "optional": true,
+          "note": "forwarded to the h2, never to the root, so the product can name its <section> with aria-labelledby; omitted → no id attribute anywhere in the component (§3.1). The section's own anchor id stays on the product's <section>"
+        }
+      },
+      "examples": [
+        {
+          "label": "With a lede",
+          "code": "<SectionHead num=\"01\" title=\"Phases\" lede=\"What you do at each moment of the game.\" />"
+        },
+        {
+          "label": "Without a lede",
+          "code": "<SectionHead num=\"02\" title=\"Wave management\" />"
+        }
+      ],
+      "do": [
+        "Pass the section number as a string the product formats (\"01\"): the component never pads or computes it (§3.1).",
+        "Give id to name the section: <section aria-labelledby=\"phases\"> with <SectionHead id=\"phases\" …>: the id lands on the h2 (§3.1, §4.1).",
+        "Keep the section's own anchor id (the TOC target) on the product's <section>, not on the head (§3.1).",
+        "Put the lede in lede, not after the component: it sits s-15 under the title and is left out entirely when omitted (§7 Q11).",
+        "Use h3 for the headings inside the section: the head is the h2 (§7 Q10)."
+      ],
+      "dont": [
+        "Don't put an Eyebrow, the number or any label inside title: the h2's accessible name stays the title alone (§4.1; Eyebrow §7 Q9).",
+        "Don't rely on the number being announced: a product that needs it voiced writes it into the title, where it joins the heading's name (§4.3).",
+        "Don't force the title onto one line or truncate it (§7 Q7).",
+        "Don't override the number's size, the underline or the column width product-side: one recipe (§7 Q3–Q6)."
+      ],
+      "keyboard": "Nothing to do: no interactive element, nothing focusable: no a, button, input or tabindex is rendered by the component (RFC §3.3, §4.2). The aria-hidden number holds text only, so aria-hidden-focus has nothing to find. Interactive content in title or lede is not expected; if the product nests a link it keeps its own semantics, product-side."
+    },
+    {
+      "name": "SelectField",
+      "category": "input",
+      "status": "draft",
+      "description": "A labelled native select. The closed control follows the library; the open list is the one of the device, so phones show their own picker.",
+      "useWhen": "One choice in a list of about six or more, or where space is short. With fewer options, or options that need a sentence each, use ChoiceGroup: every answer stays visible.",
+      "renders": [
+        "Icon"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "visible name of the field, above the control"
+        },
+        "options": {
+          "type": "{ value: string; label: string; disabled?: boolean }[]",
+          "note": "in display order; values are unique and not empty"
+        },
+        "value": {
+          "type": "string",
+          "optional": true,
+          "note": "controlled value; pass it with onChange, and \"\" for nothing chosen yet"
+        },
+        "defaultValue": {
+          "type": "string",
+          "optional": true,
+          "note": "start value when the form keeps the state; not with value"
+        },
+        "onChange": {
+          "type": "(value: string) => void",
+          "optional": true,
+          "note": "receives the chosen value, not the event"
+        },
+        "placeholder": {
+          "type": "string",
+          "optional": true,
+          "note": "a first line that cannot be picked; shown until a choice is made. Without it the first option is chosen from the start"
+        },
+        "help": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "advice under the control"
+        },
+        "error": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "turns on the error state; the word Error: is written before it"
+        },
+        "required": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "native required, and (required) written in the label; pair it with placeholder. The browser then shows its own message on submit: put noValidate on the form to show yours through error"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true
+        },
+        "name": {
+          "type": "string",
+          "optional": true,
+          "note": "form field name"
+        },
+        "id": {
+          "type": "string",
+          "optional": true,
+          "note": "id of the control, to focus it or link to it; generated when absent"
+        }
+      },
+      "examples": [
+        {
+          "label": "With a start value",
+          "code": "<SelectField label=\"Main role\" name=\"role\" defaultValue=\"support\" options={[{\"value\":\"top\",\"label\":\"Top\"},{\"value\":\"jungle\",\"label\":\"Jungle\"},{\"value\":\"mid\",\"label\":\"Mid\"},{\"value\":\"adc\",\"label\":\"ADC\"},{\"value\":\"support\",\"label\":\"Support\"}]} help=\"Sets the guides shown first.\" />"
+        },
+        {
+          "label": "With a placeholder, controlled",
+          "code": "const [region, setRegion] = React.useState(\"\");\n\n<SelectField\n  label=\"Region\"\n  required\n  placeholder=\"Choose a region\"\n  value={region}\n  options={[\n    { value: \"euw\", label: \"EU West\" },\n    { value: \"eune\", label: \"EU Nordic and East\" },\n    { value: \"na\", label: \"North America\" },\n    { value: \"kr\", label: \"Korea\" },\n  ]}\n  onChange={setRegion}\n/>"
+        },
+        {
+          "label": "In error",
+          "code": "<SelectField label=\"Current rank\" name=\"rank\" placeholder=\"Choose a rank\" error=\"Choose your rank to see the matching guides.\" options={[{\"value\":\"iron\",\"label\":\"Iron\"},{\"value\":\"bronze\",\"label\":\"Bronze\"},{\"value\":\"silver\",\"label\":\"Silver\"},{\"value\":\"gold\",\"label\":\"Gold\"}]} />"
+        }
+      ],
+      "do": [
+        "Sort the options in the order people expect: by lane, by rank, or by name.",
+        "For a controlled field with nothing chosen yet, pass value=\"\"."
+      ],
+      "dont": [
+        "Don't put two or three options in a select: use ChoiceGroup.",
+        "Don't jump to another page on change: people browse the list with the arrow keys."
+      ],
+      "keyboard": "All native: Tab reaches it, the arrows and the first letters change the choice, Space or Alt and Down open the list."
+    },
+    {
+      "name": "Sigil",
+      "category": "layout",
+      "status": "stable",
+      "description": "The framed decorative square beside a hero title: a bordered surface square, two inset rings, and the page's art inside the accent ring, drawn in the live accent. Decorative (aria-hidden), no label, no states: the parent grid sizes it.",
+      "useWhen": "The framed square that carries decorative art in a hero. Never for content that must be read.",
+      "renders": [],
+      "props": {
+        "children": {
+          "type": "ReactNode",
+          "note": "the art: an inline <svg> drawn with currentColor, or any product element positioned inside the slot; fills the square inside the accent ring (RFC §3.1, §3.2, §7 Q11). The only prop: no label, size, tone, ornament, as or className."
+        }
+      },
+      "examples": [
+        {
+          "label": "Hex frame",
+          "code": "<Sigil><svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"><polygon points=\"100,20 170,60 170,140 100,180 30,140 30,60\" /></svg></Sigil>"
+        },
+        {
+          "label": "Compass",
+          "code": "<Sigil><svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"><circle cx=\"100\" cy=\"100\" r=\"70\" /><path d=\"M100 40l14 60-14 60-14-60z\" /></svg></Sigil>"
+        }
+      ],
+      "do": [
+        "Draw the art with stroke=\"currentColor\" / fill=\"currentColor\" so it follows data-accent (§3.1).",
+        "Give the Sigil a sized grid column or wrapper; it fills the width it is given (§3.4).",
+        "Set data-accent / data-role on an ancestor to change the accent: the accent ring and the art follow; the frame's border and fill stay neutral (§3.4)."
+      ],
+      "dont": [
+        "Don't put anything focusable inside: an aria-hidden subtree must not hold interactive content (§4.2).",
+        "Don't put text in the slot expecting it to be read: it is hidden with the art (§4.1).",
+        "Don't override the rings or the inset product-side: one ornament (§7 Q2)."
+      ],
+      "keyboard": "Nothing to do: no interactive element, nothing focusable: no a, button, input or tabindex is rendered by the component (RFC §3.3, §4.2). Interactive children are not expected: an aria-hidden subtree must not contain focusable content (WCAG 4.1.2, axe aria-hidden-focus): a dont guideline; the local suite asserts the component itself renders nothing focusable."
+    },
+    {
+      "name": "Stat",
+      "category": "data-display",
+      "status": "draft",
+      "description": "A large serif number with its label, an optional unit and a note. It has no frame, so it works alone in a card or repeated in a row the page builds.",
+      "useWhen": "One figure people should notice: a win rate, games played, an average. For several values to compare use DataTable or BarChart, for progress towards an end use ProgressBar.",
+      "renders": [],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "what is counted, over which period; normal case, the capitals are CSS"
+        },
+        "value": {
+          "type": "ReactNode",
+          "note": "the figure, already formatted, or one short word"
+        },
+        "unit": {
+          "type": "string",
+          "optional": true,
+          "note": "\"%\", \"LP\"; smaller, in accent italic after the number"
+        },
+        "note": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "one short line of context"
+        },
+        "trend": {
+          "type": "\"up\" | \"down\"",
+          "optional": true,
+          "note": "colours the note green or red, adds a triangle and the hidden word up or down; works without a note"
+        },
+        "size": {
+          "type": "\"md\" | \"lg\"",
+          "default": "md",
+          "optional": true,
+          "note": "md is 44 pixels with the label above, lg is 64 pixels with the label below"
+        }
+      },
+      "examples": [
+        {
+          "label": "Large, with a trend",
+          "code": "<Stat label=\"Win rate, last 30 games\" value=\"62\" unit=\"%\" note=\"+4.2 vs patch 26.W\" trend=\"up\" size=\"lg\" />"
+        },
+        {
+          "label": "In a row",
+          "code": "<Stat label=\"Games played\" value=\"147\" note=\"this season\" />"
+        },
+        {
+          "label": "Going down",
+          "code": "<Stat label=\"Vision score per game\" value=\"38\" note=\"-3 vs last patch\" trend=\"down\" />"
+        },
+        {
+          "label": "A word as the value",
+          "code": "<Stat label=\"Most played\" value=\"Lulu\" note=\"61 games\" />"
+        }
+      ],
+      "do": [
+        "Use lg for one figure per view, md for a row of up to four.",
+        "Build the row with your own grid: each Stat fills the cell it is given.",
+        "Start a trend note with the signed change, such as +4.2 vs last patch."
+      ],
+      "dont": [
+        "Don't put the unit inside value when there is one: use unit.",
+        "Don't set trend when a higher number is bad news: up is always green. Write the note without it."
+      ],
+      "keyboard": "Nothing to do: nothing is focusable."
+    },
+    {
+      "name": "Switch",
+      "category": "input",
+      "status": "draft",
+      "description": "An on and off control for a setting that applies the moment it moves. The thumb sits on the left when off and on the right when on.",
+      "useWhen": "A setting that turns on or off and applies at once, with no submit button. If the answer is sent with a form, or ticks off a task, use Checkbox.",
+      "renders": [],
+      "props": {
+        "label": {
+          "type": "ReactNode",
+          "note": "name of the setting; the same when on and off"
+        },
+        "checked": {
+          "type": "boolean",
+          "optional": true,
+          "note": "controlled state, true is on; pass it with onChange"
+        },
+        "defaultChecked": {
+          "type": "boolean",
+          "optional": true,
+          "note": "start state when the component keeps it; not with checked"
+        },
+        "onChange": {
+          "type": "(checked: boolean) => void",
+          "optional": true,
+          "note": "receives the new state, not the event; apply the setting here"
+        },
+        "help": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "a second line under the label"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true
+        },
+        "name": {
+          "type": "string",
+          "optional": true,
+          "note": "form field name, rarely needed"
+        },
+        "id": {
+          "type": "string",
+          "optional": true,
+          "note": "id of the input; generated when absent"
+        }
+      },
+      "examples": [
+        {
+          "label": "On, with help",
+          "code": "<Switch label=\"Competition mode\" help=\"Hides the beginner tips in every guide.\" defaultChecked={true} />"
+        },
+        {
+          "label": "Off, controlled",
+          "code": "const [french, setFrench] = React.useState(false);\n\n<Switch label=\"Show French terms\" checked={french} onChange={setFrench} />"
+        },
+        {
+          "label": "Disabled",
+          "code": "<Switch label=\"Sync with the client\" disabled={true} />"
+        }
+      ],
+      "do": [
+        "Keep the result of the switch visible, or say it in help."
+      ],
+      "dont": [
+        "Don't use it for a choice between two things, such as EUW or NA: use ChoiceGroup.",
+        "Don't write On or Off in the label: the thumb and screen readers already say it."
+      ],
+      "keyboard": "Tab reaches it, Space toggles it. All native."
+    },
+    {
+      "name": "Tabs",
+      "category": "navigation",
+      "status": "draft",
+      "description": "A full-width strip of tabs above one visible panel. The arrow keys move between the tabs and show each panel at once. The strip stacks when it is narrow, as on phones.",
+      "useWhen": "Two to four versions of the same content, where people read one at a time: one build per archetype. If they need to compare them, show them all. For links to other pages, use Menu or plain links.",
+      "renders": [
+        "Eyebrow"
+      ],
+      "props": {
+        "items": {
+          "type": "{ id: string; label: ReactNode; tag?: string; panel: ReactNode }[]",
+          "note": "one tab each, with unique ids; tag is a short mark before the label, such as 01"
+        },
+        "label": {
+          "type": "string",
+          "note": "what the tabs choose, read by screen readers"
+        },
+        "value": {
+          "type": "string",
+          "optional": true,
+          "note": "id of the open tab, when the page controls it; pair it with onChange"
+        },
+        "defaultValue": {
+          "type": "string",
+          "default": "the first item",
+          "optional": true,
+          "note": "id of the tab open at first, when the component controls itself"
+        },
+        "onChange": {
+          "type": "(id: string) => void",
+          "optional": true,
+          "note": "called when another tab is chosen"
+        }
+      },
+      "examples": [
+        {
+          "label": "Build per archetype",
+          "code": "<Tabs\n  label=\"Archetype\"\n  items={[\n    { id: \"enchanter\", tag: \"01\", label: \"Enchanter\", panel: <p>Summon Aery, then Ardent Censer.</p> },\n    { id: \"engage\", tag: \"02\", label: \"Engage\", panel: <p>Aftershock, then Locket of the Iron Solari.</p> },\n    { id: \"poke\", tag: \"03\", label: \"Poke\", panel: <p>Arcane Comet, then Luden's Companion.</p> },\n  ]}\n/>"
+        },
+        {
+          "label": "Without tags, second tab open",
+          "code": "<Tabs label=\"Vision plan\" defaultValue=\"red\" items={[{\"id\":\"blue\",\"label\":\"Blue side\",\"panel\":\"Ward the river bush before you push.\"},{\"id\":\"red\",\"label\":\"Red side\",\"panel\":\"Ward the tribush, then look at the river.\"}]} />"
+        }
+      ],
+      "do": [
+        "Keep each label to one or two words.",
+        "Use value with onChange when the page must know which tab is open."
+      ],
+      "dont": [
+        "Don't use it for steps that people follow in order.",
+        "Don't put a strip of tabs inside a panel."
+      ],
+      "keyboard": "Tab reaches the open tab, then its panel. Left and Right move to the other tabs and wrap, Home and End go to the first and last. Moving opens the panel at once. Up and Down work too while the strip is stacked."
+    },
+    {
+      "name": "TextField",
+      "category": "input",
+      "status": "draft",
+      "description": "A labelled text control, on one line or several. It carries its help text and its error message, and tells screen readers about both.",
+      "useWhen": "The person types a value: a name, an email, a search, a longer message (multiline). To pick from a known list, use SelectField or ChoiceGroup.",
+      "renders": [
+        "Icon"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "visible name of the field, above the control"
+        },
+        "value": {
+          "type": "string",
+          "optional": true,
+          "note": "controlled value; pass it with onChange"
+        },
+        "defaultValue": {
+          "type": "string",
+          "optional": true,
+          "note": "start value when the form keeps the state; not with value"
+        },
+        "onChange": {
+          "type": "(value: string) => void",
+          "optional": true,
+          "note": "receives the new text, not the event; a number field gives a string too"
+        },
+        "type": {
+          "type": "\"text\" | \"search\" | \"email\" | \"url\" | \"tel\" | \"number\" | \"password\"",
+          "default": "text",
+          "optional": true,
+          "note": "search adds the search icon; ignored with multiline"
+        },
+        "placeholder": {
+          "type": "string",
+          "optional": true,
+          "note": "an example of a value, never the label"
+        },
+        "help": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "advice under the control"
+        },
+        "error": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "turns on the error state; the word Error: is written before it"
+        },
+        "required": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "native required, and (required) written in the label. The browser then shows its own message on submit: put noValidate on the form to show yours through error"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true
+        },
+        "name": {
+          "type": "string",
+          "optional": true,
+          "note": "form field name"
+        },
+        "id": {
+          "type": "string",
+          "optional": true,
+          "note": "id of the control, to focus it or link to it; generated when absent"
+        },
+        "autoComplete": {
+          "type": "string",
+          "optional": true,
+          "note": "HTML autocomplete value, such as email, username or off"
+        },
+        "multiline": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "renders a textarea that the person can make taller"
+        },
+        "rows": {
+          "type": "number",
+          "default": "4",
+          "optional": true,
+          "note": "visible lines, with multiline only"
+        }
+      },
+      "examples": [
+        {
+          "label": "With help",
+          "code": "<TextField label=\"Summoner name\" name=\"summoner\" defaultValue=\"HextechMain\" help=\"The name shown in the client, without the tag.\" required={true} autoComplete=\"off\" />"
+        },
+        {
+          "label": "Search, controlled",
+          "code": "const [query, setQuery] = React.useState(\"\");\n\n<TextField\n  label=\"Find a champion\"\n  type=\"search\"\n  value={query}\n  placeholder=\"Lulu, Thresh, Nautilus...\"\n  onChange={setQuery}\n/>"
+        },
+        {
+          "label": "In error",
+          "code": "<TextField label=\"Email\" type=\"email\" name=\"email\" defaultValue=\"hextech.main\" error=\"Add the part after the @, as in you@example.com.\" autoComplete=\"email\" />"
+        },
+        {
+          "label": "Several lines",
+          "code": "<TextField label=\"What went wrong in your last game?\" name=\"review\" multiline={true} rows={4} placeholder=\"I lost lane at level 3 because...\" />"
+        }
+      ],
+      "do": [
+        "Set autoComplete on personal data, such as email or name.",
+        "After a failed submit, move the focus to the first field in error: its message is then read out.",
+        "Pass value with onChange to control it, or defaultValue to let the form keep it."
+      ],
+      "dont": [
+        "Don't use a placeholder instead of label or help.",
+        "Don't show an error while the person is still typing: wait until they leave the field or submit."
+      ],
+      "keyboard": "Tab reaches it. Everything else is native, including the up and down arrows of a number field."
+    },
+    {
+      "name": "TierBadge",
+      "category": "data-display",
+      "status": "draft",
+      "description": "A rank with its crest: the tier name, its division and the league points. One line for tables and text, or a stacked tile with a large crest.",
+      "useWhen": "A League of Legends rank, from Iron to Challenger, in a table, a profile or a text row. For any other short label use Badge.",
+      "renders": [],
+      "props": {
+        "tier": {
+          "type": "\"iron\" | \"bronze\" | \"silver\" | \"gold\" | \"platinum\" | \"emerald\" | \"diamond\" | \"master\" | \"grandmaster\" | \"challenger\"",
+          "note": "sets the written name and the crest colour"
+        },
+        "division": {
+          "type": "\"I\" | \"II\" | \"III\" | \"IV\"",
+          "optional": true,
+          "note": "ignored for master, grandmaster and challenger, which have none"
+        },
+        "lp": {
+          "type": "number",
+          "optional": true,
+          "note": "league points, written as \"68 LP\"; 0 is shown"
+        },
+        "size": {
+          "type": "\"sm\" | \"lg\"",
+          "default": "sm",
+          "optional": true,
+          "note": "sm is one line with a 24 pixel crest, lg is a centred stack with a 56 pixel crest"
+        }
+      },
+      "examples": [
+        {
+          "label": "Tile",
+          "code": "<TierBadge tier=\"platinum\" division=\"II\" lp={12} size=\"lg\" />"
+        },
+        {
+          "label": "In a line",
+          "code": "<TierBadge tier=\"gold\" division=\"IV\" lp={68} />"
+        },
+        {
+          "label": "Rank only",
+          "code": "<TierBadge tier=\"emerald\" division=\"I\" />"
+        },
+        {
+          "label": "Top tier, no division",
+          "code": "<TierBadge tier=\"challenger\" lp={1204} />"
+        }
+      ],
+      "do": [
+        "Use sm in tables, lists and sentences, lg for a profile or a grid of ranks.",
+        "Put the lg size inside your own frame: the component draws none."
+      ],
+      "dont": [
+        "Don't write the rank again next to it.",
+        "Don't use a tier colour for anything that is not a rank."
+      ],
+      "keyboard": "Nothing to do: it is never focusable."
+    },
+    {
+      "name": "Toc",
+      "category": "navigation",
+      "status": "draft",
+      "description": "A titled list of links to the sections of the page. It follows the scroll by itself and marks the section being read.",
+      "useWhen": "The contents list of a long page with titled sections, such as a role guide. For a path through the site, use Breadcrumb. For an A to Z list, use LetterNav.",
+      "renders": [],
+      "props": {
+        "items": {
+          "type": "{ id: string; label: ReactNode; num?: string }[]",
+          "note": "one link each, in page order; id is the id of the section, num a short mark such as 01"
+        },
+        "label": {
+          "type": "string",
+          "default": "Contents",
+          "optional": true,
+          "note": "the visible title, also the name of the navigation region"
+        },
+        "activeId": {
+          "type": "string",
+          "optional": true,
+          "note": "marks this section and turns the scroll tracking off; leave it out in normal use"
+        },
+        "offset": {
+          "type": "number",
+          "default": "--ll-nav-h + 16",
+          "optional": true,
+          "note": "pixels hidden under a sticky header; a click sets it as the inline scroll-margin-top of the target section. It covers the clicks on this list only: for other links to the same sections set scroll-margin-top: calc(var(--ll-nav-h) + var(--ll-s-2)) on them. The page makes the list sticky and hides it on small screens"
+        }
+      },
+      "examples": [
+        {
+          "label": "Role guide",
+          "code": "<Toc\n  items={[\n    { id: \"phases\", num: \"01\", label: \"Phases\" },\n    { id: \"map\", num: \"02\", label: \"Map\" },\n    { id: \"skills\", num: \"03\", label: \"Skills\" },\n    { id: \"triangle\", num: \"04\", label: \"Triangle\" },\n    { id: \"level-2\", num: \"05\", label: \"Level 2 priority\" },\n  ]}\n/>"
+        },
+        {
+          "label": "Without numbers, own title",
+          "code": "<Toc\n  label=\"In this guide\"\n  items={[\n    { id: \"waves\", label: \"Wave management\" },\n    { id: \"vision\", label: \"Vision\" },\n    { id: \"objectives\", label: \"Objective timings\" },\n  ]}\n/>"
+        }
+      ],
+      "do": [
+        "Leave out activeId: the component follows the scroll.",
+        "Set offset when something other than the site header covers the top of the page."
+      ],
+      "dont": [
+        "Don't use it for fewer than three sections.",
+        "Don't add your own scroll handler to the links."
+      ],
+      "keyboard": "Tab reaches each link, Enter follows it. The browser does the jump, so the next Tab continues from the section."
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--ll-neutral-bg",
+      "path": "Primitives/neutral/bg",
+      "type": "color",
+      "value": "#070a14"
+    },
+    {
+      "name": "--ll-neutral-bg-soft",
+      "path": "Primitives/neutral/bg-soft",
+      "type": "color",
+      "value": "#0c1222"
+    },
+    {
+      "name": "--ll-neutral-surface",
+      "path": "Primitives/neutral/surface",
+      "type": "color",
+      "value": "#111a2e"
+    },
+    {
+      "name": "--ll-neutral-surface-2",
+      "path": "Primitives/neutral/surface-2",
+      "type": "color",
+      "value": "#162238"
+    },
+    {
+      "name": "--ll-neutral-border",
+      "path": "Primitives/neutral/border",
+      "type": "color",
+      "value": "#223152"
+    },
+    {
+      "name": "--ll-neutral-border-soft",
+      "path": "Primitives/neutral/border-soft",
+      "type": "color",
+      "value": "#1a2540"
+    },
+    {
+      "name": "--ll-neutral-fg",
+      "path": "Primitives/neutral/fg",
+      "type": "color",
+      "value": "#e7ecf5"
+    },
+    {
+      "name": "--ll-neutral-fg-dim",
+      "path": "Primitives/neutral/fg-dim",
+      "type": "color",
+      "value": "#a8b3c7"
+    },
+    {
+      "name": "--ll-neutral-fg-mute",
+      "path": "Primitives/neutral/fg-mute",
+      "type": "color",
+      "value": "#7d89a3"
+    },
+    {
+      "name": "--ll-accent-ambre",
+      "path": "Primitives/accent/ambre",
+      "type": "color",
+      "value": "#e39a3c"
+    },
+    {
+      "name": "--ll-accent-bleu",
+      "path": "Primitives/accent/bleu",
+      "type": "color",
+      "value": "#6fa8dc"
+    },
+    {
+      "name": "--ll-accent-rouge",
+      "path": "Primitives/accent/rouge",
+      "type": "color",
+      "value": "#d28585"
+    },
+    {
+      "name": "--ll-accent-violet",
+      "path": "Primitives/accent/violet",
+      "type": "color",
+      "value": "#a884d0"
+    },
+    {
+      "name": "--ll-accent-jade",
+      "path": "Primitives/accent/jade",
+      "type": "color",
+      "value": "#5fb38f"
+    },
+    {
+      "name": "--ll-status-success",
+      "path": "Primitives/status/success",
+      "type": "color",
+      "value": "#9bb777"
+    },
+    {
+      "name": "--ll-status-danger",
+      "path": "Primitives/status/danger",
+      "type": "color",
+      "value": "#c97a6e"
+    },
+    {
+      "name": "--ll-alpha-rule",
+      "path": "Primitives/alpha/rule",
+      "type": "color",
+      "value": "rgba(255, 255, 255, 0.09)"
+    },
+    {
+      "name": "--ll-alpha-grid-line",
+      "path": "Primitives/alpha/grid-line",
+      "type": "color",
+      "value": "rgba(127, 168, 220, 0.22)"
+    },
+    {
+      "name": "--ll-alpha-gold-soft",
+      "path": "Primitives/alpha/gold-soft",
+      "type": "color",
+      "value": "rgba(212, 180, 104, 0.12)"
+    },
+    {
+      "name": "--ll-alpha-success-soft",
+      "path": "Primitives/alpha/success-soft",
+      "type": "color",
+      "value": "rgba(155, 183, 119, 0.14)"
+    },
+    {
+      "name": "--ll-alpha-danger-soft",
+      "path": "Primitives/alpha/danger-soft",
+      "type": "color",
+      "value": "rgba(201, 122, 110, 0.12)"
+    },
+    {
+      "name": "--ll-tier-iron",
+      "path": "Primitives/tier/iron",
+      "type": "color",
+      "value": "#5b5959"
+    },
+    {
+      "name": "--ll-tier-bronze",
+      "path": "Primitives/tier/bronze",
+      "type": "color",
+      "value": "#a26939"
+    },
+    {
+      "name": "--ll-tier-silver",
+      "path": "Primitives/tier/silver",
+      "type": "color",
+      "value": "#9ba6b3"
+    },
+    {
+      "name": "--ll-tier-gold",
+      "path": "Primitives/tier/gold",
+      "type": "color",
+      "value": "#e39a3c"
+    },
+    {
+      "name": "--ll-tier-platinum",
+      "path": "Primitives/tier/platinum",
+      "type": "color",
+      "value": "#4ea3a3"
+    },
+    {
+      "name": "--ll-tier-emerald",
+      "path": "Primitives/tier/emerald",
+      "type": "color",
+      "value": "#3f9670"
+    },
+    {
+      "name": "--ll-tier-diamond",
+      "path": "Primitives/tier/diamond",
+      "type": "color",
+      "value": "#6fa8dc"
+    },
+    {
+      "name": "--ll-tier-master",
+      "path": "Primitives/tier/master",
+      "type": "color",
+      "value": "#a868d4"
+    },
+    {
+      "name": "--ll-tier-grandmaster",
+      "path": "Primitives/tier/grandmaster",
+      "type": "color",
+      "value": "#c9484a"
+    },
+    {
+      "name": "--ll-tier-challenger",
+      "path": "Primitives/tier/challenger",
+      "type": "color",
+      "value": "#d4b468"
+    },
+    {
+      "name": "--ll-opacity-ornament",
+      "path": "Primitives/opacity/ornament",
+      "type": "float",
+      "value": "0.25"
+    },
+    {
+      "name": "--ll-bg",
+      "path": "Semantic/bg/default",
+      "type": "color",
+      "value": "var(--ll-neutral-bg)"
+    },
+    {
+      "name": "--ll-bg-soft",
+      "path": "Semantic/bg/soft",
+      "type": "color",
+      "value": "var(--ll-neutral-bg-soft)"
+    },
+    {
+      "name": "--ll-surface",
+      "path": "Semantic/surface/default",
+      "type": "color",
+      "value": "var(--ll-neutral-surface)"
+    },
+    {
+      "name": "--ll-surface-2",
+      "path": "Semantic/surface/raised",
+      "type": "color",
+      "value": "var(--ll-neutral-surface-2)"
+    },
+    {
+      "name": "--ll-border",
+      "path": "Semantic/border/default",
+      "type": "color",
+      "value": "var(--ll-neutral-border)"
+    },
+    {
+      "name": "--ll-border-soft",
+      "path": "Semantic/border/soft",
+      "type": "color",
+      "value": "var(--ll-neutral-border-soft)"
+    },
+    {
+      "name": "--ll-fg",
+      "path": "Semantic/fg/default",
+      "type": "color",
+      "value": "var(--ll-neutral-fg)"
+    },
+    {
+      "name": "--ll-fg-dim",
+      "path": "Semantic/fg/dim",
+      "type": "color",
+      "value": "var(--ll-neutral-fg-dim)"
+    },
+    {
+      "name": "--ll-fg-mute",
+      "path": "Semantic/fg/mute",
+      "type": "color",
+      "value": "var(--ll-neutral-fg-mute)"
+    },
+    {
+      "name": "--ll-rule",
+      "path": "Semantic/line/rule",
+      "type": "color",
+      "value": "var(--ll-alpha-rule)"
+    },
+    {
+      "name": "--ll-grid-line",
+      "path": "Semantic/line/grid",
+      "type": "color",
+      "value": "var(--ll-alpha-grid-line)"
+    },
+    {
+      "name": "--ll-accent",
+      "path": "Semantic/accent/default",
+      "type": "color",
+      "value": "var(--ll-accent-ambre)"
+    },
+    {
+      "name": "--ll-accent-soft",
+      "path": "Semantic/accent/soft",
+      "type": "color",
+      "value": "var(--ll-alpha-gold-soft)"
+    },
+    {
+      "name": "--ll-success",
+      "path": "Semantic/status/success",
+      "type": "color",
+      "value": "var(--ll-status-success)"
+    },
+    {
+      "name": "--ll-danger",
+      "path": "Semantic/status/danger",
+      "type": "color",
+      "value": "var(--ll-status-danger)"
+    },
+    {
+      "name": "--ll-warn",
+      "path": "Semantic/status/warn",
+      "type": "color",
+      "value": "var(--ll-accent-ambre)"
+    },
+    {
+      "name": "--ll-success-soft",
+      "path": "Semantic/status/success-soft",
+      "type": "color",
+      "value": "var(--ll-alpha-success-soft)"
+    },
+    {
+      "name": "--ll-danger-soft",
+      "path": "Semantic/status/danger-soft",
+      "type": "color",
+      "value": "var(--ll-alpha-danger-soft)"
+    },
+    {
+      "name": "--ll-s-05",
+      "path": "Spacing/s-05",
+      "type": "float",
+      "value": "4px"
+    },
+    {
+      "name": "--ll-s-1",
+      "path": "Spacing/s-1",
+      "type": "float",
+      "value": "8px"
+    },
+    {
+      "name": "--ll-s-15",
+      "path": "Spacing/s-15",
+      "type": "float",
+      "value": "12px"
+    },
+    {
+      "name": "--ll-s-2",
+      "path": "Spacing/s-2",
+      "type": "float",
+      "value": "16px"
+    },
+    {
+      "name": "--ll-s-3",
+      "path": "Spacing/s-3",
+      "type": "float",
+      "value": "24px"
+    },
+    {
+      "name": "--ll-s-4",
+      "path": "Spacing/s-4",
+      "type": "float",
+      "value": "32px"
+    },
+    {
+      "name": "--ll-s-5",
+      "path": "Spacing/s-5",
+      "type": "float",
+      "value": "40px"
+    },
+    {
+      "name": "--ll-s-6",
+      "path": "Spacing/s-6",
+      "type": "float",
+      "value": "48px"
+    },
+    {
+      "name": "--ll-s-7",
+      "path": "Spacing/s-7",
+      "type": "float",
+      "value": "56px"
+    },
+    {
+      "name": "--ll-s-8",
+      "path": "Spacing/s-8",
+      "type": "float",
+      "value": "64px"
+    },
+    {
+      "name": "--ll-s",
+      "path": "Spacing/s",
+      "type": "float",
+      "value": "8px"
+    },
+    {
+      "name": "--ll-s-275",
+      "path": "Spacing/s-275",
+      "type": "float",
+      "value": "22px"
+    },
+    {
+      "name": "--ll-s-125",
+      "path": "Spacing/s-125",
+      "type": "float",
+      "value": "10px"
+    },
+    {
+      "name": "--ll-nav-h",
+      "path": "Layout/nav-h",
+      "type": "float",
+      "value": "64px"
+    },
+    {
+      "name": "--ll-z-base",
+      "path": "Layout/z/base",
+      "type": "float",
+      "value": "1"
+    },
+    {
+      "name": "--ll-z-toc",
+      "path": "Layout/z/toc",
+      "type": "float",
+      "value": "30"
+    },
+    {
+      "name": "--ll-z-sticky",
+      "path": "Layout/z/sticky",
+      "type": "float",
+      "value": "35"
+    },
+    {
+      "name": "--ll-z-nav",
+      "path": "Layout/z/nav",
+      "type": "float",
+      "value": "40"
+    },
+    {
+      "name": "--ll-z-menu",
+      "path": "Layout/z/menu",
+      "type": "float",
+      "value": "50"
+    },
+    {
+      "name": "--ll-z-overlay",
+      "path": "Layout/z/overlay",
+      "type": "float",
+      "value": "100"
+    },
+    {
+      "name": "--ll-breakpoint-md",
+      "path": "Layout/breakpoint/md",
+      "type": "float",
+      "value": "768px"
+    },
+    {
+      "name": "--ll-font-display",
+      "path": "Typography/font/display",
+      "type": "string",
+      "value": "'EB Garamond', 'Iowan Old Style', Georgia, serif"
+    },
+    {
+      "name": "--ll-font-body",
+      "path": "Typography/font/body",
+      "type": "string",
+      "value": "'Inter', ui-sans-serif, system-ui, sans-serif"
+    },
+    {
+      "name": "--ll-font-mono",
+      "path": "Typography/font/mono",
+      "type": "string",
+      "value": "'JetBrains Mono', ui-monospace, Menlo, monospace"
+    },
+    {
+      "name": "--ll-type-display-family",
+      "path": "Type/display/family",
+      "type": "string",
+      "value": "var(--ll-font-display)"
+    },
+    {
+      "name": "--ll-type-display-size",
+      "path": "Type/display/size",
+      "type": "float",
+      "value": "64px"
+    },
+    {
+      "name": "--ll-type-display-weight",
+      "path": "Type/display/weight",
+      "type": "float",
+      "value": "500"
+    },
+    {
+      "name": "--ll-type-display-style",
+      "path": "Type/display/style",
+      "type": "string",
+      "value": "normal"
+    },
+    {
+      "name": "--ll-type-display-line-height",
+      "path": "Type/display/line-height",
+      "type": "float",
+      "value": "1"
+    },
+    {
+      "name": "--ll-type-display-tracking",
+      "path": "Type/display/tracking",
+      "type": "string",
+      "value": "-0.025em"
+    },
+    {
+      "name": "--ll-type-display-case",
+      "path": "Type/display/case",
+      "type": "string",
+      "value": "none"
+    },
+    {
+      "name": "--ll-type-h1-italic-family",
+      "path": "Type/h1-italic/family",
+      "type": "string",
+      "value": "var(--ll-font-display)"
+    },
+    {
+      "name": "--ll-type-h1-italic-size",
+      "path": "Type/h1-italic/size",
+      "type": "float",
+      "value": "44px"
+    },
+    {
+      "name": "--ll-type-h1-italic-weight",
+      "path": "Type/h1-italic/weight",
+      "type": "float",
+      "value": "500"
+    },
+    {
+      "name": "--ll-type-h1-italic-style",
+      "path": "Type/h1-italic/style",
+      "type": "string",
+      "value": "italic"
+    },
+    {
+      "name": "--ll-type-h1-italic-line-height",
+      "path": "Type/h1-italic/line-height",
+      "type": "float",
+      "value": "1.1"
+    },
+    {
+      "name": "--ll-type-h1-italic-tracking",
+      "path": "Type/h1-italic/tracking",
+      "type": "string",
+      "value": "-0.01em"
+    },
+    {
+      "name": "--ll-type-h1-italic-case",
+      "path": "Type/h1-italic/case",
+      "type": "string",
+      "value": "none"
+    },
+    {
+      "name": "--ll-type-h2-family",
+      "path": "Type/h2/family",
+      "type": "string",
+      "value": "var(--ll-font-display)"
+    },
+    {
+      "name": "--ll-type-h2-size",
+      "path": "Type/h2/size",
+      "type": "float",
+      "value": "32px"
+    },
+    {
+      "name": "--ll-type-h2-weight",
+      "path": "Type/h2/weight",
+      "type": "float",
+      "value": "500"
+    },
+    {
+      "name": "--ll-type-h2-style",
+      "path": "Type/h2/style",
+      "type": "string",
+      "value": "normal"
+    },
+    {
+      "name": "--ll-type-h2-line-height",
+      "path": "Type/h2/line-height",
+      "type": "float",
+      "value": "1.1"
+    },
+    {
+      "name": "--ll-type-h2-tracking",
+      "path": "Type/h2/tracking",
+      "type": "string",
+      "value": "-0.01em"
+    },
+    {
+      "name": "--ll-type-h2-case",
+      "path": "Type/h2/case",
+      "type": "string",
+      "value": "none"
+    },
+    {
+      "name": "--ll-type-h3-family",
+      "path": "Type/h3/family",
+      "type": "string",
+      "value": "var(--ll-font-display)"
+    },
+    {
+      "name": "--ll-type-h3-size",
+      "path": "Type/h3/size",
+      "type": "float",
+      "value": "22px"
+    },
+    {
+      "name": "--ll-type-h3-weight",
+      "path": "Type/h3/weight",
+      "type": "float",
+      "value": "500"
+    },
+    {
+      "name": "--ll-type-h3-style",
+      "path": "Type/h3/style",
+      "type": "string",
+      "value": "normal"
+    },
+    {
+      "name": "--ll-type-h3-line-height",
+      "path": "Type/h3/line-height",
+      "type": "float",
+      "value": "1.2"
+    },
+    {
+      "name": "--ll-type-h3-tracking",
+      "path": "Type/h3/tracking",
+      "type": "string",
+      "value": "-0.01em"
+    },
+    {
+      "name": "--ll-type-h3-case",
+      "path": "Type/h3/case",
+      "type": "string",
+      "value": "none"
+    },
+    {
+      "name": "--ll-type-body-family",
+      "path": "Type/body/family",
+      "type": "string",
+      "value": "var(--ll-font-body)"
+    },
+    {
+      "name": "--ll-type-body-size",
+      "path": "Type/body/size",
+      "type": "float",
+      "value": "15px"
+    },
+    {
+      "name": "--ll-type-body-weight",
+      "path": "Type/body/weight",
+      "type": "float",
+      "value": "400"
+    },
+    {
+      "name": "--ll-type-body-style",
+      "path": "Type/body/style",
+      "type": "string",
+      "value": "normal"
+    },
+    {
+      "name": "--ll-type-body-line-height",
+      "path": "Type/body/line-height",
+      "type": "float",
+      "value": "1.55"
+    },
+    {
+      "name": "--ll-type-body-tracking",
+      "path": "Type/body/tracking",
+      "type": "string",
+      "value": "0em"
+    },
+    {
+      "name": "--ll-type-body-case",
+      "path": "Type/body/case",
+      "type": "string",
+      "value": "none"
+    },
+    {
+      "name": "--ll-type-body-sm-family",
+      "path": "Type/body-sm/family",
+      "type": "string",
+      "value": "var(--ll-font-body)"
+    },
+    {
+      "name": "--ll-type-body-sm-size",
+      "path": "Type/body-sm/size",
+      "type": "float",
+      "value": "14px"
+    },
+    {
+      "name": "--ll-type-body-sm-weight",
+      "path": "Type/body-sm/weight",
+      "type": "float",
+      "value": "400"
+    },
+    {
+      "name": "--ll-type-body-sm-style",
+      "path": "Type/body-sm/style",
+      "type": "string",
+      "value": "normal"
+    },
+    {
+      "name": "--ll-type-body-sm-line-height",
+      "path": "Type/body-sm/line-height",
+      "type": "float",
+      "value": "1.55"
+    },
+    {
+      "name": "--ll-type-body-sm-tracking",
+      "path": "Type/body-sm/tracking",
+      "type": "string",
+      "value": "0em"
+    },
+    {
+      "name": "--ll-type-body-sm-case",
+      "path": "Type/body-sm/case",
+      "type": "string",
+      "value": "none"
+    },
+    {
+      "name": "--ll-type-button-family",
+      "path": "Type/button/family",
+      "type": "string",
+      "value": "var(--ll-font-mono)"
+    },
+    {
+      "name": "--ll-type-button-size",
+      "path": "Type/button/size",
+      "type": "float",
+      "value": "12px"
+    },
+    {
+      "name": "--ll-type-button-weight",
+      "path": "Type/button/weight",
+      "type": "float",
+      "value": "600"
+    },
+    {
+      "name": "--ll-type-button-style",
+      "path": "Type/button/style",
+      "type": "string",
+      "value": "normal"
+    },
+    {
+      "name": "--ll-type-button-line-height",
+      "path": "Type/button/line-height",
+      "type": "string",
+      "value": "normal"
+    },
+    {
+      "name": "--ll-type-button-tracking",
+      "path": "Type/button/tracking",
+      "type": "string",
+      "value": "0.14em"
+    },
+    {
+      "name": "--ll-type-button-case",
+      "path": "Type/button/case",
+      "type": "string",
+      "value": "uppercase"
+    },
+    {
+      "name": "--ll-type-meta-family",
+      "path": "Type/meta/family",
+      "type": "string",
+      "value": "var(--ll-font-mono)"
+    },
+    {
+      "name": "--ll-type-meta-size",
+      "path": "Type/meta/size",
+      "type": "float",
+      "value": "11px"
+    },
+    {
+      "name": "--ll-type-meta-weight",
+      "path": "Type/meta/weight",
+      "type": "float",
+      "value": "400"
+    },
+    {
+      "name": "--ll-type-meta-style",
+      "path": "Type/meta/style",
+      "type": "string",
+      "value": "normal"
+    },
+    {
+      "name": "--ll-type-meta-line-height",
+      "path": "Type/meta/line-height",
+      "type": "float",
+      "value": "1.4"
+    },
+    {
+      "name": "--ll-type-meta-tracking",
+      "path": "Type/meta/tracking",
+      "type": "string",
+      "value": "0.06em"
+    },
+    {
+      "name": "--ll-type-meta-case",
+      "path": "Type/meta/case",
+      "type": "string",
+      "value": "none"
+    }
+  ],
+  "accents": [
+    "ambre",
+    "bleu",
+    "rouge",
+    "violet",
+    "jade"
+  ],
+  "roles": [
+    {
+      "role": "support",
+      "accent": "ambre"
+    },
+    {
+      "role": "adc",
+      "accent": "bleu"
+    },
+    {
+      "role": "top",
+      "accent": "rouge"
+    },
+    {
+      "role": "mid",
+      "accent": "violet"
+    },
+    {
+      "role": "jungle",
+      "accent": "jade"
+    }
+  ]
+}

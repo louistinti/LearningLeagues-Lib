@@ -1,5 +1,7 @@
 export const meta = {
   name: "Eyebrow",
+  category: "typography",
+  useWhen: "A short uppercase label above a title or inside a card or a row. Never a sentence.",
   description:
     "The library's one mono label: a short uppercase caption in JetBrains Mono, dimmed by default or in the live accent, set above a section title (eyebrow) or inside a card or a row (tag). Text only — no chrome, no states, laid out by its parent.",
   // The docs' generic "variant" column carries the tone (RFC §7 Q10: the

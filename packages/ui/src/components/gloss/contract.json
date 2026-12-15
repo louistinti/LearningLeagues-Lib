@@ -1,0 +1,28 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "Gloss",
+  "rfc": "Gloss.rfc.md",
+  "variants": [],
+  "props": {
+    "children": {
+      "type": "ReactNode",
+      "note": "the term as the sentence writes it; text only, it becomes the content of a button"
+    },
+    "definition": {
+      "type": "ReactNode",
+      "note": "one or two short sentences; text or inline elements, never a block or a control"
+    },
+    "term": {
+      "type": "string",
+      "optional": true,
+      "note": "the heading of the bubble, when the sentence uses another form of the term"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A button in the sentence, named by the term, with aria-expanded and aria-controls. The bubble follows it in the document and is hidden until it opens. Only spans and a button, so it is valid inside a paragraph.",
+    "keyboard": "Tab reaches the term. Enter or Space opens and closes the bubble. Escape closes it, without closing a Dialog around it. Moving the focus away closes it.",
+    "decisions": "The disclosure pattern rather than aria-describedby: a description would be read in full each time the reader passes the term. A press keeps the bubble open after the mouse leaves; the mouse can move onto the bubble and select its text (WCAG 1.4.13). The bubble is in the browser's top layer, so no box around it clips it."
+  }
+}

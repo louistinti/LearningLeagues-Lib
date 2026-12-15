@@ -1,0 +1,40 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "Dialog",
+  "rfc": "Dialog.rfc.md",
+  "variants": ["center", "side"],
+  "props": {
+    "open": { "type": "boolean", "note": "renders nothing when false; modal when true" },
+    "onClose": {
+      "type": "() => void",
+      "note": "called by Escape, the close button and a press on the backdrop; must set open to false"
+    },
+    "title": { "type": "ReactNode", "note": "the h2 at the top, which names the dialog" },
+    "children": { "type": "ReactNode", "note": "the body; it scrolls when it is too tall" },
+    "footer": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "the actions, always visible; put the Buttons side by side in a fragment"
+    },
+    "placement": {
+      "type": "\"center\" | \"side\"",
+      "default": "center",
+      "optional": true,
+      "note": "a centred window up to 640 pixels wide, or a full-height panel of 360 pixels on the right"
+    },
+    "closeLabel": {
+      "type": "string",
+      "default": "Close",
+      "optional": true,
+      "note": "the name of the close button, to translate"
+    },
+    "eyebrow": { "type": "string", "optional": true, "note": "short category above the title" }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A native dialog opened with showModal and named by its h2 title. The page behind is inert. A body that scrolls becomes a focusable group with the same name.",
+    "keyboard": "Opening moves the focus to the close button, or to a child with autoFocus. Tab stays inside the dialog (the browser's own controls excepted). Escape closes. Closing returns the focus to the element that had it.",
+    "decisions": "A press closes only when it starts and ends on the backdrop, so selecting text past the edge keeps the dialog open. Without showModal (server render, old browser) it is a non-modal dialog in the flow of the page."
+  }
+}

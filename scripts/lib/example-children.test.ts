@@ -4,7 +4,12 @@
 // Sigil's examples need an SVG child (design record 2026-09-26 §6).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { childSnippet, childNode, validateExampleChildren } from "./example-children.ts";
+import {
+  childSnippet,
+  childNode,
+  validateExampleChildren,
+  validateExampleCode,
+} from "./example-children.ts";
 
 test("a string child is its own snippet and its own node", () => {
   assert.equal(childSnippet("Rift · Compass"), "Rift · Compass");
@@ -33,4 +38,18 @@ test("validateExampleChildren names the defect of a malformed element form", () 
   assert.match(validateExampleChildren({ snippet: "", node: {} }) ?? "", /snippet/);
   assert.match(validateExampleChildren({ snippet: "<b/>" }) ?? "", /node/);
   assert.match(validateExampleChildren(42) ?? "", /string or \{ snippet, node \}/);
+});
+
+test("props that hold elements or functions need a printable code snippet", () => {
+  assert.equal(validateExampleCode("Tabs", { props: { items: [{ label: "Top" }] } }), null);
+  assert.match(validateExampleCode("Tabs", { props: { onChange: () => {} } }) ?? "", /add `code`/);
+  assert.match(
+    validateExampleCode("Tabs", { props: { items: [{ panel: { $$typeof: Symbol("x") } }] } }) ?? "",
+    /add `code`/,
+  );
+  assert.equal(
+    validateExampleCode("Tabs", { props: { onChange: () => {} }, code: "<Tabs onChange={set} />" }),
+    null,
+  );
+  assert.match(validateExampleCode("Tabs", { props: {}, code: "nope" }) ?? "", /renders <Tabs/);
 });

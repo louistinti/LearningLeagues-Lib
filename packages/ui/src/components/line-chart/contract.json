@@ -1,0 +1,44 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "LineChart",
+  "rfc": "LineChart.rfc.md",
+  "variants": [],
+  "props": {
+    "label": {
+      "type": "string",
+      "note": "names the chart for screen readers; it is not shown, so put a title above"
+    },
+    "data": {
+      "type": "{ label: string; value: number }[]",
+      "note": "in time order, evenly spaced. Negative values are drawn. A non-finite value is left out. One point is drawn alone in the middle. An empty list shows \"No data\""
+    },
+    "min": {
+      "type": "number",
+      "optional": true,
+      "note": "the bottom of the scale; without it, the round number under the lowest value. Lower values sit on the edge"
+    },
+    "max": {
+      "type": "number",
+      "optional": true,
+      "note": "the top of the scale; without it, the round number above the highest value. Higher values sit on the edge"
+    },
+    "format": {
+      "type": "(n: number) => string",
+      "optional": true,
+      "default": "up to 2 decimals, commas for thousands",
+      "note": "writes the axis, the last value and the values read by screen readers; put the unit here"
+    },
+    "unit": {
+      "type": "string",
+      "optional": true,
+      "note": "written once above the axis, and after each value for screen readers"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A visually hidden list named by label, one item per point such as \"M1: 20\". The whole drawing is hidden from screen readers, so nothing is read twice.",
+    "keyboard": "Nothing to do: nothing is focusable and nothing is hidden behind a hover.",
+    "decisions": "The list holds every point, including the ones without a visible label. The text sits outside the stretched viewBox, so it keeps its size at every width. The middle axis label is left out when the three would be too long for a phone."
+  }
+}

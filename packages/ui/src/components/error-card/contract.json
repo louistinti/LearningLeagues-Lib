@@ -1,0 +1,32 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "ErrorCard",
+  "rfc": "ErrorCard.rfc.md",
+  "variants": [],
+  "props": {
+    "title": { "type": "ReactNode", "note": "the mistake, in a few words" },
+    "symptom": { "type": "ReactNode", "note": "what the player sees" },
+    "cause": { "type": "ReactNode", "note": "why it happens" },
+    "fix": { "type": "ReactNode", "note": "what to do instead" },
+    "num": { "type": "string", "optional": true, "note": "shown as given, such as 01; decorative" },
+    "headingLevel": {
+      "type": "2 | 3 | 4",
+      "default": "3",
+      "optional": true,
+      "note": "the rank of the title in the page; the look does not change"
+    },
+    "labels": {
+      "type": "{ symptom?: string; cause?: string; fix?: string }",
+      "default": "{ symptom: \"Symptom\", cause: \"Cause\", fix: \"Fix\" }",
+      "optional": true,
+      "note": "to translate or reword the three labels; a missing one keeps its default"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "An article with a heading of the given level, then a description list: each label is a term, each text its description.",
+    "keyboard": "Nothing to do: the card is not interactive.",
+    "decisions": "The number is hidden from screen readers and stays outside the heading: the order of the cards already gives it."
+  }
+}

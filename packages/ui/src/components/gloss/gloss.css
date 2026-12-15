@@ -1,0 +1,106 @@
+/* Gloss: a term in a sentence and its bubble. Spans only, so it stays valid
+   inside a paragraph. The script places the open bubble in the viewport with
+   --gloss-left, --gloss-top and data-side. */
+/* A browser may break the line right after a button; nowrap keeps the next
+   full stop beside its term. */
+.ll-gloss {
+  white-space: nowrap;
+}
+.ll-gloss-term {
+  position: relative;
+  display: inline;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-decoration: underline dotted 1px var(--ll-fg-mute);
+  text-underline-offset: 3px;
+  user-select: text;
+  cursor: help;
+}
+/* A larger target than the word, without moving the line. */
+.ll-gloss-term::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--ll-s-05));
+}
+.ll-gloss-term:hover,
+.ll-gloss-term[aria-expanded="true"] {
+  text-decoration-color: var(--ll-accent);
+}
+.ll-gloss-term:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+
+.ll-gloss-bubble {
+  box-sizing: border-box;
+  position: fixed;
+  inset: var(--gloss-top, 0) auto auto var(--gloss-left, 0);
+  z-index: var(--ll-z-menu);
+  display: block;
+  width: max-content;
+  max-width: min(calc(var(--ll-s-5) * 7), calc(100vw - 2 * var(--ll-s-1)));
+  height: auto;
+  margin: 0;
+  padding: var(--ll-s-15) var(--ll-s-2);
+  background: var(--ll-surface-2);
+  border: 1px solid var(--ll-fg-mute);
+  overflow: visible;
+  text-align: left;
+  text-indent: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: auto;
+}
+.ll-gloss-bubble[hidden] {
+  display: none;
+}
+/* Nothing is painted before the bubble is placed. */
+.ll-gloss-bubble:not([data-side]) {
+  visibility: hidden;
+}
+.ll-gloss-bubble:focus {
+  outline: none;
+}
+/* Fills the gap to the term, so the mouse can cross it. */
+.ll-gloss-bubble::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--ll-s-125)) 0 100%;
+}
+.ll-gloss-bubble[data-side="above"]::before {
+  inset: 100% 0 calc(-1 * var(--ll-s-125));
+}
+.ll-gloss-heading {
+  display: block;
+  margin-bottom: var(--ll-s-05);
+  font-family: var(--ll-type-h3-family);
+  font-size: var(--ll-type-h3-size);
+  font-weight: var(--ll-type-h3-weight);
+  font-style: var(--ll-type-h3-style);
+  line-height: var(--ll-type-h3-line-height);
+  letter-spacing: var(--ll-type-h3-tracking);
+  text-transform: var(--ll-type-h3-case);
+  color: var(--ll-fg);
+}
+.ll-gloss-definition {
+  display: block;
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  line-height: var(--ll-type-body-sm-line-height);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  text-transform: var(--ll-type-body-sm-case);
+  color: var(--ll-fg-dim);
+}

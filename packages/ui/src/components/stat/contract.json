@@ -1,0 +1,37 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "Stat",
+  "rfc": "Stat.rfc.md",
+  "variants": ["md", "lg"],
+  "props": {
+    "label": {
+      "type": "string",
+      "note": "what is counted, over which period; normal case, the capitals are CSS"
+    },
+    "value": { "type": "ReactNode", "note": "the figure, already formatted, or one short word" },
+    "unit": {
+      "type": "string",
+      "optional": true,
+      "note": "\"%\", \"LP\"; smaller, in accent italic after the number"
+    },
+    "note": { "type": "ReactNode", "optional": true, "note": "one short line of context" },
+    "trend": {
+      "type": "\"up\" | \"down\"",
+      "optional": true,
+      "note": "colours the note green or red, adds a triangle and the hidden word up or down; works without a note"
+    },
+    "size": {
+      "type": "\"md\" | \"lg\"",
+      "default": "md",
+      "optional": true,
+      "note": "md is 44 pixels with the label above, lg is 64 pixels with the label below"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "Plain text blocks in reading order: label, value with its unit, note. No role. With trend, the word up or down is read before the note.",
+    "keyboard": "Nothing to do: nothing is focusable.",
+    "decisions": "At lg the label is shown under the number but stays first in the source, so it is read first. Nothing in the block is interactive, so the two orders cannot disturb the focus. The trend is never colour alone: a triangle shows it and a word says it."
+  }
+}

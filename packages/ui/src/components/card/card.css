@@ -1,0 +1,241 @@
+/* Card: the framed surface. As a direct child of a grid or a flex row it
+   stretches with its neighbours. */
+.ll-card {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  color: var(--ll-fg);
+  overflow-wrap: anywhere;
+}
+.ll-card--rail {
+  border-left: 2px solid var(--ll-accent);
+}
+
+/* Corner brackets: one accent frame laid on the border, cut down to its
+   corners. The zero-width joins of the polygon cross the empty middle. */
+.ll-card::before {
+  --card-corner: var(--ll-s-275);
+  --card-far: calc(100% - var(--card-corner));
+  content: "";
+  display: none;
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--ll-accent);
+  pointer-events: none;
+}
+.ll-card--rail::before {
+  left: -2px;
+}
+.ll-card--corners-pair::before {
+  display: block;
+  clip-path: polygon(
+    0 0,
+    var(--card-corner) 0,
+    var(--card-corner) var(--card-corner),
+    var(--card-far) var(--card-far),
+    100% var(--card-far),
+    100% 100%,
+    var(--card-far) 100%,
+    var(--card-far) var(--card-far),
+    var(--card-corner) var(--card-corner),
+    0 var(--card-corner)
+  );
+}
+.ll-card--corners-all::before,
+.ll-card--current::before,
+.ll-card--action:hover::before,
+.ll-card--action:has(.ll-card-link:focus-visible)::before {
+  display: block;
+  clip-path: polygon(
+    0 0,
+    var(--card-corner) 0,
+    var(--card-corner) var(--card-corner),
+    var(--card-far) var(--card-corner),
+    var(--card-far) 0,
+    100% 0,
+    100% var(--card-corner),
+    var(--card-far) var(--card-corner),
+    var(--card-far) var(--card-far),
+    100% var(--card-far),
+    100% 100%,
+    var(--card-far) 100%,
+    var(--card-far) var(--card-far),
+    var(--card-corner) var(--card-far),
+    var(--card-corner) 100%,
+    0 100%,
+    0 var(--card-far),
+    var(--card-corner) var(--card-far),
+    var(--card-corner) var(--card-corner),
+    0 var(--card-corner)
+  );
+}
+
+/* The border takes part of the accent only, so the full-accent brackets
+   still read on top of it. */
+.ll-card--current,
+.ll-card--action:hover,
+.ll-card--action:has(.ll-card-link:focus-visible) {
+  border-color: color-mix(in oklab, var(--ll-accent) 45%, var(--ll-border));
+}
+.ll-card--rail,
+.ll-card--rail.ll-card--action:hover,
+.ll-card--rail.ll-card--action:has(.ll-card-link:focus-visible) {
+  border-left-color: var(--ll-accent);
+}
+.ll-card--action:hover {
+  background: var(--ll-surface-2);
+}
+
+.ll-card-media {
+  border-bottom: 1px solid var(--ll-border);
+}
+.ll-card-media > img,
+.ll-card-media > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ll-card-content {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--ll-s-2);
+  min-width: 0;
+  padding: var(--ll-s-3);
+}
+
+/* Head: eyebrow and meta share the first row, the title runs below them.
+   Without an eyebrow the title takes the first row. */
+.ll-card-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(66%);
+  align-items: baseline;
+}
+.ll-card-eyebrow {
+  display: flex;
+}
+.ll-card-title {
+  grid-column: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--ll-type-h3-family);
+  font-size: var(--ll-type-h3-size);
+  font-weight: var(--ll-type-h3-weight);
+  font-style: var(--ll-type-h3-style);
+  line-height: var(--ll-type-h3-line-height);
+  letter-spacing: var(--ll-type-h3-tracking);
+  text-transform: var(--ll-type-h3-case);
+  color: var(--ll-fg);
+}
+.ll-card-eyebrow + .ll-card-title {
+  grid-column: 1 / -1;
+  margin-top: var(--ll-s-15);
+}
+.ll-card-meta {
+  grid-column: 2;
+  grid-row: 1;
+  padding-left: var(--ll-s-2);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: var(--ll-type-meta-case);
+  color: var(--ll-fg-dim);
+  text-align: right;
+}
+
+.ll-card-body {
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  line-height: var(--ll-type-body-sm-line-height);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  text-transform: var(--ll-type-body-sm-case);
+  color: var(--ll-fg-dim);
+}
+.ll-card-body strong,
+.ll-card-body b {
+  color: var(--ll-fg);
+}
+
+.ll-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ll-s-1) var(--ll-s-2);
+  margin-top: auto;
+  padding-top: var(--ll-s-2);
+  border-top: 1px dashed var(--ll-rule);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: var(--ll-type-meta-case);
+  color: var(--ll-fg-dim);
+}
+
+/* The title is the control; its ::after stretches it over the whole card. */
+.ll-card-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.ll-card-link::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+}
+.ll-card-link:focus-visible {
+  outline: none;
+}
+.ll-card-link:focus-visible::after {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+
+/* Forced colours replace both border colours by one: the brackets take the
+   system's own highlight. */
+@media (forced-colors: active) {
+  .ll-card::before {
+    border-color: Highlight;
+  }
+}
+
+/* Body and footer sit above the stretched control, let a press through, and
+   take it back on their own controls. No z-index: it would trap a bubble
+   opened inside the card under the next one. */
+.ll-card--action .ll-card-body,
+.ll-card--action .ll-card-footer {
+  position: relative;
+  pointer-events: none;
+}
+.ll-card--action
+  :is(.ll-card-body, .ll-card-footer)
+  :is(a, button, input, select, textarea, label, summary, [tabindex]) {
+  pointer-events: auto;
+}

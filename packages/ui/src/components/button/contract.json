@@ -9,7 +9,8 @@
   "props": {
     "variant": {
       "type": "\"primary\" | \"secondary\"",
-      "default": "primary"
+      "default": "primary",
+      "optional": true
     },
     "href": {
       "type": "string",
@@ -19,12 +20,14 @@
     "type": {
       "type": "\"button\" | \"submit\" | \"reset\"",
       "default": "button",
-      "note": "button rendering only"
+      "note": "button rendering only",
+      "optional": true
     },
     "current": {
       "type": "boolean",
       "default": "false",
-      "note": "emits aria-current=\"page\" on either rendering; secondary shows the filled state, primary only the attribute (RFC §5)"
+      "note": "emits aria-current=\"page\" on either rendering; secondary shows the filled state, primary only the attribute (RFC §5)",
+      "optional": true
     },
     "onClick": {
       "type": "(e: MouseEvent) => void",

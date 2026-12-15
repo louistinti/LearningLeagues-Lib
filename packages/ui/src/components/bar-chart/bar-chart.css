@@ -1,0 +1,129 @@
+/* BarChart: the lengths are SVG attributes in percent and there is no viewBox,
+   so the text keeps its size at every width. */
+.ll-bar-chart {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+}
+.ll-bar-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--ll-s-6) * 4);
+  border: 1px dashed var(--ll-border);
+}
+
+/* Read, not seen. */
+.ll-bar-chart-read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  list-style: none;
+}
+
+.ll-bar-chart-drawing {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--ll-s-1);
+}
+.ll-bar-chart-unit {
+  grid-column: 1 / -1;
+  text-transform: uppercase;
+}
+
+/* Every tick is zero high and centred on its line, so equal gaps are exact. */
+.ll-bar-chart-axis {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: var(--ll-s-3);
+}
+.ll-bar-chart-tick {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 0;
+  white-space: nowrap;
+}
+
+.ll-bar-chart-plot {
+  position: relative;
+  grid-column: 2;
+  display: flex;
+  height: calc(var(--ll-s-6) * 4);
+  margin-top: var(--ll-s-3);
+}
+.ll-bar-chart-grid {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ll-bar-chart-line {
+  stroke: var(--ll-rule);
+  stroke-width: 1px;
+  stroke-dasharray: 3 3;
+}
+.ll-bar-chart-base {
+  stroke: var(--ll-border);
+  stroke-width: 1px;
+}
+
+.ll-bar-chart-column {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+}
+.ll-bar-chart-bar {
+  display: block;
+  width: 60%;
+  max-width: var(--ll-s-4);
+  height: 100%;
+  overflow: visible;
+}
+.ll-bar-chart-fill {
+  fill: var(--ll-accent);
+}
+.ll-bar-chart-value {
+  fill: var(--ll-fg);
+}
+
+.ll-bar-chart-labels {
+  grid-column: 2;
+  display: flex;
+  margin-top: var(--ll-s-1);
+}
+.ll-bar-chart-label {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 1px;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+/* SVG text keeps its own fill when the system forces colours. */
+@media (forced-colors: active) {
+  .ll-bar-chart-value {
+    fill: CanvasText;
+  }
+}

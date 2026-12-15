@@ -1,5 +1,8 @@
 export const meta = {
   name: "Button",
+  category: "action",
+  useWhen:
+    "A click that does something or leads somewhere important: start, submit, open a page. One primary per view.",
   description:
     "Action trigger: accent-filled primary with corner brackets, outlined secondary. Renders a native <a> when href is set (all measured site usages navigate), a native <button> otherwise.",
   variants: [{ variant: "primary" }, { variant: "secondary" }],

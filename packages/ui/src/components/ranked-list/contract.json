@@ -1,0 +1,30 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "RankedList",
+  "rfc": "RankedList.rfc.md",
+  "variants": [],
+  "props": {
+    "label": { "type": "string", "note": "names the list for screen readers; it is not shown" },
+    "items": {
+      "type": "{ id: string; label: ReactNode; value: number; valueText: string; icon?: ReactNode }[]",
+      "note": "already sorted, best first. value sets the length of the bar, clamped to 0 and max. valueText is the value as shown and read, such as \"14 pts\". icon is decoration and hidden: an Icon or an image up to 32 pixels"
+    },
+    "max": {
+      "type": "number",
+      "note": "the value of a full bar: the best score, or the highest possible one; 0 or less draws empty bars"
+    },
+    "highlightFirst": {
+      "type": "boolean",
+      "default": "true",
+      "optional": true,
+      "note": "paints the first row in the accent; turn it off when nobody has won"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "An ol named by label. Each li reads its position, its label and its valueText. The bar and the icon are hidden.",
+    "keyboard": "Nothing to do: nothing is focusable.",
+    "decisions": "The bar is a drawing of a value that is always written beside it. role list is set because Safari drops it from a list without markers. In a box up to 768 pixels wide the bar and the value move under the label; the reading order does not change."
+  }
+}

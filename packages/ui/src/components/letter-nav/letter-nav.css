@@ -1,0 +1,54 @@
+/* LetterNav: a wrapping row of square chips. */
+.ll-letter-nav {
+  min-width: 0;
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: uppercase;
+}
+.ll-letter-nav-list {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ll-s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ll-letter-nav-item {
+  margin: 0;
+  padding: 0;
+}
+.ll-letter-nav-link,
+.ll-letter-nav-empty {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ll-s-4);
+  height: var(--ll-s-4);
+  padding: 0 var(--ll-s-1);
+  border: 1px solid var(--ll-border);
+  border-radius: 0;
+  color: var(--ll-fg-dim);
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* A letter with no entry: no box, so it does not look like something to press. */
+.ll-letter-nav-empty {
+  border-color: transparent;
+  color: var(--ll-fg-mute);
+}
+.ll-letter-nav-link:hover {
+  border-color: var(--ll-accent);
+  color: var(--ll-accent);
+}
+.ll-letter-nav-link:focus-visible {
+  border-color: var(--ll-accent);
+  color: var(--ll-accent);
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}

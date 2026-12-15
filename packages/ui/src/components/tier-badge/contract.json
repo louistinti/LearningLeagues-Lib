@@ -1,0 +1,35 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "TierBadge",
+  "rfc": "TierBadge.rfc.md",
+  "variants": ["sm", "lg"],
+  "props": {
+    "tier": {
+      "type": "\"iron\" | \"bronze\" | \"silver\" | \"gold\" | \"platinum\" | \"emerald\" | \"diamond\" | \"master\" | \"grandmaster\" | \"challenger\"",
+      "note": "sets the written name and the crest colour"
+    },
+    "division": {
+      "type": "\"I\" | \"II\" | \"III\" | \"IV\"",
+      "optional": true,
+      "note": "ignored for master, grandmaster and challenger, which have none"
+    },
+    "lp": {
+      "type": "number",
+      "optional": true,
+      "note": "league points, written as \"68 LP\"; 0 is shown"
+    },
+    "size": {
+      "type": "\"sm\" | \"lg\"",
+      "default": "sm",
+      "optional": true,
+      "note": "sm is one line with a 24 pixel crest, lg is a centred stack with a 56 pixel crest"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A span holding a hidden crest and the rank as text, such as \"Gold IV 68 LP\".",
+    "keyboard": "Nothing to do: it is never focusable.",
+    "decisions": "The crest is decoration and hidden, because the name beside it says the same thing. The tier colour paints only the crest: the text is fg and fg-mute."
+  }
+}

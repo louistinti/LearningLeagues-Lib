@@ -1,0 +1,17 @@
+/* Icon: a line drawing in the surrounding text colour. The box is a spacing
+   step; the stroke is the drawing's own geometry, not a design value. */
+.ll-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  width: var(--ll-s-2);
+  height: var(--ll-s-2);
+}
+.ll-icon--sm {
+  width: var(--ll-s-15);
+  height: var(--ll-s-15);
+}
+.ll-icon--lg {
+  width: var(--ll-s-3);
+  height: var(--ll-s-3);
+}

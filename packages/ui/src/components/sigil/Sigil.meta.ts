@@ -42,6 +42,9 @@ const compass = () =>
 
 export const meta = {
   name: "Sigil",
+  category: "layout",
+  useWhen:
+    "The framed square that carries decorative art in a hero. Never for content that must be read.",
   description:
     "The framed decorative square beside a hero title: a bordered surface square, two inset rings, and the page's art inside the accent ring, drawn in the live accent. Decorative (aria-hidden), no label, no states — the parent grid sizes it.",
   variants: [],
@@ -51,7 +54,7 @@ export const meta = {
       props: {},
       children: {
         snippet:
-          '<svg viewBox="0 0 200 200" fill="none" stroke="currentColor">{/* hex frame */}…</svg>',
+          '<svg viewBox="0 0 200 200" fill="none" stroke="currentColor"><polygon points="100,20 170,60 170,140 100,180 30,140 30,60" /></svg>',
         node: hexFrame(),
       },
     },
@@ -60,7 +63,7 @@ export const meta = {
       props: {},
       children: {
         snippet:
-          '<svg viewBox="0 0 200 200" fill="none" stroke="currentColor">{/* compass */}…</svg>',
+          '<svg viewBox="0 0 200 200" fill="none" stroke="currentColor"><circle cx="100" cy="100" r="70" /><path d="M100 40l14 60-14 60-14-60z" /></svg>',
         node: compass(),
       },
     },

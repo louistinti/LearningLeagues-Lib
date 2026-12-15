@@ -1989,7 +1989,7 @@
     {
       "name": "Tabs",
       "category": "navigation",
-      "status": "draft",
+      "status": "stable",
       "description": "A full-width strip of tabs above one visible panel. The arrow keys move between the tabs and show each panel at once. The strip stacks when it is narrow, as on phones.",
       "useWhen": "Two to four versions of the same content, where people read one at a time: one build per archetype. If they need to compare them, show them all. For links to other pages, use Menu or plain links.",
       "renders": [

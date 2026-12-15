@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "Tabs",
   "rfc": "Tabs.rfc.md",
@@ -32,7 +32,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "A tablist named by label. Each tab controls its tabpanel, and each panel is named by its tab. Every panel is in the page; all but the open one are hidden.",
     "keyboard": "Tab reaches the open tab, then its panel. Left and Right move to the other tabs and wrap, Home and End go to the first and last. Moving opens the panel at once. Up and Down work too while the strip is stacked.",
     "decisions": "Automatic activation, because every panel is already rendered. The open tab has an accent underline and a raised background as well as aria-selected. The focus ring of a tab sits inside it."

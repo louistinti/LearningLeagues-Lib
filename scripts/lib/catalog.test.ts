@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { barrel, catalogJson, catalogMarkdown, llmsTxt, noEmDash } from "./catalog.ts";
+import { barrel, catalogJson, catalogMarkdown, llmsTxt, noEmDash, plain } from "./catalog.ts";
+import { exampleRunner, splitExample } from "./example-run.ts";
 import type { CatalogEntry } from "./catalog.ts";
 
 const entry: CatalogEntry = {
@@ -73,4 +74,24 @@ test("llms.txt and the package entry list every component", () => {
     /\(https:\/\/d\/components\/stat\.html\)/,
   );
   assert.match(barrel([entry]), /export \* from "\.\/components\/stat\/index\.ts";/);
+});
+
+test("the paper trail of a contract stays out of the catalogue", () => {
+  assert.equal(
+    plain("One size (RFC §7 Q2, Q7), always. Keep (the default) as is."),
+    "One size, always. Keep (the default) as is.",
+  );
+});
+
+test("an example runs as pasted: declarations first, then the JSX", () => {
+  assert.deepEqual(splitExample("const a = 1;\n\n<p>{a}</p>"), {
+    setup: "const a = 1;\n",
+    jsx: "<p>{a}</p>",
+  });
+  const run = exampleRunner("packages/ui/src/components", ["eyebrow"]);
+  assert.match(
+    run('const [t] = React.useState("Map");\n\n<Eyebrow>{t}</Eyebrow>'),
+    /^<span class="ll-eyebrow[^>]*>Map<\/span>$/,
+  );
+  assert.throws(() => run("<Eyebrow>{title}</Eyebrow>"), /title is not defined/);
 });

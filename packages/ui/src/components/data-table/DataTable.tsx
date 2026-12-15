@@ -1,4 +1,5 @@
 import React from "react";
+import { Icon } from "../icon/Icon.tsx";
 
 export interface DataTableColumn {
   key: string;
@@ -35,12 +36,18 @@ function dataTableCellClass(column: DataTableColumn): string {
 export function DataTable({ caption, hideCaption = false, columns, rows, note }: DataTableProps) {
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = React.useState(false);
+  const [hasMore, setHasMore] = React.useState(false);
+  const readEnd = (box: HTMLElement) =>
+    setHasMore(box.scrollWidth - box.clientWidth - Math.abs(box.scrollLeft) > 1);
 
   // A tab stop and a landmark only while there is something to scroll to.
   React.useEffect(() => {
     const box = scrollRef.current;
     if (!box) return;
-    const measure = () => setScrolls(box.scrollWidth > box.clientWidth);
+    const measure = () => {
+      setScrolls(box.scrollWidth > box.clientWidth);
+      readEnd(box);
+    };
     measure();
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(measure);
@@ -53,7 +60,7 @@ export function DataTable({ caption, hideCaption = false, columns, rows, note }:
   const hasNote = note !== undefined && note !== null && note !== false && note !== "";
 
   return (
-    <div className="ll-data-table">
+    <div className={`ll-data-table${hasMore ? " ll-data-table--more" : ""}`}>
       {(!hideCaption || hasNote) && (
         <div className="ll-data-table-head">
           {/* The real caption is in the table; this copy is for the eye. */}
@@ -67,6 +74,7 @@ export function DataTable({ caption, hideCaption = false, columns, rows, note }:
         role={scrolls ? "region" : undefined}
         aria-label={scrolls ? caption : undefined}
         tabIndex={scrolls ? 0 : undefined}
+        onScroll={(e) => readEnd(e.currentTarget)}
       >
         <table className="ll-data-table-table">
           <caption className="ll-data-table-caption">{caption}</caption>
@@ -113,6 +121,11 @@ export function DataTable({ caption, hideCaption = false, columns, rows, note }:
           </tbody>
         </table>
       </div>
+      {hasMore && (
+        <span className="ll-data-table-more">
+          <Icon name="chevron-right" size="sm" />
+        </span>
+      )}
     </div>
   );
 }

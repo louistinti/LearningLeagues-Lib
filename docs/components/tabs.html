@@ -357,6 +357,19 @@
       </details>
     </li>
     <li class="nav-item">
+      <a href="../components/notice.html">Notice</a>
+      <details>
+        <summary aria-label="Notice sections"></summary>
+        <ul class="sub">
+        <li><a href="../components/notice.html#examples">Examples</a></li>
+        <li><a href="../components/notice.html#guidelines">Guidelines</a></li>
+        <li><a href="../components/notice.html#accents">Accents</a></li>
+        <li><a href="../components/notice.html#props">Props</a></li>
+        <li><a href="../components/notice.html#accessibility">Accessibility</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-item">
       <a href="../components/progress-bar.html">ProgressBar</a>
       <details>
         <summary aria-label="ProgressBar sections"></summary>
@@ -525,17 +538,17 @@
 <p>Live renders — hover and keyboard states all work here.</p>
 <div class="stage stage--block">
   <div class="ll-tabs"><div class="ll-tabs-strip"><div class="ll-tabs-list" role="tablist" aria-label="Archetype"><button type="button" role="tab" class="ll-tabs-tab" id="_R_0_-tab-0-ex0" aria-controls="_R_0_-panel-0-ex0" aria-selected="true" tabindex="0"><span class="ll-eyebrow ll-eyebrow--accent">01</span><span class="ll-tabs-label">Enchanter</span></button><button type="button" role="tab" class="ll-tabs-tab" id="_R_0_-tab-1-ex0" aria-controls="_R_0_-panel-1-ex0" aria-selected="false" tabindex="-1"><span class="ll-eyebrow ll-eyebrow--dim">02</span><span class="ll-tabs-label">Engage</span></button><button type="button" role="tab" class="ll-tabs-tab" id="_R_0_-tab-2-ex0" aria-controls="_R_0_-panel-2-ex0" aria-selected="false" tabindex="-1"><span class="ll-eyebrow ll-eyebrow--dim">03</span><span class="ll-tabs-label">Poke</span></button></div></div><div role="tabpanel" class="ll-tabs-panel" id="_R_0_-panel-0-ex0" aria-labelledby="_R_0_-tab-0-ex0" tabindex="0"><table><thead><tr><th scope="col">Slot</th><th scope="col">Choice</th></tr></thead><tbody><tr><th scope="row">Rune</th><td>Summon Aery</td></tr><tr><th scope="row">Item</th><td>Ardent Censer</td></tr><tr><th scope="row">Boots</th><td>Ionian Boots of Lucidity</td></tr></tbody></table></div><div role="tabpanel" class="ll-tabs-panel" id="_R_0_-panel-1-ex0" aria-labelledby="_R_0_-tab-1-ex0" tabindex="0" hidden=""><table><thead><tr><th scope="col">Slot</th><th scope="col">Choice</th></tr></thead><tbody><tr><th scope="row">Rune</th><td>Aftershock</td></tr><tr><th scope="row">Item</th><td>Locket of the Iron Solari</td></tr><tr><th scope="row">Boots</th><td>Mobility Boots</td></tr></tbody></table></div><div role="tabpanel" class="ll-tabs-panel" id="_R_0_-panel-2-ex0" aria-labelledby="_R_0_-tab-2-ex0" tabindex="0" hidden=""><table><thead><tr><th scope="col">Slot</th><th scope="col">Choice</th></tr></thead><tbody><tr><th scope="row">Rune</th><td>Arcane Comet</td></tr><tr><th scope="row">Item</th><td>Luden&#x27;s Companion</td></tr><tr><th scope="row">Boots</th><td>Sorcerer&#x27;s Shoes</td></tr></tbody></table></div></div>
-  <div class="ll-tabs"><div class="ll-tabs-strip"><div class="ll-tabs-list" role="tablist" aria-label="Phase of the game"><button type="button" role="tab" class="ll-tabs-tab" id="_R_0_-tab-0-ex1" aria-controls="_R_0_-panel-0-ex1" aria-selected="false" tabindex="-1"><span class="ll-tabs-label">Early game</span></button><button type="button" role="tab" class="ll-tabs-tab" id="_R_0_-tab-1-ex1" aria-controls="_R_0_-panel-1-ex1" aria-selected="true" tabindex="0"><span class="ll-tabs-label">Mid game</span></button></div></div><div role="tabpanel" class="ll-tabs-panel" id="_R_0_-panel-0-ex1" aria-labelledby="_R_0_-tab-0-ex1" tabindex="0" hidden="">Trade when the enemy wave is smaller.</div><div role="tabpanel" class="ll-tabs-panel" id="_R_0_-panel-1-ex1" aria-labelledby="_R_0_-tab-1-ex1" tabindex="0">Push the side wave, then group for Dragon.</div></div>
+  <div class="ll-tabs"><div class="ll-tabs-strip"><div class="ll-tabs-list" role="tablist" aria-label="Vision plan"><button type="button" role="tab" class="ll-tabs-tab" id="_R_0_-tab-0-ex1" aria-controls="_R_0_-panel-0-ex1" aria-selected="false" tabindex="-1"><span class="ll-tabs-label">Blue side</span></button><button type="button" role="tab" class="ll-tabs-tab" id="_R_0_-tab-1-ex1" aria-controls="_R_0_-panel-1-ex1" aria-selected="true" tabindex="0"><span class="ll-tabs-label">Red side</span></button></div></div><div role="tabpanel" class="ll-tabs-panel" id="_R_0_-panel-0-ex1" aria-labelledby="_R_0_-tab-0-ex1" tabindex="0" hidden="">Ward the river bush before you push.</div><div role="tabpanel" class="ll-tabs-panel" id="_R_0_-panel-1-ex1" aria-labelledby="_R_0_-tab-1-ex1" tabindex="0">Ward the tribush, then look at the river.</div></div>
 </div>
 <pre class="code"><code>&lt;Tabs
   label=&quot;Archetype&quot;
   items={[
-    { id: &quot;enchanter&quot;, tag: &quot;01&quot;, label: &quot;Enchanter&quot;, panel: &lt;EnchanterBuild /&gt; },
-    { id: &quot;engage&quot;, tag: &quot;02&quot;, label: &quot;Engage&quot;, panel: &lt;EngageBuild /&gt; },
-    { id: &quot;poke&quot;, tag: &quot;03&quot;, label: &quot;Poke&quot;, panel: &lt;PokeBuild /&gt; },
+    { id: &quot;enchanter&quot;, tag: &quot;01&quot;, label: &quot;Enchanter&quot;, panel: &lt;p&gt;Summon Aery, then Ardent Censer.&lt;/p&gt; },
+    { id: &quot;engage&quot;, tag: &quot;02&quot;, label: &quot;Engage&quot;, panel: &lt;p&gt;Aftershock, then Locket of the Iron Solari.&lt;/p&gt; },
+    { id: &quot;poke&quot;, tag: &quot;03&quot;, label: &quot;Poke&quot;, panel: &lt;p&gt;Arcane Comet, then Luden's Companion.&lt;/p&gt; },
   ]}
 /&gt;
-&lt;Tabs label=&quot;Phase of the game&quot; defaultValue=&quot;mid&quot; items={[{&quot;id&quot;:&quot;early&quot;,&quot;label&quot;:&quot;Early game&quot;,&quot;panel&quot;:&quot;Trade when the enemy wave is smaller.&quot;},{&quot;id&quot;:&quot;mid&quot;,&quot;label&quot;:&quot;Mid game&quot;,&quot;panel&quot;:&quot;Push the side wave, then group for Dragon.&quot;}]} /&gt;</code></pre>
+&lt;Tabs label=&quot;Vision plan&quot; defaultValue=&quot;red&quot; items={[{&quot;id&quot;:&quot;blue&quot;,&quot;label&quot;:&quot;Blue side&quot;,&quot;panel&quot;:&quot;Ward the river bush before you push.&quot;},{&quot;id&quot;:&quot;red&quot;,&quot;label&quot;:&quot;Red side&quot;,&quot;panel&quot;:&quot;Ward the tribush, then look at the river.&quot;}]} /&gt;</code></pre>
 <h2 id="guidelines">Guidelines</h2>
 <div class="golden">
   <p class="golden-title">Golden rules</p>

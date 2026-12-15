@@ -21,8 +21,7 @@
   border-radius: 0;
 }
 .ll-arrow-link-text {
-  min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .ll-arrow-link:hover .ll-arrow-link-text {
   text-decoration: underline;

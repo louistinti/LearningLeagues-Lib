@@ -3,6 +3,7 @@
 .ll-line-chart {
   box-sizing: border-box;
   position: relative;
+  width: 100%;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -18,7 +19,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: calc(var(--ll-s-8) * 2);
+  height: calc(var(--ll-s-6) * 4);
   border: 1px dashed var(--ll-border);
 }
 
@@ -42,6 +43,12 @@
   padding-top: var(--ll-s-1);
 }
 
+.ll-line-chart-unit {
+  grid-column: 1 / -1;
+  margin-bottom: var(--ll-s-2);
+  text-transform: uppercase;
+}
+
 /* Every tick is zero high and centred on its line, so equal gaps are exact. */
 .ll-line-chart-axis {
   display: flex;
@@ -59,7 +66,7 @@
 .ll-line-chart-plot {
   display: block;
   width: 100%;
-  height: calc(var(--ll-s-8) * 2);
+  height: calc(var(--ll-s-6) * 4);
   overflow: visible;
 }
 .ll-line-chart-frame {
@@ -114,4 +121,11 @@
 .ll-line-chart-label {
   fill: var(--ll-fg-mute);
   text-transform: uppercase;
+}
+/* SVG text keeps its own fill when the system forces colours. */
+@media (forced-colors: active) {
+  .ll-line-chart-value,
+  .ll-line-chart-label {
+    fill: CanvasText;
+  }
 }

@@ -54,7 +54,13 @@ function barChartTicks(values, max) {
       top = step * parts;
     }
   }
-  return Array.from({ length: parts + 1 }, (_, i) => top * i / parts);
+  return Array.from(
+    { length: parts + 1 },
+    (_, i) => (
+      // Without the rounding a custom format prints 0.6000000000000001.
+      Number((top * i / parts).toPrecision(12))
+    )
+  );
 }
 function BarChart({ label, data, max, format = barChartFormat, unit }) {
   if (data.length === 0)
@@ -294,24 +300,35 @@ function ChoiceGroup({
   markers = false,
   name,
   layout = "rows",
-  error
+  help,
+  error,
+  required = false,
+  id
 }) {
   const autoId = React.useId();
   const legendId = `${autoId}-legend`;
   const errorId = `${autoId}-error`;
+  const helpId = `${autoId}-help`;
+  const describedBy = [error ? errorId : null, help ? helpId : null].filter(Boolean).join(" ");
   return <fieldset
     className={`ll-choice-group ll-choice-group--${layout}`}
     role="radiogroup"
+    id={id}
     aria-labelledby={legendId}
+    aria-required={required || void 0}
     aria-invalid={error ? true : void 0}
-    aria-describedby={error ? errorId : void 0}
+    aria-describedby={describedBy || void 0}
   >
       <legend
     className={`ll-choice-group-legend${hideLabel ? " ll-choice-group-legend--hidden" : ""}`}
     id={legendId}
   >
         {label}
+        {required && <span className="ll-choice-group-required"> (required)</span>}
       </legend>
+      {help && <span className="ll-choice-group-help" id={helpId}>
+          {help}
+        </span>}
       <div className="ll-choice-group-options">
         {options.map((option, i) => {
     const labelId = `${autoId}-${i}-label`;
@@ -327,6 +344,7 @@ function ChoiceGroup({
       value={option.value}
       checked={value === void 0 ? void 0 : option.value === value}
       defaultChecked={value === void 0 ? option.value === defaultValue : void 0}
+      required={required}
       disabled={option.disabled}
       aria-labelledby={option.description ? labelId : void 0}
       aria-describedby={option.description ? descriptionId : void 0}
@@ -346,9 +364,14 @@ function ChoiceGroup({
             </label>;
   })}
       </div>
-      {error && <span className="ll-choice-group-error" id={errorId}>
-          <span className="ll-choice-group-error-word">Error:</span> {error}
-        </span>}
+      {
+    /* Always in the page, so a screen reader hears the error appear. */
+  }
+      <span className="ll-choice-group-live" aria-live="polite">
+        {error && <span className="ll-choice-group-error" id={errorId}>
+            <span className="ll-choice-group-error-word">Error:</span> {error}
+          </span>}
+      </span>
     </fieldset>;
 }
 
@@ -363,10 +386,15 @@ function dataTableCellClass(column) {
 function DataTable({ caption, hideCaption = false, columns, rows, note }) {
   const scrollRef = React.useRef(null);
   const [scrolls, setScrolls] = React.useState(false);
+  const [hasMore, setHasMore] = React.useState(false);
+  const readEnd = (box) => setHasMore(box.scrollWidth - box.clientWidth - Math.abs(box.scrollLeft) > 1);
   React.useEffect(() => {
     const box = scrollRef.current;
     if (!box) return;
-    const measure = () => setScrolls(box.scrollWidth > box.clientWidth);
+    const measure = () => {
+      setScrolls(box.scrollWidth > box.clientWidth);
+      readEnd(box);
+    };
     measure();
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(measure);
@@ -376,7 +404,7 @@ function DataTable({ caption, hideCaption = false, columns, rows, note }) {
   }, []);
   const markKey = (columns.find((c) => c.rowHeader) ?? columns[0])?.key;
   const hasNote = note !== void 0 && note !== null && note !== false && note !== "";
-  return <div className="ll-data-table">
+  return <div className={`ll-data-table${hasMore ? " ll-data-table--more" : ""}`}>
       {(!hideCaption || hasNote) && <div className="ll-data-table-head">
           {
     /* The real caption is in the table; this copy is for the eye. */
@@ -390,6 +418,7 @@ function DataTable({ caption, hideCaption = false, columns, rows, note }) {
     role={scrolls ? "region" : void 0}
     aria-label={scrolls ? caption : void 0}
     tabIndex={scrolls ? 0 : void 0}
+    onScroll={(e) => readEnd(e.currentTarget)}
   >
         <table className="ll-data-table-table">
           <caption className="ll-data-table-caption">{caption}</caption>
@@ -424,6 +453,9 @@ function DataTable({ caption, hideCaption = false, columns, rows, note }) {
           </tbody>
         </table>
       </div>
+      {hasMore && <span className="ll-data-table-more">
+          <Icon name="chevron-right" size="sm" />
+        </span>}
     </div>;
 }
 
@@ -467,6 +499,7 @@ function DialogWindow({
     const dialog = dialogRef.current;
     if (dialog && typeof dialog.showModal === "function" && !dialog.matches(":modal")) {
       const inside = dialog.contains(document.activeElement) ? document.activeElement : null;
+      if (window.innerWidth > document.documentElement.clientWidth) dialog.dataset.gutter = "";
       dialog.removeAttribute("open");
       dialog.showModal();
       inside?.focus();
@@ -495,7 +528,12 @@ function DialogWindow({
       onClose();
     }}
     onClose={(e) => {
-      if (e.target === e.currentTarget) onClose();
+      const dialog = e.currentTarget;
+      if (e.target !== dialog) return;
+      onClose();
+      setTimeout(() => {
+        if (dialog.isConnected && !dialog.open) dialog.showModal();
+      });
     }}
     onMouseDown={(e) => {
       pressedBackdrop.current = dialogBackdropHit(e);
@@ -611,7 +649,7 @@ function glossPlace(button, bubble) {
   bubble.style.setProperty("--gloss-left", `${left}px`);
   bubble.style.setProperty(
     "--gloss-top",
-    `${above ? anchor.top - gap - height : anchor.bottom + gap}px`
+    `${above ? Math.max(gap, anchor.top - gap - height) : anchor.bottom + gap}px`
   );
   bubble.dataset.side = above ? "above" : "below";
 }
@@ -689,6 +727,7 @@ function Gloss({ children, definition, term }) {
 
 // ── Icon (icon) ──
 const ICON_PATHS = {
+  alert: <path d="M12 3l10 18H2zM12 10v5M12 17v2" />,
   "arrow-left": <path d="M20 12H4M10 6l-6 6 6 6" />,
   "arrow-right": <path d="M4 12h16M14 6l6 6-6 6" />,
   check: <path d="M4 12.5l5 5L20 6.5" />,
@@ -714,6 +753,10 @@ const ICON_PATHS = {
       <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
     </>,
   hex: <path d="M12 2l9 5v10l-9 5-9-5V7z" />,
+  info: <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v6M12 7v2" />
+    </>,
   menu: <path d="M3 6h18M3 12h18M3 18h18" />,
   minus: <path d="M4 12h16" />,
   play: <path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none" />,
@@ -808,9 +851,22 @@ function lineChartTicks(values, min, max) {
   if (min === void 0) low = Math.floor(low / step + 1e-9) * step;
   if (max === void 0) high = Math.ceil(high / step - 1e-9) * step;
   const parts = min === void 0 && max === void 0 ? Math.max(1, Math.round((high - low) / step)) : 2;
-  return Array.from({ length: parts + 1 }, (_, i) => low + (high - low) * i / parts);
+  return Array.from(
+    { length: parts + 1 },
+    (_, i) => (
+      // Without the rounding a custom format prints 0.6000000000000001.
+      Number((low + (high - low) * i / parts).toPrecision(12))
+    )
+  );
 }
-function LineChart({ label, data, min, max, format = lineChartFormat }) {
+function LineChart({
+  label,
+  data,
+  min,
+  max,
+  format = lineChartFormat,
+  unit
+}) {
   const points = data.filter((d) => Number.isFinite(d.value));
   if (points.length === 0)
     return <p className="ll-line-chart ll-line-chart-empty">
@@ -839,9 +895,10 @@ function LineChart({ label, data, min, max, format = lineChartFormat }) {
     /* The list is the chart for screen readers, the drawing is for the eye. */
   }
       <ul className="ll-line-chart-read" role="list" aria-label={label}>
-        {points.map((p, i) => <li key={i}>{`${p.label}: ${format(p.value)}`}</li>)}
+        {points.map((p, i) => <li key={i}>{`${p.label}: ${format(p.value)}${unit ? ` ${unit}` : ""}`}</li>)}
       </ul>
       <div className="ll-line-chart-drawing" aria-hidden="true">
+        {unit && <span className="ll-line-chart-unit">{unit}</span>}
         <div className="ll-line-chart-axis">
           {[...ticks].reverse().map((t) => <span key={t} className="ll-line-chart-tick">
               {format(t)}
@@ -908,38 +965,59 @@ function LineChart({ label, data, min, max, format = lineChartFormat }) {
 
 // ── Menu (menu) ──
 const MENU_EDGE = 8;
-function Menu({ label, trigger, items, value, onSelect, align = "start" }) {
+const MENU_GAP = 4;
+function menuPlace(button, list, align) {
+  const view = document.documentElement;
+  const anchor = button.getBoundingClientRect();
+  list.style.maxHeight = "";
+  const { width, height } = list.getBoundingClientRect();
+  const below = view.clientHeight - anchor.bottom - MENU_GAP - MENU_EDGE;
+  const above = anchor.top - MENU_GAP - MENU_EDGE;
+  const isAbove = height > below && above > below;
+  const room = Math.max(0, isAbove ? above : below);
+  const left = align === "end" ? anchor.right - width : anchor.left;
+  list.style.maxHeight = `${room}px`;
+  list.style.left = `${Math.max(MENU_EDGE, Math.min(left, view.clientWidth - MENU_EDGE - width))}px`;
+  list.style.top = `${isAbove ? anchor.top - MENU_GAP - Math.min(height, room) : anchor.bottom + MENU_GAP}px`;
+}
+function Menu({
+  label,
+  trigger,
+  items,
+  value,
+  defaultValue,
+  onChange,
+  align = "start"
+}) {
   const listId = React.useId();
   const rootRef = React.useRef(null);
   const triggerRef = React.useRef(null);
   const listRef = React.useRef(null);
   const [active, setActive] = React.useState(-1);
-  const [picked, setPicked] = React.useState();
+  const [picked, setPicked] = React.useState(defaultValue);
   const isOpen = active >= 0;
   const chosen = value ?? picked;
   const hasCurrent = items.some((item) => "href" in item && item.current);
   React.useEffect(() => {
     if (!isOpen) return;
-    const keepOnScreen = () => {
-      const list = listRef.current;
-      if (!list) return;
-      list.style.translate = "none";
-      const { left, right } = list.getBoundingClientRect();
-      const overflow = document.documentElement.clientWidth - MENU_EDGE - right;
-      const shift = Math.max(MENU_EDGE - left, Math.min(0, overflow));
-      list.style.translate = `${shift}px`;
+    const list = listRef.current;
+    const place = () => {
+      if (list && triggerRef.current) menuPlace(triggerRef.current, list, align);
     };
     const closeOutside = (e) => {
       if (!rootRef.current?.contains(e.target)) setActive(-1);
     };
-    keepOnScreen();
-    window.addEventListener("resize", keepOnScreen);
+    list?.togglePopover?.(true);
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
     document.addEventListener("pointerdown", closeOutside);
     return () => {
-      window.removeEventListener("resize", keepOnScreen);
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
       document.removeEventListener("pointerdown", closeOutside);
     };
-  }, [isOpen]);
+  }, [isOpen, align]);
   React.useEffect(() => {
     if (active >= 0) listRef.current?.children[active]?.focus();
   }, [active]);
@@ -1009,7 +1087,8 @@ function Menu({ label, trigger, items, value, onSelect, align = "start" }) {
       {isOpen && <div
     ref={listRef}
     id={listId}
-    className={`ll-menu-list ll-menu-list--${align}`}
+    className="ll-menu-list"
+    popover="manual"
     role="menu"
     aria-label={label}
   >
@@ -1040,7 +1119,7 @@ function Menu({ label, trigger, items, value, onSelect, align = "start" }) {
       aria-checked={isChosen}
       onClick={() => {
         setPicked(item.value);
-        onSelect?.(item.value);
+        onChange?.(item.value);
         close();
       }}
     >
@@ -1070,6 +1149,40 @@ function MetaStrip({ items, tone = "dim", valueTone = "mute" }) {
     );
   })}
     </ul>;
+}
+
+// ── Notice (notice) ──
+const NOTICE_TONES = {
+  info: { icon: "info", word: "" },
+  success: { icon: "check", word: "Success: " },
+  warn: { icon: "alert", word: "Warning: " },
+  danger: { icon: "alert", word: "Error: " }
+};
+function Notice({
+  tone = "info",
+  title,
+  children,
+  action,
+  onDismiss,
+  dismissLabel = "Dismiss",
+  live = tone === "danger" ? "assertive" : "polite"
+}) {
+  const { icon, word } = NOTICE_TONES[tone];
+  return <div
+    className={`ll-notice ll-notice--${tone}`}
+    role={live === "off" ? void 0 : live === "assertive" ? "alert" : "status"}
+  >
+      <span className="ll-notice-icon">
+        <Icon name={icon} />
+      </span>
+      <div className="ll-notice-text">
+        {word && <span className="ll-notice-word">{word}</span>}
+        {title && <p className="ll-notice-title">{title}</p>}
+        {children && <div className="ll-notice-body">{children}</div>}
+      </div>
+      {action && <div className="ll-notice-action">{action}</div>}
+      {onDismiss && <IconButton icon="close" label={dismissLabel} onClick={() => onDismiss()} />}
+    </div>;
 }
 
 // ── ProgressBar (progress-bar) ──
@@ -1174,7 +1287,8 @@ function SelectField({
   const errorId = `${controlId}-error`;
   const helpId = `${controlId}-help`;
   const describedBy = [error ? errorId : null, help ? helpId : null].filter(Boolean).join(" ");
-  const hasPlaceholder = placeholder !== void 0;
+  const hasEmpty = options.some((option) => option.value === "");
+  const hasPlaceholder = placeholder !== void 0 || value === "" && !hasEmpty;
   return <div className="ll-select-field">
       <label className="ll-select-field-label" htmlFor={controlId}>
         {label}
@@ -1213,9 +1327,14 @@ function SelectField({
           <Icon name="chevron-down" />
         </span>
       </span>
-      {error && <span className="ll-select-field-error" id={errorId}>
-          <span className="ll-select-field-error-word">Error:</span> {error}
-        </span>}
+      {
+    /* Always in the page, so a screen reader hears the error appear. */
+  }
+      <span className="ll-select-field-live" aria-live="polite">
+        {error && <span className="ll-select-field-error" id={errorId}>
+            <span className="ll-select-field-error-word">Error:</span> {error}
+          </span>}
+      </span>
       {help && <span className="ll-select-field-help" id={helpId}>
           {help}
         </span>}
@@ -1426,9 +1545,14 @@ function TextField({
               <Icon name="search" />
             </span>}
         </span>}
-      {error && <span className="ll-text-field-error" id={errorId}>
-          <span className="ll-text-field-error-word">Error:</span> {error}
-        </span>}
+      {
+    /* Always in the page, so a screen reader hears the error appear. */
+  }
+      <span className="ll-text-field-live" aria-live="polite">
+        {error && <span className="ll-text-field-error" id={errorId}>
+            <span className="ll-text-field-error-word">Error:</span> {error}
+          </span>}
+      </span>
       {help && <span className="ll-text-field-help" id={helpId}>
           {help}
         </span>}
@@ -1539,5 +1663,5 @@ function Toc({ items, label = "Contents", activeId, offset }) {
     </nav>;
 }
 
-window.LL = Object.assign(window.LL || {}, { ArrowLink, Badge, BarChart, Breadcrumb, Button, Callout, Card, Checkbox, ChoiceGroup, DataTable, DescriptionList, Dialog, EmptyState, ErrorCard, Eyebrow, Gloss, Icon, IconButton, Kbd, LetterNav, LineChart, Menu, MetaStrip, ProgressBar, PullQuote, RankedList, SectionHead, SelectField, Sigil, Stat, Switch, Tabs, TextField, TierBadge, Toc });
+window.LL = Object.assign(window.LL || {}, { ArrowLink, Badge, BarChart, Breadcrumb, Button, Callout, Card, Checkbox, ChoiceGroup, DataTable, DescriptionList, Dialog, EmptyState, ErrorCard, Eyebrow, Gloss, Icon, IconButton, Kbd, LetterNav, LineChart, Menu, MetaStrip, Notice, ProgressBar, PullQuote, RankedList, SectionHead, SelectField, Sigil, Stat, Switch, Tabs, TextField, TierBadge, Toc });
 })();

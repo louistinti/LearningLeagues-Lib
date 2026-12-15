@@ -53,8 +53,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .ll-switch-label {
   color: var(--ll-fg-dim);

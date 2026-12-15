@@ -28,6 +28,11 @@
       "optional": true,
       "default": "up to 2 decimals, commas for thousands",
       "note": "writes the axis, the last value and the values read by screen readers; put the unit here"
+    },
+    "unit": {
+      "type": "string",
+      "optional": true,
+      "note": "written once above the axis, and after each value for screen readers"
     }
   },
   "a11y": {

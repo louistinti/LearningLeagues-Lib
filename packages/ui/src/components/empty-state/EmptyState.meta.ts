@@ -4,7 +4,7 @@ export const meta = {
   name: "EmptyState",
   category: "feedback",
   useWhen:
-    "The place of a list, a table or a result that has nothing to show yet, with what to do next. For an error or a tip next to content use Callout.",
+    "The place of a list, a table or a result that has nothing to show yet, with what to do next. For a message about what just happened use Notice, for a tip next to content use Callout.",
   description:
     "A framed block with a line drawing, a title, one or two sentences and one action. Two columns, stacked and centred when it is narrow.",
   variants: [],

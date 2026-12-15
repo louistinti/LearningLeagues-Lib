@@ -199,8 +199,7 @@
   border-radius: 0;
 }
 .ll-arrow-link-text {
-  min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .ll-arrow-link:hover .ll-arrow-link-text {
   text-decoration: underline;
@@ -226,6 +225,9 @@
 .ll-badge {
   box-sizing: border-box;
   display: inline-block;
+  /* Never stretched by a grid or a flex row. */
+  width: fit-content;
+  height: fit-content;
   max-width: 100%;
   margin: 0;
   padding: var(--ll-s-05) var(--ll-s-125);
@@ -242,7 +244,7 @@
   text-transform: uppercase;
   text-align: center;
   vertical-align: middle;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .ll-badge--neutral {
@@ -266,7 +268,7 @@
   border-color: transparent;
   background: var(--ll-surface-2);
 }
-.ll-badge--soft.ll-badge--accent,
+/* Accent keeps surface-2: accent-soft is gold whatever the accent of the page. */
 .ll-badge--soft.ll-badge--warn {
   background: var(--ll-accent-soft);
 }
@@ -282,6 +284,7 @@
 .ll-bar-chart {
   box-sizing: border-box;
   position: relative;
+  width: 100%;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -398,6 +401,12 @@
   text-align: center;
   text-transform: uppercase;
   overflow-wrap: anywhere;
+}
+/* SVG text keeps its own fill when the system forces colours. */
+@media (forced-colors: active) {
+  .ll-bar-chart-value {
+    fill: CanvasText;
+  }
 }
 
 /* Breadcrumb: a wrapping row of mono links. The chevron belongs to the item it
@@ -642,15 +651,14 @@
   color: var(--ll-fg);
 }
 
-/* Card: the framed surface. min-height (not height) fills the grid cell, so
-   a direct grid or flex child keeps its native stretch too. */
+/* Card: the framed surface. As a direct child of a grid or a flex row it
+   stretches with its neighbours. */
 .ll-card {
   box-sizing: border-box;
   position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 100%;
   margin: 0;
   background: var(--ll-surface);
   border: 1px solid var(--ll-border);
@@ -863,6 +871,14 @@
   outline-offset: 3px;
 }
 
+/* Forced colours replace both border colours by one: the brackets take the
+   system's own highlight. */
+@media (forced-colors: active) {
+  .ll-card::before {
+    border-color: Highlight;
+  }
+}
+
 /* Body and footer sit above the stretched control, let a press through, and
    take it back on their own controls. No z-index: it would trap a bubble
    opened inside the card under the next one. */
@@ -941,8 +957,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .ll-checkbox-label {
   color: var(--ll-fg-dim);
@@ -1131,13 +1146,8 @@ li + li > .ll-checkbox--row {
    moves to the top corner. */
 .ll-choice-group--cards .ll-choice-group-options {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--ll-s-8) * 3)), 1fr));
   gap: var(--ll-s-2);
-}
-@media (width <= 768px) /* --ll-breakpoint-md */ {
-  .ll-choice-group--cards .ll-choice-group-options {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 .ll-choice-group--cards .ll-choice-group-option {
   flex-direction: column;
@@ -1224,10 +1234,25 @@ li + li > .ll-checkbox--row {
 .ll-choice-group .ll-choice-group-option--disabled .ll-choice-group-label {
   color: var(--ll-fg-mute);
 }
+.ll-choice-group-required {
+  color: var(--ll-fg-mute);
+}
+.ll-choice-group-help {
+  display: block;
+  margin-bottom: var(--ll-s-15);
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+}
 
 /* DataTable: a framed table with dashed rows. The frame stays put and the
    table scrolls sideways inside it when it does not fit. */
 .ll-data-table {
+  position: relative;
   box-sizing: border-box;
   min-width: 0;
   max-width: 100%;
@@ -1261,10 +1286,25 @@ li + li > .ll-checkbox--row {
 .ll-data-table-scroll {
   position: relative;
   overflow-x: auto;
+  scrollbar-color: var(--ll-fg-mute) var(--ll-surface);
 }
 .ll-data-table-scroll:focus-visible {
   outline: 2px solid var(--ll-accent);
   outline-offset: -2px;
+}
+
+/* The table goes on to the right: a mark on the edge until the last column. */
+.ll-data-table-more {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  background: var(--ll-surface);
+  border-left: 1px solid var(--ll-accent);
+  color: var(--ll-accent);
+  pointer-events: none;
 }
 
 .ll-data-table-table {
@@ -1343,8 +1383,9 @@ li + li > .ll-checkbox--row {
   text-transform: uppercase;
 }
 
+/* accent-soft is gold whatever the accent of the page. */
 .ll-data-table-row--you {
-  background: var(--ll-accent-soft);
+  background: var(--ll-surface-2);
 }
 .ll-data-table-row--you > .ll-data-table-cell {
   color: var(--ll-fg);
@@ -1497,6 +1538,10 @@ li + li > .ll-checkbox--row {
   height: fit-content;
   max-height: calc(100dvh - 2 * var(--ll-s-2));
   margin: auto;
+  /* Only when head and footer alone are taller than the screen (a 400% zoom):
+     otherwise the body is what scrolls. */
+  overflow-y: auto;
+  scrollbar-color: var(--ll-fg-mute) var(--ll-surface);
 }
 .ll-dialog--side:modal {
   width: 100%;
@@ -1511,6 +1556,10 @@ li + li > .ll-checkbox--row {
 }
 html:has(.ll-dialog:modal) {
   overflow: hidden;
+}
+/* The script sets data-gutter when the page had a scrollbar, so nothing moves
+   sideways when it goes. */
+html:has(.ll-dialog[data-gutter]:modal) {
   scrollbar-gutter: stable;
 }
 
@@ -1525,21 +1574,14 @@ html:has(.ll-dialog:modal) {
   pointer-events: none;
 }
 .ll-dialog::before {
-  top: -1px;
-  left: -1px;
+  top: 0;
+  left: 0;
   border-width: 1px 0 0 1px;
 }
 .ll-dialog::after {
-  right: -1px;
-  bottom: -1px;
-  border-width: 0 1px 1px 0;
-}
-.ll-dialog--side:modal::before {
-  top: 0;
-}
-.ll-dialog--side:modal::after {
   right: 0;
   bottom: 0;
+  border-width: 0 1px 1px 0;
 }
 
 /* The close button moves above the title when the longest word of the title
@@ -1592,6 +1634,9 @@ html:has(.ll-dialog:modal) {
   letter-spacing: var(--ll-type-body-tracking);
   text-transform: var(--ll-type-body-case);
   color: var(--ll-fg-dim);
+}
+.ll-dialog:modal .ll-dialog-body {
+  min-height: calc(var(--ll-s-8) * 2);
 }
 .ll-dialog-body:focus-visible {
   outline: 2px solid var(--ll-accent);
@@ -1700,7 +1745,6 @@ html:has(.ll-dialog:modal) {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 100%;
   margin: 0;
   padding: var(--ll-s-3);
   background: var(--ll-surface);
@@ -1834,6 +1878,7 @@ html:has(.ll-dialog:modal) {
   text-align: inherit;
   text-transform: inherit;
   white-space: normal;
+  overflow-wrap: break-word;
   text-decoration: underline dotted 1px var(--ll-fg-mute);
   text-underline-offset: 3px;
   user-select: text;
@@ -2053,6 +2098,7 @@ html:has(.ll-dialog:modal) {
 .ll-line-chart {
   box-sizing: border-box;
   position: relative;
+  width: 100%;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -2068,7 +2114,7 @@ html:has(.ll-dialog:modal) {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: calc(var(--ll-s-8) * 2);
+  height: calc(var(--ll-s-6) * 4);
   border: 1px dashed var(--ll-border);
 }
 
@@ -2092,6 +2138,12 @@ html:has(.ll-dialog:modal) {
   padding-top: var(--ll-s-1);
 }
 
+.ll-line-chart-unit {
+  grid-column: 1 / -1;
+  margin-bottom: var(--ll-s-2);
+  text-transform: uppercase;
+}
+
 /* Every tick is zero high and centred on its line, so equal gaps are exact. */
 .ll-line-chart-axis {
   display: flex;
@@ -2109,7 +2161,7 @@ html:has(.ll-dialog:modal) {
 .ll-line-chart-plot {
   display: block;
   width: 100%;
-  height: calc(var(--ll-s-8) * 2);
+  height: calc(var(--ll-s-6) * 4);
   overflow: visible;
 }
 .ll-line-chart-frame {
@@ -2165,6 +2217,13 @@ html:has(.ll-dialog:modal) {
   fill: var(--ll-fg-mute);
   text-transform: uppercase;
 }
+/* SVG text keeps its own fill when the system forces colours. */
+@media (forced-colors: active) {
+  .ll-line-chart-value,
+  .ll-line-chart-label {
+    fill: CanvasText;
+  }
+}
 
 /* Menu: a quiet button and the list it opens. */
 .ll-menu {
@@ -2196,7 +2255,6 @@ html:has(.ll-dialog:modal) {
   display: inline-flex;
   align-items: center;
   gap: var(--ll-s-1);
-  min-width: 0;
   min-height: var(--ll-s-5);
   padding: var(--ll-s-05) var(--ll-s-15);
 }
@@ -2204,8 +2262,7 @@ html:has(.ll-dialog:modal) {
   display: inline-flex;
   align-items: center;
   gap: var(--ll-s-1);
-  min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .ll-menu-trigger:hover,
 .ll-menu-trigger[aria-expanded="true"],
@@ -2219,35 +2276,27 @@ html:has(.ll-dialog:modal) {
   right: var(--ll-s-15);
   bottom: var(--ll-s-05);
   left: var(--ll-s-15);
-  height: 1px;
-  background: currentColor;
+  border-bottom: 1px solid currentColor;
 }
 .ll-menu-trigger:focus-visible {
   outline: 2px solid var(--ll-accent);
   outline-offset: 3px;
 }
-/* The script shifts the list sideways when it would leave the window. The
-   height leaves room for the site header, where this menu lives. */
+/* The script sets left, top and the height left in the window. */
 .ll-menu-list {
   box-sizing: border-box;
-  position: absolute;
-  top: calc(100% + var(--ll-s-05));
+  position: fixed;
+  inset: auto;
   z-index: var(--ll-z-menu);
   width: max-content;
   min-width: calc(var(--ll-s-5) * 4);
   max-width: calc(100vw - var(--ll-s-3));
-  max-height: calc(100vh - var(--ll-nav-h) - var(--ll-s-2));
+  height: auto;
   overflow-y: auto;
   margin: 0;
   padding: var(--ll-s-05);
   background: var(--ll-surface);
   border: 1px solid var(--ll-border);
-}
-.ll-menu-list--start {
-  left: 0;
-}
-.ll-menu-list--end {
-  right: 0;
 }
 .ll-menu-item {
   position: relative;
@@ -2283,8 +2332,7 @@ html:has(.ll-dialog:modal) {
   top: var(--ll-s-1);
   bottom: var(--ll-s-1);
   left: 0;
-  width: 2px;
-  background: var(--ll-accent);
+  border-left: 2px solid var(--ll-accent);
 }
 .ll-menu-item:hover,
 .ll-menu-item:focus-visible {
@@ -2346,6 +2394,80 @@ html:has(.ll-dialog:modal) {
    ([data-accent] / [data-role]), like the Eyebrow's accent tone. */
 .ll-meta-strip-value--accent {
   color: var(--ll-accent);
+}
+
+/* Notice: what just happened, in one line or two. The tone colours the edge
+   and the icon; the words stay in the text colours. */
+.ll-notice {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ll-s-15) var(--ll-s-2);
+  width: 100%;
+  min-width: 0;
+  padding: var(--ll-s-2);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  border-left: 2px solid var(--ll-fg-mute);
+}
+.ll-notice--success {
+  border-left-color: var(--ll-success);
+}
+.ll-notice--warn {
+  border-left-color: var(--ll-warn);
+}
+.ll-notice--danger {
+  border-left-color: var(--ll-danger);
+}
+.ll-notice-icon {
+  display: flex;
+  flex: none;
+  color: var(--ll-fg-dim);
+}
+.ll-notice--success .ll-notice-icon {
+  color: var(--ll-success);
+}
+.ll-notice--warn .ll-notice-icon {
+  color: var(--ll-warn);
+}
+.ll-notice--danger .ll-notice-icon {
+  color: var(--ll-danger);
+}
+.ll-notice-text {
+  flex: 1 1 calc(var(--ll-s-8) * 2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-notice-title,
+.ll-notice-body {
+  margin: 0;
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  line-height: var(--ll-type-body-sm-line-height);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  color: var(--ll-fg-dim);
+}
+.ll-notice-title {
+  font-weight: var(--ll-type-button-weight);
+  color: var(--ll-fg);
+}
+.ll-notice-action {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+/* Read, not seen: the icon already shows the tone. */
+.ll-notice-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ProgressBar: ProgressBar.rfc.md §3.4–§4, design node 106:31 (component
@@ -2769,6 +2891,10 @@ html:has(.ll-dialog:modal) {
 .ll-select-field-help {
   color: var(--ll-fg-mute);
 }
+/* Empty, the live region gives back the gap it takes in the column. */
+.ll-select-field-live:empty {
+  margin-top: calc(-1 * var(--ll-s-1));
+}
 
 /* Sigil: Sigil.rfc.md §3–§4, design node 89:4 (component `Sigil`, page
    `Sigil` 89:3: rings 89:5 / 89:6, art slot 92:7 inside the accent ring).
@@ -2828,8 +2954,9 @@ html:has(.ll-dialog:modal) {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  /* In a row of stats a label on two lines must not push its figure down. */
+  justify-content: flex-end;
   gap: var(--ll-s-1);
-  min-width: 0;
   margin: 0;
 }
 
@@ -2842,7 +2969,7 @@ html:has(.ll-dialog:modal) {
   font-style: var(--ll-type-meta-style);
   line-height: var(--ll-type-meta-line-height);
   letter-spacing: var(--ll-type-meta-tracking);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .ll-stat-label {
   color: var(--ll-fg-mute);
@@ -2862,8 +2989,7 @@ html:has(.ll-dialog:modal) {
 }
 /* type/h1-italic set upright: the italic is kept for the unit. */
 .ll-stat-number {
-  min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   font-family: var(--ll-type-h1-italic-family);
   font-size: var(--ll-type-h1-italic-size);
   font-weight: var(--ll-type-h1-italic-weight);
@@ -2982,8 +3108,7 @@ html:has(.ll-dialog:modal) {
   display: flex;
   flex-direction: column;
   flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .ll-switch-label {
   color: var(--ll-fg-dim);
@@ -3022,6 +3147,7 @@ html:has(.ll-dialog:modal) {
   display: flex;
   flex-direction: column;
   gap: var(--ll-s-4);
+  width: 100%;
   min-width: 0;
 }
 /* The strip is measured, not the window: it also stacks in a narrow column. Only
@@ -3238,6 +3364,10 @@ html:has(.ll-dialog:modal) {
 .ll-text-field-help {
   color: var(--ll-fg-mute);
 }
+/* Empty, the live region gives back the gap it takes in the column. */
+.ll-text-field-live:empty {
+  margin-top: calc(-1 * var(--ll-s-1));
+}
 
 /* TierBadge: a rank. The tier colour paints the crest only; several tier
    colours are too dark to read as text. */
@@ -3343,6 +3473,7 @@ html:has(.ll-dialog:modal) {
   border-bottom: 1px dashed var(--ll-rule);
   color: var(--ll-fg-mute);
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 .ll-toc-list {
   margin: 0;
@@ -3393,8 +3524,7 @@ html:has(.ll-dialog:modal) {
   top: 0;
   bottom: 0;
   left: -1px;
-  width: 2px;
-  background: var(--ll-accent);
+  border-left: 2px solid var(--ll-accent);
 }
 .ll-toc-link:focus-visible {
   outline: 2px solid var(--ll-accent);

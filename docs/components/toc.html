@@ -357,6 +357,19 @@
       </details>
     </li>
     <li class="nav-item">
+      <a href="../components/notice.html">Notice</a>
+      <details>
+        <summary aria-label="Notice sections"></summary>
+        <ul class="sub">
+        <li><a href="../components/notice.html#examples">Examples</a></li>
+        <li><a href="../components/notice.html#guidelines">Guidelines</a></li>
+        <li><a href="../components/notice.html#accents">Accents</a></li>
+        <li><a href="../components/notice.html#props">Props</a></li>
+        <li><a href="../components/notice.html#accessibility">Accessibility</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-item">
       <a href="../components/progress-bar.html">ProgressBar</a>
       <details>
         <summary aria-label="ProgressBar sections"></summary>
@@ -536,7 +549,14 @@
     { id: &quot;level-2&quot;, num: &quot;05&quot;, label: &quot;Level 2 priority&quot; },
   ]}
 /&gt;
-&lt;Toc label=&quot;In this guide&quot; activeId=&quot;waves&quot; items={[{&quot;id&quot;:&quot;waves&quot;,&quot;label&quot;:&quot;Wave management&quot;},{&quot;id&quot;:&quot;vision&quot;,&quot;label&quot;:&quot;Vision&quot;},{&quot;id&quot;:&quot;objectives&quot;,&quot;label&quot;:&quot;Objective timings&quot;}]} /&gt;</code></pre>
+&lt;Toc
+  label=&quot;In this guide&quot;
+  items={[
+    { id: &quot;waves&quot;, label: &quot;Wave management&quot; },
+    { id: &quot;vision&quot;, label: &quot;Vision&quot; },
+    { id: &quot;objectives&quot;, label: &quot;Objective timings&quot; },
+  ]}
+/&gt;</code></pre>
 <h2 id="guidelines">Guidelines</h2>
 <div class="golden">
   <p class="golden-title">Golden rules</p>
@@ -617,7 +637,7 @@
         <td><code>number</code></td>
         <td><code>--ll-nav-h + 16</code></td>
         <td>yes</td>
-        <td>pixels hidden under a sticky header; a click sets it as the inline scroll-margin-top of the target section</td>
+        <td>pixels hidden under a sticky header; a click sets it as the inline scroll-margin-top of the target section. It covers the clicks on this list only: for other links to the same sections set scroll-margin-top: calc(var(--ll-nav-h) + var(--ll-s-2)) on them. The page makes the list sticky and hides it on small screens</td>
       </tr>
   </tbody>
 </table>

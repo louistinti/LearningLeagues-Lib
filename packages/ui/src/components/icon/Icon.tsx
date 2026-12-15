@@ -1,6 +1,7 @@
 import React from "react";
 
 export type IconName =
+  | "alert"
   | "arrow-left"
   | "arrow-right"
   | "check"
@@ -14,6 +15,7 @@ export type IconName =
   | "eye"
   | "globe"
   | "hex"
+  | "info"
   | "menu"
   | "minus"
   | "play"
@@ -32,6 +34,7 @@ export interface IconProps {
 
 // One 24-unit grid, one stroke. Filled marks set their own fill.
 const ICON_PATHS: Record<IconName, React.ReactNode> = {
+  alert: <path d="M12 3l10 18H2zM12 10v5M12 17v2" />,
   "arrow-left": <path d="M20 12H4M10 6l-6 6 6 6" />,
   "arrow-right": <path d="M4 12h16M14 6l6 6-6 6" />,
   check: <path d="M4 12.5l5 5L20 6.5" />,
@@ -65,6 +68,12 @@ const ICON_PATHS: Record<IconName, React.ReactNode> = {
     </>
   ),
   hex: <path d="M12 2l9 5v10l-9 5-9-5V7z" />,
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v6M12 7v2" />
+    </>
+  ),
   menu: <path d="M3 6h18M3 12h18M3 18h18" />,
   minus: <path d="M4 12h16" />,
   play: <path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none" />,

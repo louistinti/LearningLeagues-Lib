@@ -1,6 +1,7 @@
 /* DataTable: a framed table with dashed rows. The frame stays put and the
    table scrolls sideways inside it when it does not fit. */
 .ll-data-table {
+  position: relative;
   box-sizing: border-box;
   min-width: 0;
   max-width: 100%;
@@ -34,10 +35,25 @@
 .ll-data-table-scroll {
   position: relative;
   overflow-x: auto;
+  scrollbar-color: var(--ll-fg-mute) var(--ll-surface);
 }
 .ll-data-table-scroll:focus-visible {
   outline: 2px solid var(--ll-accent);
   outline-offset: -2px;
+}
+
+/* The table goes on to the right: a mark on the edge until the last column. */
+.ll-data-table-more {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  background: var(--ll-surface);
+  border-left: 1px solid var(--ll-accent);
+  color: var(--ll-accent);
+  pointer-events: none;
 }
 
 .ll-data-table-table {
@@ -116,8 +132,9 @@
   text-transform: uppercase;
 }
 
+/* accent-soft is gold whatever the accent of the page. */
 .ll-data-table-row--you {
-  background: var(--ll-accent-soft);
+  background: var(--ll-surface-2);
 }
 .ll-data-table-row--you > .ll-data-table-cell {
   color: var(--ll-fg);

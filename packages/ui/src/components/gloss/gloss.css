@@ -21,6 +21,7 @@
   text-align: inherit;
   text-transform: inherit;
   white-space: normal;
+  overflow-wrap: break-word;
   text-decoration: underline dotted 1px var(--ll-fg-mute);
   text-underline-offset: 3px;
   user-select: text;

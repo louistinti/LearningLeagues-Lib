@@ -22,7 +22,8 @@ and `.ds-line-*` (`design-system.css:457-459`).
 ## 3. API design
 
 Props are in `contract.json`. The scale is chosen around the data unless `min`
-and `max` are given. There is no `unit`: `format` writes it.
+and `max` are given. `unit` is written
+once above the axis, as in BarChart, and both charts have the same height.
 
 ## 4. Accessibility commitment
 

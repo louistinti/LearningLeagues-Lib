@@ -357,6 +357,19 @@
       </details>
     </li>
     <li class="nav-item">
+      <a href="../components/notice.html">Notice</a>
+      <details>
+        <summary aria-label="Notice sections"></summary>
+        <ul class="sub">
+        <li><a href="../components/notice.html#examples">Examples</a></li>
+        <li><a href="../components/notice.html#guidelines">Guidelines</a></li>
+        <li><a href="../components/notice.html#accents">Accents</a></li>
+        <li><a href="../components/notice.html#props">Props</a></li>
+        <li><a href="../components/notice.html#accessibility">Accessibility</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-item">
       <a href="../components/progress-bar.html">ProgressBar</a>
       <details>
         <summary aria-label="ProgressBar sections"></summary>
@@ -524,10 +537,10 @@
 <h2 id="examples">Examples</h2>
 <p>Live renders — hover and keyboard states all work here.</p>
 <div class="stage stage--block">
-  <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ex0">Summoner name<span class="ll-text-field-required"> (required)</span></label><span class="ll-text-field-box"><input class="ll-text-field-control" type="text" id="_R_0_-ex0" required="" autoComplete="off" aria-describedby="_R_0_-help-ex0" name="summoner" value="HextechMain"/></span><span class="ll-text-field-help" id="_R_0_-help-ex0">The name shown in the client, without the tag.</span></div>
-  <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ex1">Find a champion</label><span class="ll-text-field-box"><input class="ll-text-field-control ll-text-field-control--search" type="search" id="_R_0_-ex1" placeholder="Lulu, Thresh, Nautilus..." value=""/><span class="ll-text-field-icon"><svg class="ll-icon ll-icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M16 16l5 5"></path></svg></span></span></div>
-  <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ex2">Email</label><span class="ll-text-field-box"><input class="ll-text-field-control" type="email" id="_R_0_-ex2" autoComplete="email" aria-invalid="true" aria-describedby="_R_0_-error-ex2" name="email" value="hextech.main"/></span><span class="ll-text-field-error" id="_R_0_-error-ex2"><span class="ll-text-field-error-word">Error:</span> Add the part after the @, as in you@example.com.</span></div>
-  <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ex3">What went wrong in your last game?</label><textarea class="ll-text-field-control ll-text-field-control--multiline" rows="4" id="_R_0_-ex3" name="review" placeholder="I lost lane at level 3 because..."></textarea></div>
+  <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ex0">Summoner name<span class="ll-text-field-required"> (required)</span></label><span class="ll-text-field-box"><input class="ll-text-field-control" type="text" id="_R_0_-ex0" required="" autoComplete="off" aria-describedby="_R_0_-help-ex0" name="summoner" value="HextechMain"/></span><span class="ll-text-field-live" aria-live="polite"></span><span class="ll-text-field-help" id="_R_0_-help-ex0">The name shown in the client, without the tag.</span></div>
+  <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ex1">Find a champion</label><span class="ll-text-field-box"><input class="ll-text-field-control ll-text-field-control--search" type="search" id="_R_0_-ex1" placeholder="Lulu, Thresh, Nautilus..." value=""/><span class="ll-text-field-icon"><svg class="ll-icon ll-icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M16 16l5 5"></path></svg></span></span><span class="ll-text-field-live" aria-live="polite"></span></div>
+  <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ex2">Email</label><span class="ll-text-field-box"><input class="ll-text-field-control" type="email" id="_R_0_-ex2" autoComplete="email" aria-invalid="true" aria-describedby="_R_0_-error-ex2" name="email" value="hextech.main"/></span><span class="ll-text-field-live" aria-live="polite"><span class="ll-text-field-error" id="_R_0_-error-ex2"><span class="ll-text-field-error-word">Error:</span> Add the part after the @, as in you@example.com.</span></span></div>
+  <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ex3">What went wrong in your last game?</label><textarea class="ll-text-field-control ll-text-field-control--multiline" rows="4" id="_R_0_-ex3" name="review" placeholder="I lost lane at level 3 because..."></textarea><span class="ll-text-field-live" aria-live="polite"></span></div>
 </div>
 <pre class="code"><code>&lt;TextField label=&quot;Summoner name&quot; name=&quot;summoner&quot; defaultValue=&quot;HextechMain&quot; help=&quot;The name shown in the client, without the tag.&quot; required={true} autoComplete=&quot;off&quot; /&gt;
 const [query, setQuery] = React.useState(&quot;&quot;);
@@ -571,23 +584,23 @@ const [query, setQuery] = React.useState(&quot;&quot;);
 <div class="accent-grid">
     <div class="accent-tile accent-tile--block" data-accent="ambre">
       <span class="accent-name">ambre</span>
-      <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ac-ambre">Summoner name<span class="ll-text-field-required"> (required)</span></label><span class="ll-text-field-box"><input class="ll-text-field-control" type="text" id="_R_0_-ac-ambre" required="" autoComplete="off" aria-describedby="_R_0_-help-ac-ambre" name="summoner" value="HextechMain"/></span><span class="ll-text-field-help" id="_R_0_-help-ac-ambre">The name shown in the client, without the tag.</span></div>
+      <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ac-ambre">Summoner name<span class="ll-text-field-required"> (required)</span></label><span class="ll-text-field-box"><input class="ll-text-field-control" type="text" id="_R_0_-ac-ambre" required="" autoComplete="off" aria-describedby="_R_0_-help-ac-ambre" name="summoner" value="HextechMain"/></span><span class="ll-text-field-live" aria-live="polite"></span><span class="ll-text-field-help" id="_R_0_-help-ac-ambre">The name shown in the client, without the tag.</span></div>
     </div>
     <div class="accent-tile accent-tile--block" data-accent="bleu">
       <span class="accent-name">bleu</span>
-      <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ac-bleu">Summoner name<span class="ll-text-field-required"> (required)</span></label><span class="ll-text-field-box"><input class="ll-text-field-control" type="text" id="_R_0_-ac-bleu" required="" autoComplete="off" aria-describedby="_R_0_-help-ac-bleu" name="summoner" value="HextechMain"/></span><span class="ll-text-field-help" id="_R_0_-help-ac-bleu">The name shown in the client, without the tag.</span></div>
+      <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ac-bleu">Summoner name<span class="ll-text-field-required"> (required)</span></label><span class="ll-text-field-box"><input class="ll-text-field-control" type="text" id="_R_0_-ac-bleu" required="" autoComplete="off" aria-describedby="_R_0_-help-ac-bleu" name="summoner" value="HextechMain"/></span><span class="ll-text-field-live" aria-live="polite"></span><span class="ll-text-field-help" id="_R_0_-help-ac-bleu">The name shown in the client, without the tag.</span></div>
     </div>
     <div class="accent-tile accent-tile--block" data-accent="rouge">
       <span class="accent-name">rouge</span>
-      <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ac-rouge">Summoner name<span class="ll-text-field-required"> (required)</span></label><span class="ll-text-field-box"><input class="ll-text-field-control" type="text" id="_R_0_-ac-rouge" required="" autoComplete="off" aria-describedby="_R_0_-help-ac-rouge" name="summoner" value="HextechMain"/></span><span class="ll-text-field-help" id="_R_0_-help-ac-rouge">The name shown in the client, without the tag.</span></div>
+      <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ac-rouge">Summoner name<span class="ll-text-field-required"> (required)</span></label><span class="ll-text-field-box"><input class="ll-text-field-control" type="text" id="_R_0_-ac-rouge" required="" autoComplete="off" aria-describedby="_R_0_-help-ac-rouge" name="summoner" value="HextechMain"/></span><span class="ll-text-field-live" aria-live="polite"></span><span class="ll-text-field-help" id="_R_0_-help-ac-rouge">The name shown in the client, without the tag.</span></div>
     </div>
     <div class="accent-tile accent-tile--block" data-accent="violet">
       <span class="accent-name">violet</span>
-      <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ac-violet">Summoner name<span class="ll-text-field-required"> (required)</span></label><span class="ll-text-field-box"><input class="ll-text-field-control" type="text" id="_R_0_-ac-violet" required="" autoComplete="off" aria-describedby="_R_0_-help-ac-violet" name="summoner" value="HextechMain"/></span><span class="ll-text-field-help" id="_R_0_-help-ac-violet">The name shown in the client, without the tag.</span></div>
+      <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ac-violet">Summoner name<span class="ll-text-field-required"> (required)</span></label><span class="ll-text-field-box"><input class="ll-text-field-control" type="text" id="_R_0_-ac-violet" required="" autoComplete="off" aria-describedby="_R_0_-help-ac-violet" name="summoner" value="HextechMain"/></span><span class="ll-text-field-live" aria-live="polite"></span><span class="ll-text-field-help" id="_R_0_-help-ac-violet">The name shown in the client, without the tag.</span></div>
     </div>
     <div class="accent-tile accent-tile--block" data-accent="jade">
       <span class="accent-name">jade</span>
-      <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ac-jade">Summoner name<span class="ll-text-field-required"> (required)</span></label><span class="ll-text-field-box"><input class="ll-text-field-control" type="text" id="_R_0_-ac-jade" required="" autoComplete="off" aria-describedby="_R_0_-help-ac-jade" name="summoner" value="HextechMain"/></span><span class="ll-text-field-help" id="_R_0_-help-ac-jade">The name shown in the client, without the tag.</span></div>
+      <div class="ll-text-field"><label class="ll-text-field-label" for="_R_0_-ac-jade">Summoner name<span class="ll-text-field-required"> (required)</span></label><span class="ll-text-field-box"><input class="ll-text-field-control" type="text" id="_R_0_-ac-jade" required="" autoComplete="off" aria-describedby="_R_0_-help-ac-jade" name="summoner" value="HextechMain"/></span><span class="ll-text-field-live" aria-live="polite"></span><span class="ll-text-field-help" id="_R_0_-help-ac-jade">The name shown in the client, without the tag.</span></div>
     </div>
 </div>
 <h2 id="props">Props</h2>
@@ -657,7 +670,7 @@ const [query, setQuery] = React.useState(&quot;&quot;);
         <td><code>boolean</code></td>
         <td><code>false</code></td>
         <td>yes</td>
-        <td>native required, and (required) written in the label</td>
+        <td>native required, and (required) written in the label. The browser then shows its own message on submit: put noValidate on the form to show yours through error</td>
       </tr>
       <tr>
         <th scope="row"><code>disabled</code></th>
@@ -705,7 +718,7 @@ const [query, setQuery] = React.useState(&quot;&quot;);
 </table>
 <h2 id="accessibility">Accessibility <span class="badge badge--pending">pending</span></h2>
 <dl class="a11y">
-    <div><dt>Semantic structure</dt><dd>A native input or textarea named by a real label element. The error, then the help, describe it through aria-describedby. An error also sets aria-invalid.</dd></div>
+    <div><dt>Semantic structure</dt><dd>A native input or textarea named by a real label element. The error, then the help, describe it through aria-describedby. An error also sets aria-invalid. The error sits in a live region that is always in the page, so it is announced when it appears.</dd></div>
     <div><dt>Keyboard</dt><dd>Tab reaches it. Everything else is native, including the up and down arrows of a number field.</dd></div>
     <div><dt>Decisions</dt><dd>The search icon is hidden from screen readers. The browser's own clear cross and number arrows are removed: they cannot be reached with the keyboard or are under 24 pixels. On screens up to 768 pixels the text is 16 pixels, so iOS does not zoom on focus.</dd></div>
 </dl>

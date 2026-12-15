@@ -32,7 +32,10 @@ function barChartTicks(values: number[], max?: number): number[] {
       top = step * parts;
     }
   }
-  return Array.from({ length: parts + 1 }, (_, i) => (top * i) / parts);
+  return Array.from({ length: parts + 1 }, (_, i) =>
+    // Without the rounding a custom format prints 0.6000000000000001.
+    Number(((top * i) / parts).toPrecision(12)),
+  );
 }
 
 export function BarChart({ label, data, max, format = barChartFormat, unit }: BarChartProps) {

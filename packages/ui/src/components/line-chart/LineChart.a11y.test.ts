@@ -91,3 +91,16 @@ test("no data says so, with the name of the chart", async () => {
     await unmount();
   }
 });
+
+test("a custom format never receives a floating point tail", async () => {
+  const { root, unmount } = await mountComponent(DIR, "LineChart", {
+    label: "Share",
+    data: [
+      { label: "A", value: 0.56 },
+      { label: "B", value: 0.3 },
+    ],
+    format: (n: number) => `${n}%`,
+  });
+  assert.ok(!/\d{6}/.test(root.textContent ?? ""), root.textContent ?? "");
+  await unmount();
+});

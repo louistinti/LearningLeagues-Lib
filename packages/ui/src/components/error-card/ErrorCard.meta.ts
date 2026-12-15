@@ -2,7 +2,7 @@ export const meta = {
   name: "ErrorCard",
   category: "data-display",
   useWhen:
-    "A common mistake taught in three steps: what it looks like, why it happens, how to fix it. It is lesson content. For a message about a problem in the product use Callout.",
+    "A common mistake taught in three steps: what it looks like, why it happens, how to fix it. It is lesson content. For a message about a problem in the product use Notice.",
   description:
     "The mistake template of the role guides: a title, then Symptom, Cause and Fix in that order, with an optional number.",
   variants: [],

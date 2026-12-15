@@ -34,12 +34,14 @@ export const meta = {
           { label: "Deutsch", value: "de", hint: "DE" },
         ],
       },
-      code: `<Menu
+      code: `const [lang, setLang] = React.useState("en");
+
+<Menu
   label={\`Language: \${lang.toUpperCase()}\`}
   trigger={lang.toUpperCase()}
   align="end"
   value={lang}
-  onSelect={setLang}
+  onChange={setLang}
   items={[
     { label: "English", value: "en", hint: "EN" },
     { label: "Français", value: "fr", hint: "FR" },

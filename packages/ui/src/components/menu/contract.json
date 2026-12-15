@@ -24,7 +24,12 @@
       "optional": true,
       "note": "the checked value of a choice; left out, the menu remembers the last one chosen"
     },
-    "onSelect": {
+    "defaultValue": {
+      "type": "string",
+      "optional": true,
+      "note": "start value of a choice when the menu keeps the state; not with value"
+    },
+    "onChange": {
       "type": "(value: string) => void",
       "optional": true,
       "note": "called with the value of the chosen item; links do not call it"
@@ -33,7 +38,7 @@
       "type": "\"start\" | \"end\"",
       "default": "start",
       "optional": true,
-      "note": "side of the button the list lines up with; it shifts by itself to stay in the window"
+      "note": "side of the button the list lines up with; it shifts or opens upwards by itself to stay in the window"
     }
   },
   "a11y": {

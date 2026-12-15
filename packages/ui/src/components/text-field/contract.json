@@ -5,7 +5,10 @@
   "rfc": "TextField.rfc.md",
   "variants": [],
   "props": {
-    "label": { "type": "string", "note": "visible name of the field, above the control" },
+    "label": {
+      "type": "string",
+      "note": "visible name of the field, above the control"
+    },
     "value": {
       "type": "string",
       "optional": true,
@@ -32,7 +35,11 @@
       "optional": true,
       "note": "an example of a value, never the label"
     },
-    "help": { "type": "ReactNode", "optional": true, "note": "advice under the control" },
+    "help": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "advice under the control"
+    },
     "error": {
       "type": "ReactNode",
       "optional": true,
@@ -42,10 +49,18 @@
       "type": "boolean",
       "default": "false",
       "optional": true,
-      "note": "native required, and (required) written in the label"
+      "note": "native required, and (required) written in the label. The browser then shows its own message on submit: put noValidate on the form to show yours through error"
     },
-    "disabled": { "type": "boolean", "default": "false", "optional": true },
-    "name": { "type": "string", "optional": true, "note": "form field name" },
+    "disabled": {
+      "type": "boolean",
+      "default": "false",
+      "optional": true
+    },
+    "name": {
+      "type": "string",
+      "optional": true,
+      "note": "form field name"
+    },
     "id": {
       "type": "string",
       "optional": true,
@@ -71,7 +86,7 @@
   },
   "a11y": {
     "status": "pending",
-    "semanticStructure": "A native input or textarea named by a real label element. The error, then the help, describe it through aria-describedby. An error also sets aria-invalid.",
+    "semanticStructure": "A native input or textarea named by a real label element. The error, then the help, describe it through aria-describedby. An error also sets aria-invalid. The error sits in a live region that is always in the page, so it is announced when it appears.",
     "keyboard": "Tab reaches it. Everything else is native, including the up and down arrows of a number field.",
     "decisions": "The search icon is hidden from screen readers. The browser's own clear cross and number arrows are removed: they cannot be reached with the keyboard or are under 24 pixels. On screens up to 768 pixels the text is 16 pixels, so iOS does not zoom on focus."
   }

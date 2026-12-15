@@ -124,3 +124,7 @@
 .ll-text-field-help {
   color: var(--ll-fg-mute);
 }
+/* Empty, the live region gives back the gap it takes in the column. */
+.ll-text-field-live:empty {
+  margin-top: calc(-1 * var(--ll-s-1));
+}

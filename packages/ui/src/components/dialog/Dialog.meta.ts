@@ -45,7 +45,7 @@ export const meta = {
   footer={
     <>
       <Button variant="secondary" onClick={() => setAsking(false)}>Keep my answers</Button>
-      <Button onClick={restart}>Start again</Button>
+      <Button onClick={() => setAsking(false)}>Start again</Button>
     </>
   }
 >
@@ -62,9 +62,12 @@ export const meta = {
         title: "Wave control",
       },
       children: "Decide where the minions meet, and you decide who gets to leave the lane.",
-      code: `<Dialog
-  open={skill !== null}
-  onClose={() => setSkill(null)}
+      code: `const [open, setOpen] = React.useState(false);
+
+<Button variant="secondary" onClick={() => setOpen(true)}>Read about wave control</Button>
+<Dialog
+  open={open}
+  onClose={() => setOpen(false)}
   placement="side"
   eyebrow="Primary skill"
   title="Wave control"

@@ -41,6 +41,14 @@ export const meta = {
           { id: "objectives", label: "Objective timings" },
         ],
       },
+      code: `<Toc
+  label="In this guide"
+  items={[
+    { id: "waves", label: "Wave management" },
+    { id: "vision", label: "Vision" },
+    { id: "objectives", label: "Objective timings" },
+  ]}
+/>`,
     },
   ],
   guidelines: {

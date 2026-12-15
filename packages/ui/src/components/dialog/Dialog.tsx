@@ -51,6 +51,7 @@ function DialogWindow({
     const dialog = dialogRef.current;
     if (dialog && typeof dialog.showModal === "function" && !dialog.matches(":modal")) {
       const inside = dialog.contains(document.activeElement) ? document.activeElement : null;
+      if (window.innerWidth > document.documentElement.clientWidth) dialog.dataset.gutter = "";
       dialog.removeAttribute("open");
       dialog.showModal();
       (inside as HTMLElement | null)?.focus();
@@ -86,7 +87,14 @@ function DialogWindow({
         onClose();
       }}
       onClose={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        const dialog = e.currentTarget;
+        if (e.target !== dialog) return;
+        onClose();
+        // The browser may close it by itself (Escape pressed again). When the
+        // parent keeps it open, it has to come back.
+        setTimeout(() => {
+          if (dialog.isConnected && !dialog.open) dialog.showModal();
+        });
       }}
       onMouseDown={(e) => {
         pressedBackdrop.current = dialogBackdropHit(e);

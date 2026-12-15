@@ -19,7 +19,7 @@ function glossPlace(button: HTMLElement, bubble: HTMLElement) {
   bubble.style.setProperty("--gloss-left", `${left}px`);
   bubble.style.setProperty(
     "--gloss-top",
-    `${above ? anchor.top - gap - height : anchor.bottom + gap}px`,
+    `${above ? Math.max(gap, anchor.top - gap - height) : anchor.bottom + gap}px`,
   );
   bubble.dataset.side = above ? "above" : "below";
 }

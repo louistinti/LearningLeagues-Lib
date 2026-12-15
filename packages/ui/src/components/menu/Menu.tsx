@@ -19,47 +19,74 @@ export interface MenuProps {
   trigger?: React.ReactNode;
   items: (MenuLinkItem | MenuChoiceItem)[];
   value?: string;
-  onSelect?: (value: string) => void;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
   align?: "start" | "end";
 }
 
-// Pixels kept free between the open list and the edge of the window.
+// Pixels kept free between the open list, its button and the window.
 const MENU_EDGE = 8;
+const MENU_GAP = 4;
 
-export function Menu({ label, trigger, items, value, onSelect, align = "start" }: MenuProps) {
+// Under the button, shifted sideways to stay in the window; above it when the
+// space below is too short and the space above is larger.
+function menuPlace(button: HTMLElement, list: HTMLElement, align: "start" | "end") {
+  const view = document.documentElement;
+  const anchor = button.getBoundingClientRect();
+  list.style.maxHeight = "";
+  const { width, height } = list.getBoundingClientRect();
+  const below = view.clientHeight - anchor.bottom - MENU_GAP - MENU_EDGE;
+  const above = anchor.top - MENU_GAP - MENU_EDGE;
+  const isAbove = height > below && above > below;
+  const room = Math.max(0, isAbove ? above : below);
+  const left = align === "end" ? anchor.right - width : anchor.left;
+  list.style.maxHeight = `${room}px`;
+  list.style.left = `${Math.max(MENU_EDGE, Math.min(left, view.clientWidth - MENU_EDGE - width))}px`;
+  list.style.top = `${isAbove ? anchor.top - MENU_GAP - Math.min(height, room) : anchor.bottom + MENU_GAP}px`;
+}
+
+export function Menu({
+  label,
+  trigger,
+  items,
+  value,
+  defaultValue,
+  onChange,
+  align = "start",
+}: MenuProps) {
   const listId = React.useId();
   const rootRef = React.useRef<HTMLDivElement>(null);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const listRef = React.useRef<HTMLDivElement>(null);
   // The focused item, or -1 when the menu is closed.
   const [active, setActive] = React.useState(-1);
-  const [picked, setPicked] = React.useState<string>();
+  const [picked, setPicked] = React.useState(defaultValue);
   const isOpen = active >= 0;
   const chosen = value ?? picked;
   const hasCurrent = items.some((item) => "href" in item && item.current);
 
   React.useEffect(() => {
     if (!isOpen) return;
-    const keepOnScreen = () => {
-      const list = listRef.current;
-      if (!list) return;
-      list.style.translate = "none";
-      const { left, right } = list.getBoundingClientRect();
-      const overflow = document.documentElement.clientWidth - MENU_EDGE - right;
-      const shift = Math.max(MENU_EDGE - left, Math.min(0, overflow));
-      list.style.translate = `${shift}px`;
+    const list = listRef.current;
+    const place = () => {
+      if (list && triggerRef.current) menuPlace(triggerRef.current, list, align);
     };
     const closeOutside = (e: Event) => {
       if (!rootRef.current?.contains(e.target as Node)) setActive(-1);
     };
-    keepOnScreen();
-    window.addEventListener("resize", keepOnScreen);
+    // The top layer: no ancestor can clip the list. Without it, the fixed
+    // position does the same in most pages.
+    list?.togglePopover?.(true);
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
     document.addEventListener("pointerdown", closeOutside);
     return () => {
-      window.removeEventListener("resize", keepOnScreen);
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
       document.removeEventListener("pointerdown", closeOutside);
     };
-  }, [isOpen]);
+  }, [isOpen, align]);
 
   React.useEffect(() => {
     if (active >= 0) (listRef.current?.children[active] as HTMLElement | undefined)?.focus();
@@ -142,7 +169,8 @@ export function Menu({ label, trigger, items, value, onSelect, align = "start" }
         <div
           ref={listRef}
           id={listId}
-          className={`ll-menu-list ll-menu-list--${align}`}
+          className="ll-menu-list"
+          popover="manual"
           role="menu"
           aria-label={label}
         >
@@ -178,7 +206,7 @@ export function Menu({ label, trigger, items, value, onSelect, align = "start" }
                 aria-checked={isChosen}
                 onClick={() => {
                   setPicked(item.value);
-                  onSelect?.(item.value);
+                  onChange?.(item.value);
                   close();
                 }}
               >

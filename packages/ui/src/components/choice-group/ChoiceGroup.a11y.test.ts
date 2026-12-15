@@ -128,3 +128,17 @@ test("an error marks the group and describes it in words", async () => {
   );
   await unmount();
 });
+
+test("required is written in the question, help describes the group", async () => {
+  const { root, unmount } = await mountComponent(DIR, "ChoiceGroup", {
+    label: "Goal",
+    required: true,
+    help: "You can change it later.",
+    options: [{ value: "climb", label: "Climb" }],
+  });
+  assert.equal(root.querySelector("legend")?.textContent, "Goal (required)");
+  assert.equal(root.getAttribute("aria-required"), "true");
+  const help = root.ownerDocument.getElementById(root.getAttribute("aria-describedby") ?? "");
+  assert.equal(help?.textContent, "You can change it later.");
+  await unmount();
+});

@@ -6,9 +6,9 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
-import { transformSync } from "esbuild";
 import { buildTokenModel } from "./lib/docs-tokens.ts";
 import { jsxSource } from "./lib/docs-html.ts";
+import { exampleRunner } from "./lib/example-run.ts";
 import { libraryGraph } from "./lib/component-deps.ts";
 import {
   CATEGORIES,
@@ -43,21 +43,6 @@ for (const slug of readdirSync(COMPONENTS_DIR).sort()) {
     errors.push(`${slug}: meta.category must be one of ${CATEGORIES.join(", ")}`);
   if (typeof meta.useWhen !== "string" || meta.useWhen.length < 20)
     errors.push(`${slug}: meta.useWhen must say in one sentence when to pick this component`);
-  // Every example is code an agent copies: it must parse, as one element or
-  // as a short program.
-  for (const e of Array.isArray(meta.examples) ? meta.examples : []) {
-    const code = jsxSource(meta.name, e);
-    const parses = (source: string) => {
-      try {
-        transformSync(source, { loader: "tsx", jsx: "preserve" });
-        return true;
-      } catch {
-        return false;
-      }
-    };
-    if (!parses(`(<>${code}</>);`) && !parses(code))
-      errors.push(`${slug}: example "${e.label}" does not parse as JSX: ${code.slice(0, 80)}`);
-  }
   sources[slug] = readFileSync(join(dir, `${meta.name}.tsx`), "utf8");
   entries.push({
     slug,
@@ -72,6 +57,22 @@ for (const slug of readdirSync(COMPONENTS_DIR).sort()) {
 const names = Object.fromEntries(entries.map((e) => [e.slug, e.meta.name]));
 const graph = libraryGraph(names, sources);
 for (const e of entries) e.dependencies = (graph.deps[e.slug] ?? []).map((d) => names[d]);
+
+// Every example is code an agent copies, so every example runs here first
+// (lib/example-run.ts).
+if (!errors.length) {
+  const run = exampleRunner(
+    COMPONENTS_DIR,
+    entries.map((e) => e.slug),
+  );
+  for (const e of entries)
+    for (const x of e.meta.examples)
+      try {
+        run(jsxSource(e.meta.name, x));
+      } catch (err) {
+        errors.push(`${e.slug}: example "${x.label}" does not run: ${(err as Error).message}`);
+      }
+}
 
 if (errors.length) {
   console.error("generate-catalog: FAILED\n" + errors.map((e) => `  - ${e}`).join("\n"));

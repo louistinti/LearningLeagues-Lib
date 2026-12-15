@@ -28,7 +28,6 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ll-s-1);
-  min-width: 0;
   min-height: var(--ll-s-5);
   padding: var(--ll-s-05) var(--ll-s-15);
 }
@@ -36,8 +35,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ll-s-1);
-  min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .ll-menu-trigger:hover,
 .ll-menu-trigger[aria-expanded="true"],
@@ -51,35 +49,27 @@
   right: var(--ll-s-15);
   bottom: var(--ll-s-05);
   left: var(--ll-s-15);
-  height: 1px;
-  background: currentColor;
+  border-bottom: 1px solid currentColor;
 }
 .ll-menu-trigger:focus-visible {
   outline: 2px solid var(--ll-accent);
   outline-offset: 3px;
 }
-/* The script shifts the list sideways when it would leave the window. The
-   height leaves room for the site header, where this menu lives. */
+/* The script sets left, top and the height left in the window. */
 .ll-menu-list {
   box-sizing: border-box;
-  position: absolute;
-  top: calc(100% + var(--ll-s-05));
+  position: fixed;
+  inset: auto;
   z-index: var(--ll-z-menu);
   width: max-content;
   min-width: calc(var(--ll-s-5) * 4);
   max-width: calc(100vw - var(--ll-s-3));
-  max-height: calc(100vh - var(--ll-nav-h) - var(--ll-s-2));
+  height: auto;
   overflow-y: auto;
   margin: 0;
   padding: var(--ll-s-05);
   background: var(--ll-surface);
   border: 1px solid var(--ll-border);
-}
-.ll-menu-list--start {
-  left: 0;
-}
-.ll-menu-list--end {
-  right: 0;
 }
 .ll-menu-item {
   position: relative;
@@ -115,8 +105,7 @@
   top: var(--ll-s-1);
   bottom: var(--ll-s-1);
   left: 0;
-  width: 2px;
-  background: var(--ll-accent);
+  border-left: 2px solid var(--ll-accent);
 }
 .ll-menu-item:hover,
 .ll-menu-item:focus-visible {

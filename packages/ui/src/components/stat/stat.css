@@ -6,8 +6,9 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  /* In a row of stats a label on two lines must not push its figure down. */
+  justify-content: flex-end;
   gap: var(--ll-s-1);
-  min-width: 0;
   margin: 0;
 }
 
@@ -20,7 +21,7 @@
   font-style: var(--ll-type-meta-style);
   line-height: var(--ll-type-meta-line-height);
   letter-spacing: var(--ll-type-meta-tracking);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .ll-stat-label {
   color: var(--ll-fg-mute);
@@ -40,8 +41,7 @@
 }
 /* type/h1-italic set upright: the italic is kept for the unit. */
 .ll-stat-number {
-  min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   font-family: var(--ll-type-h1-italic-family);
   font-size: var(--ll-type-h1-italic-size);
   font-weight: var(--ll-type-h1-italic-weight);

@@ -26,8 +26,19 @@ export interface CatalogEntry extends ComponentDoc {
 /** No em dash leaves in the dist: a spaced one becomes a colon or a comma. */
 export const noEmDash = (s: string): string => s.replace(/\s+—\s+/g, ": ").replace(/—/g, "-");
 
-const cell = (s: string): string =>
+/**
+ * Contract prose without its paper trail: "(RFC §7 Q2)" means nothing to a
+ * reader who only has this file. The citations stay in the contracts.
+ */
+export const plain = (s: string): string =>
   noEmDash(s)
+    .replace(/\s*\((?:[^()]|\([^()]*\))*(?:§|\bRFC\b|\bQ\d)(?:[^()]|\([^()]*\))*\)/g, "")
+    .replace(/,?\s*(?:RFC\s+)?§[\d.]+(?:\s+Q\d+(?:,\s*Q\d+)*)?/g, "")
+    .replace(/\s+([.,;:])/g, "$1")
+    .trim();
+
+const cell = (s: string): string =>
+  plain(s)
     .replace(/\|/g, "\\|")
     .replace(/\s*\n\s*/g, " ");
 
@@ -42,27 +53,71 @@ const RULES = [
   "Uppercase labels are CSS: write the source text in normal case so screen readers read words.",
 ];
 
-const USAGE = `### In a page without a build step
+const USAGE = `### A page without a build step
 
-Vendored files: \`lib/ll-lib.css\` and \`lib/ll-lib.jsx\`. Load React 18 or later, then Babel standalone, then the library, then the page script.
+The vendored files are \`lib/ll-lib.css\` and \`lib/ll-lib.jsx\`. The library adds one global, \`LL\`. Serve the folder over HTTP: Babel cannot load a script from a \`file://\` address.
 
 \`\`\`html
+<!doctype html>
+<html lang="en" data-role="jungle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page title</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="lib/ll-lib.css">
+<link rel="stylesheet" href="page.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
 <script type="text/babel" src="lib/ll-lib.jsx"></script>
 <script type="text/babel" src="page.jsx"></script>
+</body>
+</html>
 \`\`\`
 
 \`\`\`jsx
-<LL.Button href="Quiz.html">Start the quiz</LL.Button>
+function Page() {
+  return <LL.Button href="Quiz.html">Start the quiz</LL.Button>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<Page />);
 \`\`\`
 
-### In a React build
+### A React build
 
 \`\`\`tsx
 import { Button } from "@learningleagues/ui";
 \`\`\`
 
-The examples below use the bare component name. Prefix it with \`LL.\` in a page without a build step.`;
+### What the page provides
+
+The library ships no reset, loads no font and paints no page. Start \`page.css\` with this:
+
+\`\`\`css
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ll-bg);
+  color: var(--ll-fg);
+  font-family: var(--ll-type-body-family);
+  font-size: var(--ll-type-body-size);
+  line-height: var(--ll-type-body-line-height);
+}
+\`\`\`
+
+- The top bar, the footer, the page width, the grid and the space between blocks belong to the page.
+- A hero title is the page's own \`h1\`: the \`--ll-type-display-*\` tokens on wide screens, \`--ll-type-h1-italic-*\` with \`font-style: normal\` on phones.
+- Put \`data-role\` or \`data-accent\` on \`<html>\` for a whole page, or on any element for its subtree.
+- The one breakpoint is 768px. CSS cannot read a variable in a media query, so write the number: \`@media (width <= 768px)\`.
+- With a sticky header, give every section that is the target of a link \`scroll-margin-top: calc(var(--ll-nav-h) + var(--ll-s-2))\`.
+- \`--ll-accent-soft\` is gold whatever the accent: use it only on an ambre page.
+
+### Reading the examples
+
+They use the bare component name: write \`LL.Button\` in a page without a build step. When one starts with \`const\` lines, those go inside your component and the rest is what it returns.`;
 
 export function catalogMarkdown(entries: CatalogEntry[], model: TokenModel): string {
   const out: string[] = [
@@ -94,7 +149,7 @@ export function catalogMarkdown(entries: CatalogEntry[], model: TokenModel): str
   }
   out.push("## Components", "");
   for (const e of entries) {
-    out.push(`### ${e.meta.name}`, "", noEmDash(e.meta.description), "");
+    out.push(`### ${e.meta.name}`, "", plain(e.meta.description), "");
     out.push(`**Use it for:** ${noEmDash(e.useWhen)}`, "");
     if (e.dependencies.length) out.push(`**Renders:** ${e.dependencies.join(", ")}`, "");
     const props = Object.entries(e.contract.props ?? {});
@@ -102,7 +157,7 @@ export function catalogMarkdown(entries: CatalogEntry[], model: TokenModel): str
       out.push("| Prop | Type | Default | Required | Note |", "| --- | --- | --- | --- | --- |");
       for (const [name, p] of props)
         out.push(
-          `| \`${name}\` | \`${cell(p.type)}\` | ${p.default !== undefined ? `\`${cell(p.default)}\`` : ""} | ${p.optional ? "no" : "yes"} | ${cell(p.note ?? "")} |`,
+          `| \`${name}\` | \`${cell(p.type)}\` | ${p.default !== undefined ? `\`${cell(p.default)}\`` : ""} | ${p.optional || p.default !== undefined ? "no" : "yes"} | ${cell(p.note ?? "")} |`,
         );
       out.push("");
     }
@@ -112,12 +167,15 @@ export function catalogMarkdown(entries: CatalogEntry[], model: TokenModel): str
     out.push("```", "");
     const g = e.meta.guidelines;
     if (g) {
-      for (const d of g.do) out.push(`- Do: ${noEmDash(d)}`);
-      for (const d of g.dont) out.push(`- Don't: ${noEmDash(d.replace(/^Don't\s+/i, ""))}`);
+      for (const d of g.do) out.push(`- Do: ${plain(d)}`);
+      for (const d of g.dont) out.push(`- Don't: ${plain(d.replace(/^Don't\s+/i, ""))}`);
       out.push("");
     }
-    if (e.contract.a11y.keyboard) out.push(`Keyboard: ${noEmDash(e.contract.a11y.keyboard)}`, "");
+    if (e.contract.a11y.keyboard) out.push(`Keyboard: ${plain(e.contract.a11y.keyboard)}`, "");
   }
+  out.push("## Accents", "", "| `data-role` | Same as `data-accent` |", "| --- | --- |");
+  for (const r of model.roles) out.push(`| ${r.role} | ${r.accent} |`);
+  out.push("");
   out.push("## Tokens", "");
   for (const c of model.collections) {
     out.push(`### ${c.collection}`, "", "| Token | Value |", "| --- | --- |");

@@ -6,7 +6,7 @@
   "variants": ["sm", "md", "lg"],
   "props": {
     "name": {
-      "type": "\"arrow-left\" | \"arrow-right\" | \"check\" | \"chevron-down\" | \"chevron-right\" | \"close\" | \"compass\" | \"crown\" | \"dot\" | \"external\" | \"eye\" | \"globe\" | \"hex\" | \"menu\" | \"minus\" | \"play\" | \"plus\" | \"search\" | \"shield\" | \"spark\" | \"sword\" | \"ward\"",
+      "type": "\"alert\" | \"arrow-left\" | \"arrow-right\" | \"check\" | \"chevron-down\" | \"chevron-right\" | \"close\" | \"compass\" | \"crown\" | \"dot\" | \"external\" | \"eye\" | \"globe\" | \"hex\" | \"info\" | \"menu\" | \"minus\" | \"play\" | \"plus\" | \"search\" | \"shield\" | \"spark\" | \"sword\" | \"ward\"",
       "note": "which drawing to show"
     },
     "size": {

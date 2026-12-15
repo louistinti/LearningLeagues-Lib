@@ -128,13 +128,8 @@
    moves to the top corner. */
 .ll-choice-group--cards .ll-choice-group-options {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--ll-s-8) * 3)), 1fr));
   gap: var(--ll-s-2);
-}
-@media (width <= 768px) /* --ll-breakpoint-md */ {
-  .ll-choice-group--cards .ll-choice-group-options {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 .ll-choice-group--cards .ll-choice-group-option {
   flex-direction: column;
@@ -220,4 +215,18 @@
 .ll-choice-group .ll-choice-group-option--disabled .ll-choice-group-marker,
 .ll-choice-group .ll-choice-group-option--disabled .ll-choice-group-label {
   color: var(--ll-fg-mute);
+}
+.ll-choice-group-required {
+  color: var(--ll-fg-mute);
+}
+.ll-choice-group-help {
+  display: block;
+  margin-bottom: var(--ll-s-15);
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
 }

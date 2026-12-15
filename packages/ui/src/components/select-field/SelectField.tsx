@@ -41,7 +41,10 @@ export function SelectField({
   const errorId = `${controlId}-error`;
   const helpId = `${controlId}-help`;
   const describedBy = [error ? errorId : null, help ? helpId : null].filter(Boolean).join(" ");
-  const hasPlaceholder = placeholder !== undefined;
+  // Nothing chosen yet and nothing to say it: an empty option keeps the screen
+  // and the state in agreement.
+  const hasEmpty = options.some((option) => option.value === "");
+  const hasPlaceholder = placeholder !== undefined || (value === "" && !hasEmpty);
   return (
     <div className="ll-select-field">
       <label className="ll-select-field-label" htmlFor={controlId}>
@@ -83,11 +86,14 @@ export function SelectField({
           <Icon name="chevron-down" />
         </span>
       </span>
-      {error && (
-        <span className="ll-select-field-error" id={errorId}>
-          <span className="ll-select-field-error-word">Error:</span> {error}
-        </span>
-      )}
+      {/* Always in the page, so a screen reader hears the error appear. */}
+      <span className="ll-select-field-live" aria-live="polite">
+        {error && (
+          <span className="ll-select-field-error" id={errorId}>
+            <span className="ll-select-field-error-word">Error:</span> {error}
+          </span>
+        )}
+      </span>
       {help && (
         <span className="ll-select-field-help" id={helpId}>
           {help}

@@ -78,20 +78,20 @@ export const meta = {
       code: `<Tabs
   label="Archetype"
   items={[
-    { id: "enchanter", tag: "01", label: "Enchanter", panel: <EnchanterBuild /> },
-    { id: "engage", tag: "02", label: "Engage", panel: <EngageBuild /> },
-    { id: "poke", tag: "03", label: "Poke", panel: <PokeBuild /> },
+    { id: "enchanter", tag: "01", label: "Enchanter", panel: <p>Summon Aery, then Ardent Censer.</p> },
+    { id: "engage", tag: "02", label: "Engage", panel: <p>Aftershock, then Locket of the Iron Solari.</p> },
+    { id: "poke", tag: "03", label: "Poke", panel: <p>Arcane Comet, then Luden's Companion.</p> },
   ]}
 />`,
     },
     {
       label: "Without tags, second tab open",
       props: {
-        label: "Phase of the game",
-        defaultValue: "mid",
+        label: "Vision plan",
+        defaultValue: "red",
         items: [
-          { id: "early", label: "Early game", panel: "Trade when the enemy wave is smaller." },
-          { id: "mid", label: "Mid game", panel: "Push the side wave, then group for Dragon." },
+          { id: "blue", label: "Blue side", panel: "Ward the river bush before you push." },
+          { id: "red", label: "Red side", panel: "Ward the tribush, then look at the river." },
         ],
       },
     },

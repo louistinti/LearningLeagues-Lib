@@ -22,6 +22,7 @@ export * from "./components/letter-nav/index.ts";
 export * from "./components/line-chart/index.ts";
 export * from "./components/menu/index.ts";
 export * from "./components/meta-strip/index.ts";
+export * from "./components/notice/index.ts";
 export * from "./components/progress-bar/index.ts";
 export * from "./components/pull-quote/index.ts";
 export * from "./components/ranked-list/index.ts";

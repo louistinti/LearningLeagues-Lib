@@ -1,0 +1,45 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "Notice",
+  "rfc": "Notice.rfc.md",
+  "variants": ["info", "success", "warn", "danger"],
+  "props": {
+    "tone": {
+      "type": "\"info\" | \"success\" | \"warn\" | \"danger\"",
+      "default": "info",
+      "optional": true,
+      "note": "danger for an error. Success, Warning or Error is read before the text"
+    },
+    "title": { "type": "ReactNode", "optional": true, "note": "the fact, one short sentence" },
+    "children": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "the next step, or the whole message when there is no title"
+    },
+    "action": { "type": "ReactNode", "optional": true, "note": "one Button or ArrowLink" },
+    "onDismiss": {
+      "type": "() => void",
+      "optional": true,
+      "note": "shows a close button; the page then removes the notice"
+    },
+    "dismissLabel": {
+      "type": "string",
+      "default": "Dismiss",
+      "optional": true,
+      "note": "name of that button"
+    },
+    "live": {
+      "type": "\"polite\" | \"assertive\" | \"off\"",
+      "default": "assertive for danger, polite otherwise",
+      "optional": true,
+      "note": "how screen readers announce it when it appears"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "Role status, or alert for an error, or no role with live off. The icon is hidden and the tone is a hidden word before the text.",
+    "keyboard": "Only the action and the close button take the focus. It never moves by itself.",
+    "decisions": "The text keeps the neutral text colours, so its contrast does not depend on the tone."
+  }
+}

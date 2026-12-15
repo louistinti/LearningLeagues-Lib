@@ -180,7 +180,7 @@ test("a controlled choice opens on the checked item and reports the new one", as
   const m = await mountComponent(DIR, "Menu", {
     ...LANGS,
     value: "en",
-    onSelect: (v: string) => seen.push(v),
+    onChange: (v: string) => seen.push(v),
   });
   trigger(m).focus();
   await press(m, "ArrowDown");
@@ -204,5 +204,13 @@ test("without value the menu remembers the choice", async () => {
   await click(trigger(m));
   assert.deepEqual(checked(m), ["false", "false", "true"]);
   assert.equal(focused(m), "Español");
+  await m.unmount();
+});
+
+test("defaultValue is the checked item when the menu keeps the state", async () => {
+  const m = await mountComponent(DIR, "Menu", { ...LANGS, defaultValue: "es" });
+  await click(trigger(m));
+  assert.equal(focused(m), "Español");
+  assert.equal(m.root.querySelector("[aria-checked=true] .ll-menu-label")?.textContent, "Español");
   await m.unmount();
 });

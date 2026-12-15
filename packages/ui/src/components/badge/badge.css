@@ -3,6 +3,9 @@
 .ll-badge {
   box-sizing: border-box;
   display: inline-block;
+  /* Never stretched by a grid or a flex row. */
+  width: fit-content;
+  height: fit-content;
   max-width: 100%;
   margin: 0;
   padding: var(--ll-s-05) var(--ll-s-125);
@@ -19,7 +22,7 @@
   text-transform: uppercase;
   text-align: center;
   vertical-align: middle;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .ll-badge--neutral {
@@ -43,7 +46,7 @@
   border-color: transparent;
   background: var(--ll-surface-2);
 }
-.ll-badge--soft.ll-badge--accent,
+/* Accent keeps surface-2: accent-soft is gold whatever the accent of the page. */
 .ll-badge--soft.ll-badge--warn {
   background: var(--ll-accent-soft);
 }

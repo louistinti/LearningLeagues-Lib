@@ -56,3 +56,6 @@ Choices made by the agent under that delegation, open to review: one size (4 by
 10 pixels of padding, the chip's) for the two on the site; 11 pixel `type/meta`
 for the 10 of the site; `neutral` soft on `surface-2` and `warn` soft on
 `accent-soft`, because neither tone has a soft token.
+
+Changed after the first page built with the library: soft accent uses `surface-2`,
+because `accent-soft` is gold whatever the accent of the page.

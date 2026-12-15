@@ -235,7 +235,8 @@
       "props": {
         "variant": {
           "type": "\"primary\" | \"secondary\"",
-          "default": "primary"
+          "default": "primary",
+          "optional": true
         },
         "href": {
           "type": "string",
@@ -245,12 +246,14 @@
         "type": {
           "type": "\"button\" | \"submit\" | \"reset\"",
           "default": "button",
-          "note": "button rendering only"
+          "note": "button rendering only",
+          "optional": true
         },
         "current": {
           "type": "boolean",
           "default": "false",
-          "note": "emits aria-current=\"page\" on either rendering; secondary shows the filled state, primary only the attribute (RFC §5)"
+          "note": "emits aria-current=\"page\" on either rendering; secondary shows the filled state, primary only the attribute (RFC §5)",
+          "optional": true
         },
         "onClick": {
           "type": "(e: MouseEvent) => void",
@@ -588,12 +591,28 @@
           "type": "\"rows\" | \"cards\"",
           "default": "rows",
           "optional": true,
-          "note": "cards sit two by two, one by one up to 768 pixels"
+          "note": "cards sit side by side, as many as fit"
         },
         "error": {
           "type": "ReactNode",
           "optional": true,
           "note": "turns on the error state; the word Error: is written before it"
+        },
+        "help": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "a hint under the question"
+        },
+        "required": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "writes (required) after the question"
+        },
+        "id": {
+          "type": "string",
+          "optional": true,
+          "note": "id of the group, for a link from an error summary"
         }
       },
       "examples": [
@@ -627,7 +646,9 @@
       "status": "draft",
       "description": "A framed table with mono headers and dashed rows. It can highlight the reader's own row, and it scrolls sideways inside its frame when it is too wide. It does not sort.",
       "useWhen": "Rows that share the same columns, to compare or look up: a ladder, matchups, match history. For one name and one text per row use DescriptionList, for a ranking with bars use RankedList.",
-      "renders": [],
+      "renders": [
+        "Icon"
+      ],
       "props": {
         "caption": {
           "type": "string",
@@ -645,7 +666,7 @@
         },
         "rows": {
           "type": "{ id: string; cells: Record<string, ReactNode>; highlight?: boolean }[]",
-          "note": "already sorted. id is unique. cells is keyed by column key; a missing key leaves an empty cell. highlight marks the reader's own row"
+          "note": "already sorted. id is unique. cells is keyed by column key; a missing key leaves an empty cell. highlight marks the reader's own row and writes \"· You\" after its name"
         },
         "note": {
           "type": "ReactNode",
@@ -767,11 +788,11 @@
       "examples": [
         {
           "label": "Window with actions",
-          "code": "const [asking, setAsking] = React.useState(false);\n\n<Button variant=\"secondary\" onClick={() => setAsking(true)}>Retake the quiz</Button>\n<Dialog\n  open={asking}\n  onClose={() => setAsking(false)}\n  eyebrow=\"Role quiz\"\n  title=\"Start again?\"\n  footer={\n    <>\n      <Button variant=\"secondary\" onClick={() => setAsking(false)}>Keep my answers</Button>\n      <Button onClick={restart}>Start again</Button>\n    </>\n  }\n>\n  Your seven answers will be erased. The last result stays in your history.\n</Dialog>"
+          "code": "const [asking, setAsking] = React.useState(false);\n\n<Button variant=\"secondary\" onClick={() => setAsking(true)}>Retake the quiz</Button>\n<Dialog\n  open={asking}\n  onClose={() => setAsking(false)}\n  eyebrow=\"Role quiz\"\n  title=\"Start again?\"\n  footer={\n    <>\n      <Button variant=\"secondary\" onClick={() => setAsking(false)}>Keep my answers</Button>\n      <Button onClick={() => setAsking(false)}>Start again</Button>\n    </>\n  }\n>\n  Your seven answers will be erased. The last result stays in your history.\n</Dialog>"
         },
         {
           "label": "Side panel",
-          "code": "<Dialog\n  open={skill !== null}\n  onClose={() => setSkill(null)}\n  placement=\"side\"\n  eyebrow=\"Primary skill\"\n  title=\"Wave control\"\n>\n  Decide where the minions meet, and you decide who gets to leave the lane.\n</Dialog>"
+          "code": "const [open, setOpen] = React.useState(false);\n\n<Button variant=\"secondary\" onClick={() => setOpen(true)}>Read about wave control</Button>\n<Dialog\n  open={open}\n  onClose={() => setOpen(false)}\n  placement=\"side\"\n  eyebrow=\"Primary skill\"\n  title=\"Wave control\"\n>\n  Decide where the minions meet, and you decide who gets to leave the lane.\n</Dialog>"
         }
       ],
       "do": [
@@ -791,7 +812,7 @@
       "category": "feedback",
       "status": "draft",
       "description": "A framed block with a line drawing, a title, one or two sentences and one action. Two columns, stacked and centred when it is narrow.",
-      "useWhen": "The place of a list, a table or a result that has nothing to show yet, with what to do next. For an error or a tip next to content use Callout.",
+      "useWhen": "The place of a list, a table or a result that has nothing to show yet, with what to do next. For a message about what just happened use Notice, for a tip next to content use Callout.",
       "renders": [
         "Eyebrow"
       ],
@@ -853,7 +874,7 @@
       "category": "data-display",
       "status": "draft",
       "description": "The mistake template of the role guides: a title, then Symptom, Cause and Fix in that order, with an optional number.",
-      "useWhen": "A common mistake taught in three steps: what it looks like, why it happens, how to fix it. It is lesson content. For a message about a problem in the product use Callout.",
+      "useWhen": "A common mistake taught in three steps: what it looks like, why it happens, how to fix it. It is lesson content. For a message about a problem in the product use Notice.",
       "renders": [
         "Eyebrow"
       ],
@@ -1016,7 +1037,7 @@
       "renders": [],
       "props": {
         "name": {
-          "type": "\"arrow-left\" | \"arrow-right\" | \"check\" | \"chevron-down\" | \"chevron-right\" | \"close\" | \"compass\" | \"crown\" | \"dot\" | \"external\" | \"eye\" | \"globe\" | \"hex\" | \"menu\" | \"minus\" | \"play\" | \"plus\" | \"search\" | \"shield\" | \"spark\" | \"sword\" | \"ward\"",
+          "type": "\"alert\" | \"arrow-left\" | \"arrow-right\" | \"check\" | \"chevron-down\" | \"chevron-right\" | \"close\" | \"compass\" | \"crown\" | \"dot\" | \"external\" | \"eye\" | \"globe\" | \"hex\" | \"info\" | \"menu\" | \"minus\" | \"play\" | \"plus\" | \"search\" | \"shield\" | \"spark\" | \"sword\" | \"ward\"",
           "note": "which drawing to show"
         },
         "size": {
@@ -1223,6 +1244,11 @@
           "optional": true,
           "default": "up to 2 decimals, commas for thousands",
           "note": "writes the axis, the last value and the values read by screen readers; put the unit here"
+        },
+        "unit": {
+          "type": "string",
+          "optional": true,
+          "note": "written once above the axis, and after each value for screen readers"
         }
       },
       "examples": [
@@ -1279,7 +1305,12 @@
           "optional": true,
           "note": "the checked value of a choice; left out, the menu remembers the last one chosen"
         },
-        "onSelect": {
+        "defaultValue": {
+          "type": "string",
+          "optional": true,
+          "note": "start value of a choice when the menu keeps the state; not with value"
+        },
+        "onChange": {
           "type": "(value: string) => void",
           "optional": true,
           "note": "called with the value of the chosen item; links do not call it"
@@ -1288,7 +1319,7 @@
           "type": "\"start\" | \"end\"",
           "default": "start",
           "optional": true,
-          "note": "side of the button the list lines up with; it shifts by itself to stay in the window"
+          "note": "side of the button the list lines up with; it shifts or opens upwards by itself to stay in the window"
         }
       },
       "examples": [
@@ -1298,7 +1329,7 @@
         },
         {
           "label": "A choice, at the right end of a header",
-          "code": "<Menu\n  label={`Language: ${lang.toUpperCase()}`}\n  trigger={lang.toUpperCase()}\n  align=\"end\"\n  value={lang}\n  onSelect={setLang}\n  items={[\n    { label: \"English\", value: \"en\", hint: \"EN\" },\n    { label: \"Français\", value: \"fr\", hint: \"FR\" },\n    { label: \"Español\", value: \"es\", hint: \"ES\" },\n    { label: \"Deutsch\", value: \"de\", hint: \"DE\" },\n  ]}\n/>"
+          "code": "const [lang, setLang] = React.useState(\"en\");\n\n<Menu\n  label={`Language: ${lang.toUpperCase()}`}\n  trigger={lang.toUpperCase()}\n  align=\"end\"\n  value={lang}\n  onChange={setLang}\n  items={[\n    { label: \"English\", value: \"en\", hint: \"EN\" },\n    { label: \"Français\", value: \"fr\", hint: \"FR\" },\n    { label: \"Español\", value: \"es\", hint: \"ES\" },\n    { label: \"Deutsch\", value: \"de\", hint: \"DE\" },\n  ]}\n/>"
         }
       ],
       "do": [
@@ -1374,6 +1405,84 @@
         "Don't put interactive content in a value: the strip is static text (RFC §4.2)."
       ],
       "keyboard": "Nothing to do: no interactive element, nothing focusable: no a, button, input or tabindex is rendered by the component (RFC §3.3, §4.2). Interactive content in a value is not expected; if the product passes one it keeps its own semantics and focus, product-side."
+    },
+    {
+      "name": "Notice",
+      "category": "feedback",
+      "status": "draft",
+      "description": "A one or two line message with a tone, an optional action and an optional dismiss button. Screen readers hear it when it appears.",
+      "useWhen": "A message of the product about what just happened or needs attention: settings saved, connection lost, patch out of date. For advice inside a guide use Callout, for one field use its error prop.",
+      "renders": [
+        "Icon",
+        "IconButton"
+      ],
+      "props": {
+        "tone": {
+          "type": "\"info\" | \"success\" | \"warn\" | \"danger\"",
+          "default": "info",
+          "optional": true,
+          "note": "danger for an error. Success, Warning or Error is read before the text"
+        },
+        "title": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "the fact, one short sentence"
+        },
+        "children": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "the next step, or the whole message when there is no title"
+        },
+        "action": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "one Button or ArrowLink"
+        },
+        "onDismiss": {
+          "type": "() => void",
+          "optional": true,
+          "note": "shows a close button; the page then removes the notice"
+        },
+        "dismissLabel": {
+          "type": "string",
+          "default": "Dismiss",
+          "optional": true,
+          "note": "name of that button"
+        },
+        "live": {
+          "type": "\"polite\" | \"assertive\" | \"off\"",
+          "default": "assertive for danger, polite otherwise",
+          "optional": true,
+          "note": "how screen readers announce it when it appears"
+        }
+      },
+      "examples": [
+        {
+          "label": "Saved",
+          "code": "<Notice tone=\"success\" title=\"Settings saved.\" />"
+        },
+        {
+          "label": "An error with a way out",
+          "code": "const [failed, setFailed] = React.useState(true);\n\n{failed && (\n  <Notice\n    tone=\"danger\"\n    title=\"Your results could not be saved.\"\n    action={<Button variant=\"secondary\" onClick={() => setFailed(false)}>Try again</Button>}\n    onDismiss={() => setFailed(false)}\n  >\n    Check your connection, then try again.\n  </Notice>\n)}"
+        },
+        {
+          "label": "A warning",
+          "code": "<Notice tone=\"warn\" live=\"off\">This guide was written for patch 26.11. Two items have changed since.</Notice>"
+        },
+        {
+          "label": "Information",
+          "code": "<Notice live=\"off\">Rankings are updated every Monday.</Notice>"
+        }
+      ],
+      "do": [
+        "Set live=\"off\" for a message that is already there when the page opens.",
+        "Put it next to what it talks about: above the form it answers, at the top of the page for the whole page."
+      ],
+      "dont": [
+        "Don't use it for lesson content: that is Callout.",
+        "Don't make an error disappear by itself after a delay."
+      ],
+      "keyboard": "Only the action and the close button take the focus. It never moves by itself."
     },
     {
       "name": "ProgressBar",
@@ -1627,7 +1736,7 @@
           "type": "boolean",
           "default": "false",
           "optional": true,
-          "note": "native required, and (required) written in the label; pair it with placeholder"
+          "note": "native required, and (required) written in the label; pair it with placeholder. The browser then shows its own message on submit: put noValidate on the form to show yours through error"
         },
         "disabled": {
           "type": "boolean",
@@ -1685,11 +1794,11 @@
       "examples": [
         {
           "label": "Hex frame",
-          "code": "<Sigil><svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\">{/* hex frame */}…</svg></Sigil>"
+          "code": "<Sigil><svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"><polygon points=\"100,20 170,60 170,140 100,180 30,140 30,60\" /></svg></Sigil>"
         },
         {
           "label": "Compass",
-          "code": "<Sigil><svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\">{/* compass */}…</svg></Sigil>"
+          "code": "<Sigil><svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"><circle cx=\"100\" cy=\"100\" r=\"70\" /><path d=\"M100 40l14 60-14 60-14-60z\" /></svg></Sigil>"
         }
       ],
       "do": [
@@ -1880,11 +1989,11 @@
       "examples": [
         {
           "label": "Build per archetype",
-          "code": "<Tabs\n  label=\"Archetype\"\n  items={[\n    { id: \"enchanter\", tag: \"01\", label: \"Enchanter\", panel: <EnchanterBuild /> },\n    { id: \"engage\", tag: \"02\", label: \"Engage\", panel: <EngageBuild /> },\n    { id: \"poke\", tag: \"03\", label: \"Poke\", panel: <PokeBuild /> },\n  ]}\n/>"
+          "code": "<Tabs\n  label=\"Archetype\"\n  items={[\n    { id: \"enchanter\", tag: \"01\", label: \"Enchanter\", panel: <p>Summon Aery, then Ardent Censer.</p> },\n    { id: \"engage\", tag: \"02\", label: \"Engage\", panel: <p>Aftershock, then Locket of the Iron Solari.</p> },\n    { id: \"poke\", tag: \"03\", label: \"Poke\", panel: <p>Arcane Comet, then Luden's Companion.</p> },\n  ]}\n/>"
         },
         {
           "label": "Without tags, second tab open",
-          "code": "<Tabs label=\"Phase of the game\" defaultValue=\"mid\" items={[{\"id\":\"early\",\"label\":\"Early game\",\"panel\":\"Trade when the enemy wave is smaller.\"},{\"id\":\"mid\",\"label\":\"Mid game\",\"panel\":\"Push the side wave, then group for Dragon.\"}]} />"
+          "code": "<Tabs label=\"Vision plan\" defaultValue=\"red\" items={[{\"id\":\"blue\",\"label\":\"Blue side\",\"panel\":\"Ward the river bush before you push.\"},{\"id\":\"red\",\"label\":\"Red side\",\"panel\":\"Ward the tribush, then look at the river.\"}]} />"
         }
       ],
       "do": [
@@ -1951,7 +2060,7 @@
           "type": "boolean",
           "default": "false",
           "optional": true,
-          "note": "native required, and (required) written in the label"
+          "note": "native required, and (required) written in the label. The browser then shows its own message on submit: put noValidate on the form to show yours through error"
         },
         "disabled": {
           "type": "boolean",
@@ -2099,7 +2208,7 @@
           "type": "number",
           "default": "--ll-nav-h + 16",
           "optional": true,
-          "note": "pixels hidden under a sticky header; a click sets it as the inline scroll-margin-top of the target section"
+          "note": "pixels hidden under a sticky header; a click sets it as the inline scroll-margin-top of the target section. It covers the clicks on this list only: for other links to the same sections set scroll-margin-top: calc(var(--ll-nav-h) + var(--ll-s-2)) on them. The page makes the list sticky and hides it on small screens"
         }
       },
       "examples": [
@@ -2109,7 +2218,7 @@
         },
         {
           "label": "Without numbers, own title",
-          "code": "<Toc label=\"In this guide\" activeId=\"waves\" items={[{\"id\":\"waves\",\"label\":\"Wave management\"},{\"id\":\"vision\",\"label\":\"Vision\"},{\"id\":\"objectives\",\"label\":\"Objective timings\"}]} />"
+          "code": "<Toc\n  label=\"In this guide\"\n  items={[\n    { id: \"waves\", label: \"Wave management\" },\n    { id: \"vision\", label: \"Vision\" },\n    { id: \"objectives\", label: \"Objective timings\" },\n  ]}\n/>"
         }
       ],
       "do": [

@@ -1,6 +1,6 @@
 # LearningLeagues component library
 
-> 35 React components and their design tokens for LearningLeagues. One dark theme, five accents, square corners.
+> 36 React components and their design tokens for LearningLeagues. One dark theme, five accents, square corners.
 
 ## Read first
 
@@ -21,8 +21,8 @@
 - [DataTable](https://louistinti.github.io/LearningLeagues-Lib/components/data-table.html): Rows that share the same columns, to compare or look up: a ladder, matchups, match history. For one name and one text per row use DescriptionList, for a ranking with bars use RankedList.
 - [DescriptionList](https://louistinti.github.io/LearningLeagues-Lib/components/description-list.html): Pairs of a name and its text: a rune page, a build path, glossary entries. For several values per line use DataTable, for one key figure use Stat.
 - [Dialog](https://louistinti.github.io/LearningLeagues-Lib/components/dialog.html): Something that needs the reader's whole attention before they go back to the page: a detail view, a confirmation, a short form. For content that can stay in the page use Card, for one term use Gloss.
-- [EmptyState](https://louistinti.github.io/LearningLeagues-Lib/components/empty-state.html): The place of a list, a table or a result that has nothing to show yet, with what to do next. For an error or a tip next to content use Callout.
-- [ErrorCard](https://louistinti.github.io/LearningLeagues-Lib/components/error-card.html): A common mistake taught in three steps: what it looks like, why it happens, how to fix it. It is lesson content. For a message about a problem in the product use Callout.
+- [EmptyState](https://louistinti.github.io/LearningLeagues-Lib/components/empty-state.html): The place of a list, a table or a result that has nothing to show yet, with what to do next. For a message about what just happened use Notice, for a tip next to content use Callout.
+- [ErrorCard](https://louistinti.github.io/LearningLeagues-Lib/components/error-card.html): A common mistake taught in three steps: what it looks like, why it happens, how to fix it. It is lesson content. For a message about a problem in the product use Notice.
 - [Eyebrow](https://louistinti.github.io/LearningLeagues-Lib/components/eyebrow.html): A short uppercase label above a title or inside a card or a row. Never a sentence.
 - [Gloss](https://louistinti.github.io/LearningLeagues-Lib/components/gloss.html): A game term in a sentence that a new player may not know, at its first mention. For an explanation longer than two sentences use Callout, or link to the glossary.
 - [Icon](https://louistinti.github.io/LearningLeagues-Lib/components/icon.html): A small line drawing next to a word, in the colour of that word. For a button that shows only an icon, use IconButton.
@@ -32,6 +32,7 @@
 - [LineChart](https://louistinti.github.io/LearningLeagues-Lib/components/line-chart.html): One value that changes over time: LP over a season, win rate per patch. For separate categories use BarChart, for the latest figure alone use Stat.
 - [Menu](https://louistinti.github.io/LearningLeagues-Lib/components/menu.html): A short list that opens from a button, in a header or a toolbar: the role guides, the language. For a choice inside a form, use a select field. For two to four views of one content, use Tabs.
 - [MetaStrip](https://louistinti.github.io/LearningLeagues-Lib/components/meta-strip.html): The row of short facts at the foot of a hero: difficulty, read time, patch.
+- [Notice](https://louistinti.github.io/LearningLeagues-Lib/components/notice.html): A message of the product about what just happened or needs attention: settings saved, connection lost, patch out of date. For advice inside a guide use Callout, for one field use its error prop.
 - [ProgressBar](https://louistinti.github.io/LearningLeagues-Lib/components/progress-bar.html): How far a known task has gone: a checklist, a quiz, an XP rail. Not a measurement or a score.
 - [PullQuote](https://louistinti.github.io/LearningLeagues-Lib/components/pull-quote.html): One strong sentence that deserves to stand out of an article or a result, quoted or pulled from the text. For advice or a warning use Callout.
 - [RankedList](https://louistinti.github.io/LearningLeagues-Lib/components/ranked-list.html): Results in order, best first, where the gap between them matters: quiz scores per role, top champions. For several columns use DataTable, for values without a ranking use BarChart.

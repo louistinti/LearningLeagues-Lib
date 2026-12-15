@@ -36,6 +36,10 @@
   height: fit-content;
   max-height: calc(100dvh - 2 * var(--ll-s-2));
   margin: auto;
+  /* Only when head and footer alone are taller than the screen (a 400% zoom):
+     otherwise the body is what scrolls. */
+  overflow-y: auto;
+  scrollbar-color: var(--ll-fg-mute) var(--ll-surface);
 }
 .ll-dialog--side:modal {
   width: 100%;
@@ -50,6 +54,10 @@
 }
 html:has(.ll-dialog:modal) {
   overflow: hidden;
+}
+/* The script sets data-gutter when the page had a scrollbar, so nothing moves
+   sideways when it goes. */
+html:has(.ll-dialog[data-gutter]:modal) {
   scrollbar-gutter: stable;
 }
 
@@ -64,21 +72,14 @@ html:has(.ll-dialog:modal) {
   pointer-events: none;
 }
 .ll-dialog::before {
-  top: -1px;
-  left: -1px;
+  top: 0;
+  left: 0;
   border-width: 1px 0 0 1px;
 }
 .ll-dialog::after {
-  right: -1px;
-  bottom: -1px;
-  border-width: 0 1px 1px 0;
-}
-.ll-dialog--side:modal::before {
-  top: 0;
-}
-.ll-dialog--side:modal::after {
   right: 0;
   bottom: 0;
+  border-width: 0 1px 1px 0;
 }
 
 /* The close button moves above the title when the longest word of the title
@@ -131,6 +132,9 @@ html:has(.ll-dialog:modal) {
   letter-spacing: var(--ll-type-body-tracking);
   text-transform: var(--ll-type-body-case);
   color: var(--ll-fg-dim);
+}
+.ll-dialog:modal .ll-dialog-body {
+  min-height: calc(var(--ll-s-8) * 2);
 }
 .ll-dialog-body:focus-visible {
   outline: 2px solid var(--ll-accent);

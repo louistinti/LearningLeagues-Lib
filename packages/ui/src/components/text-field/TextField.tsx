@@ -82,11 +82,14 @@ export function TextField({
           )}
         </span>
       )}
-      {error && (
-        <span className="ll-text-field-error" id={errorId}>
-          <span className="ll-text-field-error-word">Error:</span> {error}
-        </span>
-      )}
+      {/* Always in the page, so a screen reader hears the error appear. */}
+      <span className="ll-text-field-live" aria-live="polite">
+        {error && (
+          <span className="ll-text-field-error" id={errorId}>
+            <span className="ll-text-field-error-word">Error:</span> {error}
+          </span>
+        )}
+      </span>
       {help && (
         <span className="ll-text-field-help" id={helpId}>
           {help}

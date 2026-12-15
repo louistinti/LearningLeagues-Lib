@@ -79,7 +79,7 @@ export const meta = {
       {
         rule: "The grid sets the size",
         detail:
-          "A card fills the cell it is given and pins its footer to the bottom, so the cards of one row line up.",
+          "Cards placed directly in a grid or a flex row share one height, and the footer sits at the bottom. With a list, give each li display: grid.",
       },
     ],
     do: [

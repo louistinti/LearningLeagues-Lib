@@ -6,6 +6,7 @@ export interface LineChartProps {
   min?: number;
   max?: number;
   format?: (n: number) => string;
+  unit?: string;
 }
 
 const LINE_CHART_STEPS = [1, 2, 2.5, 5, 10];
@@ -37,10 +38,20 @@ function lineChartTicks(values: number[], min?: number, max?: number): number[] 
   if (max === undefined) high = Math.ceil(high / step - 1e-9) * step;
   const parts =
     min === undefined && max === undefined ? Math.max(1, Math.round((high - low) / step)) : 2;
-  return Array.from({ length: parts + 1 }, (_, i) => low + ((high - low) * i) / parts);
+  return Array.from({ length: parts + 1 }, (_, i) =>
+    // Without the rounding a custom format prints 0.6000000000000001.
+    Number((low + ((high - low) * i) / parts).toPrecision(12)),
+  );
 }
 
-export function LineChart({ label, data, min, max, format = lineChartFormat }: LineChartProps) {
+export function LineChart({
+  label,
+  data,
+  min,
+  max,
+  format = lineChartFormat,
+  unit,
+}: LineChartProps) {
   const points = data.filter((d) => Number.isFinite(d.value));
   if (points.length === 0)
     return (
@@ -79,10 +90,11 @@ export function LineChart({ label, data, min, max, format = lineChartFormat }: L
       {/* The list is the chart for screen readers, the drawing is for the eye. */}
       <ul className="ll-line-chart-read" role="list" aria-label={label}>
         {points.map((p, i) => (
-          <li key={i}>{`${p.label}: ${format(p.value)}`}</li>
+          <li key={i}>{`${p.label}: ${format(p.value)}${unit ? ` ${unit}` : ""}`}</li>
         ))}
       </ul>
       <div className="ll-line-chart-drawing" aria-hidden="true">
+        {unit && <span className="ll-line-chart-unit">{unit}</span>}
         <div className="ll-line-chart-axis">
           {[...ticks].reverse().map((t) => (
             <span key={t} className="ll-line-chart-tick">

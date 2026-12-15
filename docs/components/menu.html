@@ -357,6 +357,19 @@
       </details>
     </li>
     <li class="nav-item">
+      <a href="../components/notice.html">Notice</a>
+      <details>
+        <summary aria-label="Notice sections"></summary>
+        <ul class="sub">
+        <li><a href="../components/notice.html#examples">Examples</a></li>
+        <li><a href="../components/notice.html#guidelines">Guidelines</a></li>
+        <li><a href="../components/notice.html#accents">Accents</a></li>
+        <li><a href="../components/notice.html#props">Props</a></li>
+        <li><a href="../components/notice.html#accessibility">Accessibility</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-item">
       <a href="../components/progress-bar.html">ProgressBar</a>
       <details>
         <summary aria-label="ProgressBar sections"></summary>
@@ -528,12 +541,14 @@
   <div class="ll-menu"><button type="button" class="ll-menu-trigger" aria-label="Language: EN" aria-haspopup="menu" aria-expanded="false"><span class="ll-menu-trigger-text">EN</span><svg class="ll-icon ll-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"></path></svg></button></div>
 </div>
 <pre class="code"><code>&lt;Menu label=&quot;Roles&quot; items={[{&quot;label&quot;:&quot;Top&quot;,&quot;href&quot;:&quot;Top.html&quot;},{&quot;label&quot;:&quot;Jungle&quot;,&quot;href&quot;:&quot;Jungle.html&quot;},{&quot;label&quot;:&quot;Mid&quot;,&quot;href&quot;:&quot;Mid.html&quot;},{&quot;label&quot;:&quot;ADC&quot;,&quot;href&quot;:&quot;ADC.html&quot;},{&quot;label&quot;:&quot;Support&quot;,&quot;href&quot;:&quot;Support.html&quot;,&quot;current&quot;:true}]} /&gt;
+const [lang, setLang] = React.useState(&quot;en&quot;);
+
 &lt;Menu
   label={`Language: ${lang.toUpperCase()}`}
   trigger={lang.toUpperCase()}
   align=&quot;end&quot;
   value={lang}
-  onSelect={setLang}
+  onChange={setLang}
   items={[
     { label: &quot;English&quot;, value: &quot;en&quot;, hint: &quot;EN&quot; },
     { label: &quot;Français&quot;, value: &quot;fr&quot;, hint: &quot;FR&quot; },
@@ -624,7 +639,14 @@
         <td>the checked value of a choice; left out, the menu remembers the last one chosen</td>
       </tr>
       <tr>
-        <th scope="row"><code>onSelect</code></th>
+        <th scope="row"><code>defaultValue</code></th>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>yes</td>
+        <td>start value of a choice when the menu keeps the state; not with value</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>onChange</code></th>
         <td><code>(value: string) =&gt; void</code></td>
         <td>—</td>
         <td>yes</td>
@@ -635,7 +657,7 @@
         <td><code>&quot;start&quot; | &quot;end&quot;</code></td>
         <td><code>start</code></td>
         <td>yes</td>
-        <td>side of the button the list lines up with; it shifts by itself to stay in the window</td>
+        <td>side of the button the list lines up with; it shifts or opens upwards by itself to stay in the window</td>
       </tr>
   </tbody>
 </table>

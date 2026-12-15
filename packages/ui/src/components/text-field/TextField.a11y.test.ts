@@ -111,3 +111,12 @@ test("the search icon is hidden and belongs to search only", async () => {
   assert.equal(text.root.querySelector("svg"), null);
   await text.unmount();
 });
+
+test("the live region is there before any error, so the error is announced", async () => {
+  const empty = await mountComponent(DIR, "TextField", { label: "Email" });
+  assert.equal(empty.root.querySelector("[aria-live=polite]")?.childNodes.length, 0);
+  await empty.unmount();
+  const wrong = await mountComponent(DIR, "TextField", { label: "Email", error: "Add the @." });
+  assert.match(wrong.root.querySelector("[aria-live=polite]")?.textContent ?? "", /Add the @\./);
+  await wrong.unmount();
+});

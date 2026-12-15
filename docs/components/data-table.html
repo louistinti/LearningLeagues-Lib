@@ -357,6 +357,19 @@
       </details>
     </li>
     <li class="nav-item">
+      <a href="../components/notice.html">Notice</a>
+      <details>
+        <summary aria-label="Notice sections"></summary>
+        <ul class="sub">
+        <li><a href="../components/notice.html#examples">Examples</a></li>
+        <li><a href="../components/notice.html#guidelines">Guidelines</a></li>
+        <li><a href="../components/notice.html#accents">Accents</a></li>
+        <li><a href="../components/notice.html#props">Props</a></li>
+        <li><a href="../components/notice.html#accessibility">Accessibility</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-item">
       <a href="../components/progress-bar.html">ProgressBar</a>
       <details>
         <summary aria-label="ProgressBar sections"></summary>
@@ -640,7 +653,7 @@
         <td><code>{ id: string; cells: Record&lt;string, ReactNode&gt;; highlight?: boolean }[]</code></td>
         <td>—</td>
         <td>no</td>
-        <td>already sorted. id is unique. cells is keyed by column key; a missing key leaves an empty cell. highlight marks the reader's own row</td>
+        <td>already sorted. id is unique. cells is keyed by column key; a missing key leaves an empty cell. highlight marks the reader's own row and writes &quot;· You&quot; after its name</td>
       </tr>
       <tr>
         <th scope="row"><code>note</code></th>
@@ -655,7 +668,7 @@
 <dl class="a11y">
     <div><dt>Semantic structure</dt><dd>A native table with a caption, th scope=&quot;col&quot; headers and, for the rowHeader column, th scope=&quot;row&quot;. The caption line above the table is a copy hidden from screen readers, so the name is read once.</dd></div>
     <div><dt>Keyboard</dt><dd>Nothing to do while the table fits. When it is wider than its frame, the frame becomes a tab stop and the arrow keys scroll it.</dd></div>
-    <div><dt>Decisions</dt><dd>The frame is measured: it gets role region, the caption as its name and tabindex 0 only while it overflows, so a table that fits adds no useless stop and no landmark. On the server it is never focusable. A highlighted row is said in words: the component writes &quot;· You&quot; after the row header, or in the first cell when no column is a row header.</dd></div>
+    <div><dt>Decisions</dt><dd>The frame is measured: it gets role region, the caption as its name and tabindex 0 only while it overflows, so a table that fits adds no useless stop and no landmark. On the server it is never focusable. A highlighted row is said in words: the component writes &quot;· You&quot; after the row header, or in the first cell when no column is a row header. A mark on the right edge shows that the table goes on, until its last column is in view.</dd></div>
 </dl>
 </main>
 </div>

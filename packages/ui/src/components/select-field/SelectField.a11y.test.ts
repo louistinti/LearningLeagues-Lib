@@ -103,3 +103,16 @@ test("error and help describe the select, the error first and in words", async (
   assert.deepEqual(described, ["Error: Choose a role.", "Sets the guides shown first."]);
   await unmount();
 });
+
+test("an empty value without a placeholder shows nothing chosen, not the first option", async () => {
+  const { root, unmount } = await mountComponent(DIR, "SelectField", {
+    label: "Rank",
+    value: "",
+    onChange: () => {},
+    options: [{ value: "gold", label: "Gold" }],
+  });
+  const select = root.querySelector("select") as HTMLSelectElement;
+  assert.equal(select.value, "");
+  assert.equal(select.options[0].disabled, true);
+  await unmount();
+});

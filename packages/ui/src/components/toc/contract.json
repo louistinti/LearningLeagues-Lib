@@ -24,7 +24,7 @@
       "type": "number",
       "default": "--ll-nav-h + 16",
       "optional": true,
-      "note": "pixels hidden under a sticky header; a click sets it as the inline scroll-margin-top of the target section"
+      "note": "pixels hidden under a sticky header; a click sets it as the inline scroll-margin-top of the target section. It covers the clicks on this list only: for other links to the same sections set scroll-margin-top: calc(var(--ll-nav-h) + var(--ll-s-2)) on them. The page makes the list sticky and hides it on small screens"
     }
   },
   "a11y": {

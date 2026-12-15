@@ -25,14 +25,14 @@ The machine runs end to end: the token pipeline goes Figma → generated
 stylesheet (130 tokens — colours, spacing, layout (one viewport breakpoint included), typography, one opacity primitive and the extracted
 `type/*` text styles), the conformity CI job blocks on 11 executable gates
 (including the accessibility engine, the docs-site structural audit and the
-real-browser smoke of every docs page), 35 components are implemented:
+real-browser smoke of every docs page), 36 components are implemented:
 four (Button, Callout, Eyebrow, Sigil) are `stable` and exported, the others are
 `draft` until their adoption. The documentation site is generated from the component
 contracts. A component's rules are either authored first on a Figma page
 `Docs / <Component>` and imported once at RFC time, or arbitrated in session
 and recorded in the RFC's §7 (the page is optional since 2026-09-16; the Figma
 component set stays mandatory for that path — `process/PROJECT-CONTEXT.md`, Design
-source). The 28 components of 2026-12-15 are code-first: no Figma set, existing
+source). The 29 components of 2026-12-15 are code-first: no Figma set, existing
 tokens only.
 For the live state of any component run `pnpm promote <name> stable`: without
 `--write` it changes nothing and lists what is still missing.

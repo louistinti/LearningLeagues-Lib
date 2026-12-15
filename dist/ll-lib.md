@@ -153,7 +153,7 @@ They use the bare component name: write `LL.Button` in a page without a build st
 | [Eyebrow](#eyebrow) | A short uppercase label above a title or inside a card or a row. Never a sentence. | stable |
 | [Gloss](#gloss) | A game term in a sentence that a new player may not know, at its first mention. For an explanation longer than two sentences use Callout, or link to the glossary. | stable |
 | [Kbd](#kbd) | A key or a key combination named in a sentence or a hint line. For a short label that is not a key use Badge. | stable |
-| [PullQuote](#pullquote) | One strong sentence that deserves to stand out of an article or a result, quoted or pulled from the text. For advice or a warning use Callout. | draft |
+| [PullQuote](#pullquote) | One strong sentence that deserves to stand out of an article or a result, quoted or pulled from the text. For advice or a warning use Callout. | stable |
 
 ## Components
 

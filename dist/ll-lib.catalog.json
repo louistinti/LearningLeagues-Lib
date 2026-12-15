@@ -1584,7 +1584,7 @@
     {
       "name": "PullQuote",
       "category": "typography",
-      "status": "draft",
+      "status": "stable",
       "description": "A serif italic sentence beside a 2 pixel accent line, with an optional source underneath.",
       "useWhen": "One strong sentence that deserves to stand out of an article or a result, quoted or pulled from the text. For advice or a warning use Callout.",
       "renders": [],

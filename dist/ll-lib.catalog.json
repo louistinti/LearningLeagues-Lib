@@ -14,7 +14,7 @@
     {
       "name": "ArrowLink",
       "category": "navigation",
-      "status": "draft",
+      "status": "stable",
       "description": "A small mono link in the accent colour, with an arrow. It can point back, or open another site in a new tab.",
       "useWhen": "A quiet link to the next thing to read, at the foot of a card or a section. For the main action of a page, use Button.",
       "renders": [
@@ -73,7 +73,7 @@
     {
       "name": "Badge",
       "category": "data-display",
-      "status": "draft",
+      "status": "stable",
       "description": "A one or two word label in mono capitals, outlined or on a soft fill, in five tones. It is static: it never filters, opens or removes anything.",
       "useWhen": "A short fact attached to something: a difficulty, a result, a region, a patch. For a rank use TierBadge, for a label above a title use Eyebrow, for something to click use Button.",
       "renders": [],
@@ -187,7 +187,7 @@
     {
       "name": "Breadcrumb",
       "category": "navigation",
-      "status": "draft",
+      "status": "stable",
       "description": "The path from the home page to the current one. Every step but the last is a link; the last one is the page you are on.",
       "useWhen": "Where the page sits in the site, above its title. For moving through the sections of one page, use Toc.",
       "renders": [
@@ -347,7 +347,7 @@
     {
       "name": "Card",
       "category": "layout",
-      "status": "draft",
+      "status": "stable",
       "description": "The library's framed surface. Every part is optional: media on top, an eyebrow, a title, a small note at the top right, a body and a footer. With an address the whole card is a link named by its title.",
       "useWhen": "A framed block for one thing: a lesson, a role, a skill, a champion, a panel. For a tip or a warning inside an article use Callout, for a mistake with its fix use ErrorCard, for a screen with nothing to show use EmptyState.",
       "renders": [
@@ -466,7 +466,7 @@
     {
       "name": "Checkbox",
       "category": "input",
-      "status": "draft",
+      "status": "stable",
       "description": "A native checkbox with its label. The row variant is the checklist line of the role guides: full width, and struck through once done.",
       "useWhen": "A yes or no that is submitted with a form, several answers to one question, or a line to tick off a checklist (variant row). For a setting that applies at once, use Switch. For one answer among several, use ChoiceGroup.",
       "renders": [],
@@ -655,7 +655,7 @@
     {
       "name": "DataTable",
       "category": "data-display",
-      "status": "draft",
+      "status": "stable",
       "description": "A framed table with mono headers and dashed rows. It can highlight the reader's own row, and it scrolls sideways inside its frame when it is too wide. It does not sort.",
       "useWhen": "Rows that share the same columns, to compare or look up: a ladder, matchups, match history. For one name and one text per row use DescriptionList, for a ranking with bars use RankedList.",
       "renders": [
@@ -717,7 +717,7 @@
     {
       "name": "DescriptionList",
       "category": "data-display",
-      "status": "draft",
+      "status": "stable",
       "description": "Rows of a term and its description, separated by dashed lines. Spec has a narrow mono term for settings, glossary a wide serif term for definitions. The two stack on phones.",
       "useWhen": "Pairs of a name and its text: a rune page, a build path, glossary entries. For several values per line use DataTable, for one key figure use Stat.",
       "renders": [],
@@ -756,7 +756,7 @@
     {
       "name": "Dialog",
       "category": "layout",
-      "status": "draft",
+      "status": "stable",
       "description": "A modal window, or a panel docked to the right edge. It takes the focus, keeps it, and gives it back on close. The page behind cannot be scrolled or reached.",
       "useWhen": "Something that needs the reader's whole attention before they go back to the page: a detail view, a confirmation, a short form. For content that can stay in the page use Card, for one term use Gloss.",
       "renders": [
@@ -896,7 +896,7 @@
     {
       "name": "ErrorCard",
       "category": "data-display",
-      "status": "draft",
+      "status": "stable",
       "description": "The mistake template of the role guides: a title, then Symptom, Cause and Fix in that order, with an optional number.",
       "useWhen": "A common mistake taught in three steps: what it looks like, why it happens, how to fix it. It is lesson content. For a message about a problem in the product use Notice.",
       "renders": [
@@ -1013,7 +1013,7 @@
     {
       "name": "Gloss",
       "category": "typography",
-      "status": "draft",
+      "status": "stable",
       "description": "A term with a dotted underline that opens a small bubble with its definition, by mouse, keyboard or touch. It takes the typography of the sentence around it.",
       "useWhen": "A game term in a sentence that a new player may not know, at its first mention. For an explanation longer than two sentences use Callout, or link to the glossary.",
       "renders": [],
@@ -1061,7 +1061,7 @@
     {
       "name": "Icon",
       "category": "data-display",
-      "status": "draft",
+      "status": "stable",
       "description": "The library's line icons, drawn on one 24-unit grid and coloured by the text around them. Decorative by default; a label turns the icon into an image with a name.",
       "useWhen": "A small line drawing next to a word, in the colour of that word. For a button that shows only an icon, use IconButton.",
       "renders": [],
@@ -1113,7 +1113,7 @@
     {
       "name": "IconButton",
       "category": "action",
-      "status": "draft",
+      "status": "stable",
       "description": "A square button that shows one icon. Its label is required and read by screen readers. With an address it becomes a link.",
       "useWhen": "A compact action whose icon everyone knows: close, menu, search, previous, next. If the meaning needs a word, use Button.",
       "renders": [
@@ -1175,7 +1175,7 @@
     {
       "name": "Kbd",
       "category": "typography",
-      "status": "draft",
+      "status": "stable",
       "description": "Small mono keycaps inside running text. Several keys are one combination, pressed together and joined by a plus.",
       "useWhen": "A key or a key combination named in a sentence or a hint line. For a short label that is not a key use Badge.",
       "renders": [],
@@ -1212,7 +1212,7 @@
     {
       "name": "LetterNav",
       "category": "navigation",
-      "status": "draft",
+      "status": "stable",
       "description": "A row of square chips, one per letter. A letter with no entry stays visible but is not a link.",
       "useWhen": "Jumping to a letter in a long A to Z list such as the glossary. For the titled sections of a page, use Toc.",
       "renders": [],
@@ -1314,7 +1314,7 @@
     {
       "name": "Menu",
       "category": "navigation",
-      "status": "draft",
+      "status": "stable",
       "description": "A button that opens a list. The list holds links, or a choice of which one item is checked. The whole menu works with the keyboard.",
       "useWhen": "A short list that opens from a button, in a header or a toolbar: the role guides, the language. For a choice inside a form, use a select field. For two to four views of one content, use Tabs.",
       "renders": [
@@ -1380,7 +1380,7 @@
     {
       "name": "MetaStrip",
       "category": "data-display",
-      "status": "draft",
+      "status": "stable",
       "description": "The row of small mono facts at the foot of a hero: a dashed top rule, then a wrapping list of facts: each a key rendered by the library's Eyebrow, followed by an optional value in fg/mute: or in the accent, with valueTone. Text only, no states; the parent places it.",
       "useWhen": "The row of short facts at the foot of a hero: difficulty, read time, patch.",
       "renders": [
@@ -1522,7 +1522,7 @@
     {
       "name": "ProgressBar",
       "category": "feedback",
-      "status": "draft",
+      "status": "stable",
       "description": "The thin bar that tells how far a task has got: a 4px border/soft track holding an accent fill whose length is value / max. Always announced as a named progressbar with a readable value; no states, no animation: the parent places it and prints the counter beside it.",
       "useWhen": "How far a known task has gone: a checklist, a quiz, an XP rail. Not a measurement or a score.",
       "renders": [],
@@ -1584,7 +1584,7 @@
     {
       "name": "PullQuote",
       "category": "typography",
-      "status": "draft",
+      "status": "stable",
       "description": "A serif italic sentence beside a 2 pixel accent line, with an optional source underneath.",
       "useWhen": "One strong sentence that deserves to stand out of an article or a result, quoted or pulled from the text. For advice or a warning use Callout.",
       "renders": [],
@@ -1623,7 +1623,7 @@
     {
       "name": "RankedList",
       "category": "data-display",
-      "status": "draft",
+      "status": "stable",
       "description": "An ordered list where each row shows its position, a label, a thin bar and the value as text. The first row takes the accent.",
       "useWhen": "Results in order, best first, where the gap between them matters: quiz scores per role, top champions. For several columns use DataTable, for values without a ranking use BarChart.",
       "renders": [],
@@ -1670,7 +1670,7 @@
     {
       "name": "SectionHead",
       "category": "layout",
-      "status": "draft",
+      "status": "stable",
       "description": "The numbered head that opens a section: a serif italic number in the live accent with a short accent underline, alone in its own column beside an h2 title and an optional lede, the title's first line on the number's baseline; on narrow viewports the number and the title share one row and the lede runs full width below. One layout, no variant, no states: the page places it.",
       "useWhen": "The numbered head that opens each section of a long page: number, title, optional lede.",
       "renders": [],
@@ -1989,7 +1989,7 @@
     {
       "name": "Tabs",
       "category": "navigation",
-      "status": "draft",
+      "status": "stable",
       "description": "A full-width strip of tabs above one visible panel. The arrow keys move between the tabs and show each panel at once. The strip stacks when it is narrow, as on phones.",
       "useWhen": "Two to four versions of the same content, where people read one at a time: one build per archetype. If they need to compare them, show them all. For links to other pages, use Menu or plain links.",
       "renders": [
@@ -2219,7 +2219,7 @@
     {
       "name": "Toc",
       "category": "navigation",
-      "status": "draft",
+      "status": "stable",
       "description": "A titled list of links to the sections of the page. It follows the scroll by itself and marks the section being read.",
       "useWhen": "The contents list of a long page with titled sections, such as a role guide. For a path through the site, use Breadcrumb. For an A to Z list, use LetterNav.",
       "renders": [],

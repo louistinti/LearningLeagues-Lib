@@ -89,24 +89,24 @@ They use the bare component name: write `LL.Button` in a page without a build st
 | Component | Use it for | Status |
 | --- | --- | --- |
 | [Button](#button) | A click that does something or leads somewhere important: start, submit, open a page. One primary per view. | stable |
-| [IconButton](#iconbutton) | A compact action whose icon everyone knows: close, menu, search, previous, next. If the meaning needs a word, use Button. | draft |
+| [IconButton](#iconbutton) | A compact action whose icon everyone knows: close, menu, search, previous, next. If the meaning needs a word, use Button. | stable |
 
 ### navigation
 
 | Component | Use it for | Status |
 | --- | --- | --- |
-| [ArrowLink](#arrowlink) | A quiet link to the next thing to read, at the foot of a card or a section. For the main action of a page, use Button. | draft |
-| [Breadcrumb](#breadcrumb) | Where the page sits in the site, above its title. For moving through the sections of one page, use Toc. | draft |
-| [LetterNav](#letternav) | Jumping to a letter in a long A to Z list such as the glossary. For the titled sections of a page, use Toc. | draft |
-| [Menu](#menu) | A short list that opens from a button, in a header or a toolbar: the role guides, the language. For a choice inside a form, use a select field. For two to four views of one content, use Tabs. | draft |
-| [Tabs](#tabs) | Two to four versions of the same content, where people read one at a time: one build per archetype. If they need to compare them, show them all. For links to other pages, use Menu or plain links. | draft |
-| [Toc](#toc) | The contents list of a long page with titled sections, such as a role guide. For a path through the site, use Breadcrumb. For an A to Z list, use LetterNav. | draft |
+| [ArrowLink](#arrowlink) | A quiet link to the next thing to read, at the foot of a card or a section. For the main action of a page, use Button. | stable |
+| [Breadcrumb](#breadcrumb) | Where the page sits in the site, above its title. For moving through the sections of one page, use Toc. | stable |
+| [LetterNav](#letternav) | Jumping to a letter in a long A to Z list such as the glossary. For the titled sections of a page, use Toc. | stable |
+| [Menu](#menu) | A short list that opens from a button, in a header or a toolbar: the role guides, the language. For a choice inside a form, use a select field. For two to four views of one content, use Tabs. | stable |
+| [Tabs](#tabs) | Two to four versions of the same content, where people read one at a time: one build per archetype. If they need to compare them, show them all. For links to other pages, use Menu or plain links. | stable |
+| [Toc](#toc) | The contents list of a long page with titled sections, such as a role guide. For a path through the site, use Breadcrumb. For an A to Z list, use LetterNav. | stable |
 
 ### input
 
 | Component | Use it for | Status |
 | --- | --- | --- |
-| [Checkbox](#checkbox) | A yes or no that is submitted with a form, several answers to one question, or a line to tick off a checklist (variant row). For a setting that applies at once, use Switch. For one answer among several, use ChoiceGroup. | draft |
+| [Checkbox](#checkbox) | A yes or no that is submitted with a form, several answers to one question, or a line to tick off a checklist (variant row). For a setting that applies at once, use Switch. For one answer among several, use ChoiceGroup. | stable |
 | [ChoiceGroup](#choicegroup) | One answer among two to six, all visible: a quiz question, a short preference. With a longer list, use SelectField. If several answers can be true, use Checkbox for each. | draft |
 | [SelectField](#selectfield) | One choice in a list of about six or more, or where space is short. With fewer options, or options that need a sentence each, use ChoiceGroup: every answer stays visible. | draft |
 | [Switch](#switch) | A setting that turns on or off and applies at once, with no submit button. If the answer is sent with a form, or ticks off a task, use Checkbox. | draft |
@@ -116,9 +116,9 @@ They use the bare component name: write `LL.Button` in a page without a build st
 
 | Component | Use it for | Status |
 | --- | --- | --- |
-| [Card](#card) | A framed block for one thing: a lesson, a role, a skill, a champion, a panel. For a tip or a warning inside an article use Callout, for a mistake with its fix use ErrorCard, for a screen with nothing to show use EmptyState. | draft |
-| [Dialog](#dialog) | Something that needs the reader's whole attention before they go back to the page: a detail view, a confirmation, a short form. For content that can stay in the page use Card, for one term use Gloss. | draft |
-| [SectionHead](#sectionhead) | The numbered head that opens each section of a long page: number, title, optional lede. | draft |
+| [Card](#card) | A framed block for one thing: a lesson, a role, a skill, a champion, a panel. For a tip or a warning inside an article use Callout, for a mistake with its fix use ErrorCard, for a screen with nothing to show use EmptyState. | stable |
+| [Dialog](#dialog) | Something that needs the reader's whole attention before they go back to the page: a detail view, a confirmation, a short form. For content that can stay in the page use Card, for one term use Gloss. | stable |
+| [SectionHead](#sectionhead) | The numbered head that opens each section of a long page: number, title, optional lede. | stable |
 | [Sigil](#sigil) | The framed square that carries decorative art in a hero. Never for content that must be read. | stable |
 
 ### feedback
@@ -128,21 +128,21 @@ They use the bare component name: write `LL.Button` in a page without a build st
 | [Callout](#callout) | One takeaway set apart from the prose: a key concept, a pro tip or a trap to avoid. | stable |
 | [EmptyState](#emptystate) | The place of a list, a table or a result that has nothing to show yet, with what to do next. For a message about what just happened use Notice, for a tip next to content use Callout. | draft |
 | [Notice](#notice) | A message of the product about what just happened or needs attention: settings saved, connection lost, patch out of date. For advice inside a guide use Callout, for one field use its error prop. | draft |
-| [ProgressBar](#progressbar) | How far a known task has gone: a checklist, a quiz, an XP rail. Not a measurement or a score. | draft |
+| [ProgressBar](#progressbar) | How far a known task has gone: a checklist, a quiz, an XP rail. Not a measurement or a score. | stable |
 
 ### data-display
 
 | Component | Use it for | Status |
 | --- | --- | --- |
-| [Badge](#badge) | A short fact attached to something: a difficulty, a result, a region, a patch. For a rank use TierBadge, for a label above a title use Eyebrow, for something to click use Button. | draft |
+| [Badge](#badge) | A short fact attached to something: a difficulty, a result, a region, a patch. For a rank use TierBadge, for a label above a title use Eyebrow, for something to click use Button. | stable |
 | [BarChart](#barchart) | One value for each of two to eight categories, to compare their size: KDA per role, games per day of the week. For a value over time use LineChart, for a ranking with long names use RankedList. | draft |
-| [DataTable](#datatable) | Rows that share the same columns, to compare or look up: a ladder, matchups, match history. For one name and one text per row use DescriptionList, for a ranking with bars use RankedList. | draft |
-| [DescriptionList](#descriptionlist) | Pairs of a name and its text: a rune page, a build path, glossary entries. For several values per line use DataTable, for one key figure use Stat. | draft |
-| [ErrorCard](#errorcard) | A common mistake taught in three steps: what it looks like, why it happens, how to fix it. It is lesson content. For a message about a problem in the product use Notice. | draft |
-| [Icon](#icon) | A small line drawing next to a word, in the colour of that word. For a button that shows only an icon, use IconButton. | draft |
+| [DataTable](#datatable) | Rows that share the same columns, to compare or look up: a ladder, matchups, match history. For one name and one text per row use DescriptionList, for a ranking with bars use RankedList. | stable |
+| [DescriptionList](#descriptionlist) | Pairs of a name and its text: a rune page, a build path, glossary entries. For several values per line use DataTable, for one key figure use Stat. | stable |
+| [ErrorCard](#errorcard) | A common mistake taught in three steps: what it looks like, why it happens, how to fix it. It is lesson content. For a message about a problem in the product use Notice. | stable |
+| [Icon](#icon) | A small line drawing next to a word, in the colour of that word. For a button that shows only an icon, use IconButton. | stable |
 | [LineChart](#linechart) | One value that changes over time: LP over a season, win rate per patch. For separate categories use BarChart, for the latest figure alone use Stat. | draft |
-| [MetaStrip](#metastrip) | The row of short facts at the foot of a hero: difficulty, read time, patch. | draft |
-| [RankedList](#rankedlist) | Results in order, best first, where the gap between them matters: quiz scores per role, top champions. For several columns use DataTable, for values without a ranking use BarChart. | draft |
+| [MetaStrip](#metastrip) | The row of short facts at the foot of a hero: difficulty, read time, patch. | stable |
+| [RankedList](#rankedlist) | Results in order, best first, where the gap between them matters: quiz scores per role, top champions. For several columns use DataTable, for values without a ranking use BarChart. | stable |
 | [Stat](#stat) | One figure people should notice: a win rate, games played, an average. For several values to compare use DataTable or BarChart, for progress towards an end use ProgressBar. | draft |
 | [TierBadge](#tierbadge) | A League of Legends rank, from Iron to Challenger, in a table, a profile or a text row. For any other short label use Badge. | draft |
 
@@ -151,9 +151,9 @@ They use the bare component name: write `LL.Button` in a page without a build st
 | Component | Use it for | Status |
 | --- | --- | --- |
 | [Eyebrow](#eyebrow) | A short uppercase label above a title or inside a card or a row. Never a sentence. | stable |
-| [Gloss](#gloss) | A game term in a sentence that a new player may not know, at its first mention. For an explanation longer than two sentences use Callout, or link to the glossary. | draft |
-| [Kbd](#kbd) | A key or a key combination named in a sentence or a hint line. For a short label that is not a key use Badge. | draft |
-| [PullQuote](#pullquote) | One strong sentence that deserves to stand out of an article or a result, quoted or pulled from the text. For advice or a warning use Callout. | draft |
+| [Gloss](#gloss) | A game term in a sentence that a new player may not know, at its first mention. For an explanation longer than two sentences use Callout, or link to the glossary. | stable |
+| [Kbd](#kbd) | A key or a key combination named in a sentence or a hint line. For a short label that is not a key use Badge. | stable |
+| [PullQuote](#pullquote) | One strong sentence that deserves to stand out of an article or a result, quoted or pulled from the text. For advice or a warning use Callout. | stable |
 
 ## Components
 

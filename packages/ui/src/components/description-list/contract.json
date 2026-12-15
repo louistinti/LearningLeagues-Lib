@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "DescriptionList",
   "rfc": "DescriptionList.rfc.md",
@@ -18,7 +18,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "A native dl. Each row is a div holding one dt and one dd, the grouping HTML allows.",
     "keyboard": "Nothing to do: nothing is focusable unless the caller passes a link.",
     "decisions": "Stacking on phones is CSS only, so the reading order never changes."

@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "Badge",
   "rfc": "Badge.rfc.md",
@@ -24,7 +24,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "One span of text. No role, no ARIA. Screen readers read the word in the author's casing.",
     "keyboard": "Nothing to do: a badge is never focusable.",
     "decisions": "The tone never carries the meaning alone: the word does. Neutral soft sits on the raised surface and warn soft on the accent soft fill, because no soft token exists for them."

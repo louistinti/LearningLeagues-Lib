@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "Toc",
   "rfc": "Toc.rfc.md",
@@ -29,7 +29,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "A nav named by label, with the same words as a visible title, holding an ordered list of links. The section being read carries aria-current location.",
     "keyboard": "Tab reaches each link, Enter follows it. The browser does the jump, so the next Tab continues from the section.",
     "decisions": "The link is native: address, history and focus keep working, and nothing animates the scroll. The current section has a thicker line as well as the accent. Links are at least 24 pixels high."

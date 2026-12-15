@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "Kbd",
   "rfc": "Kbd.rfc.md",
@@ -12,7 +12,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "A kbd for the combination holding one kbd per key. The plus between them is real text, so it reads \"Ctrl + K\".",
     "keyboard": "Nothing to do: it only names keys. The page owns the shortcut.",
     "decisions": "Keys are written as given, never put in capitals, because some screen readers spell out words in capitals."

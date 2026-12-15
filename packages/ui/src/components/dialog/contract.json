@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "Dialog",
   "rfc": "Dialog.rfc.md",
@@ -52,7 +52,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "A native dialog opened with showModal and named by its h2 title. The page behind is inert. A body that scrolls becomes a focusable group with the same name.",
     "keyboard": "Opening moves the focus to the close button, or to a child with autoFocus. Tab stays inside the dialog (the browser's own controls excepted). Escape closes. Closing returns the focus to the element that had it.",
     "decisions": "A press closes only when it starts and ends on the backdrop, so selecting text past the edge keeps the dialog open. Without showModal (server render, old browser) it is a non-modal dialog in the flow of the page."

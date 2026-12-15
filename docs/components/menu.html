@@ -529,9 +529,9 @@
 </div>
 </nav>
 <main id="main">
-<h1>Menu <span class="badge badge--draft">draft</span></h1>
+<h1>Menu <span class="badge badge--stable">stable</span></h1>
 <p>A button that opens a list. The list holds links, or a choice of which one item is checked. The whole menu works with the keyboard.</p>
-<p class="facts">Variants: <code>start</code> <code>end</code> · A11y: <span class="badge badge--pending">pending</span></p>
+<p class="facts">Variants: <code>start</code> <code>end</code> · A11y: <span class="badge badge--pass">pass</span></p>
 
 <p class="meta-links">RFC: <code>Menu.rfc.md</code></p>
 <h2 id="examples">Examples</h2>
@@ -661,7 +661,7 @@ const [lang, setLang] = React.useState(&quot;en&quot;);
       </tr>
   </tbody>
 </table>
-<h2 id="accessibility">Accessibility <span class="badge badge--pending">pending</span></h2>
+<h2 id="accessibility">Accessibility <span class="badge badge--pass">pass</span></h2>
 <dl class="a11y">
     <div><dt>Semantic structure</dt><dd>A button with aria-haspopup menu and aria-expanded. The open list is a menu named by label, with menuitem links or menuitemradio buttons. The current link carries aria-current page, and the button then carries aria-current true. The list is in the page only while it is open.</dd></div>
     <div><dt>Keyboard</dt><dd>Enter, Space and Down open the menu on its first item, Up on its last; a choice opens on the checked item. Up and Down wrap, Home and End jump, a letter goes to the next item that starts with it. Enter and Space choose. Escape closes and returns to the button. Tab closes and moves on from the button.</dd></div>

@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "RankedList",
   "rfc": "RankedList.rfc.md",
@@ -26,7 +26,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "An ol named by label. Each li reads its position, its label and its valueText. The bar and the icon are hidden.",
     "keyboard": "Nothing to do: nothing is focusable.",
     "decisions": "The bar is a drawing of a value that is always written beside it. role list is set because Safari drops it from a list without markers. In a box up to 768 pixels wide the bar and the value move under the label; the reading order does not change."

@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "PullQuote",
   "rfc": "PullQuote.rfc.md",
@@ -17,7 +17,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "A figure holding a blockquote and, with a source, its figcaption.",
     "keyboard": "Nothing to do: the quote is not interactive.",
     "decisions": "The figcaption names the figure, so the source is tied to the quote."

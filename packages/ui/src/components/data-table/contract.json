@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "DataTable",
   "rfc": "DataTable.rfc.md",
@@ -37,7 +37,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "A native table with a caption, th scope=\"col\" headers and, for the rowHeader column, th scope=\"row\". The caption line above the table is a copy hidden from screen readers, so the name is read once.",
     "keyboard": "Nothing to do while the table fits. When it is wider than its frame, the frame becomes a tab stop and the arrow keys scroll it.",
     "decisions": "The frame is measured: it gets role region, the caption as its name and tabindex 0 only while it overflows, so a table that fits adds no useless stop and no landmark. On the server it is never focusable. A highlighted row is said in words: the component writes \"· You\" after the row header, or in the first cell when no column is a row header. A mark on the right edge shows that the table goes on, until its last column is in view."

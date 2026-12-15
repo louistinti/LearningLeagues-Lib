@@ -3,6 +3,7 @@
   "exported": false,
   "component": "DataTable",
   "rfc": "DataTable.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
     "caption": {

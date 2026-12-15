@@ -3,6 +3,7 @@
   "exported": false,
   "component": "TextField",
   "rfc": "TextField.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
     "label": {

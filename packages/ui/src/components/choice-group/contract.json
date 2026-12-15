@@ -3,6 +3,7 @@
   "exported": false,
   "component": "ChoiceGroup",
   "rfc": "ChoiceGroup.rfc.md",
+  "designSource": "code",
   "variants": ["rows", "cards"],
   "props": {
     "label": {

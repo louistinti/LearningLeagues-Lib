@@ -3,6 +3,7 @@
   "exported": false,
   "component": "ErrorCard",
   "rfc": "ErrorCard.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
     "title": {

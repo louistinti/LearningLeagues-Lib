@@ -3,9 +3,13 @@
   "exported": false,
   "component": "Checkbox",
   "rfc": "Checkbox.rfc.md",
+  "designSource": "code",
   "variants": ["plain", "row"],
   "props": {
-    "label": { "type": "ReactNode", "note": "the statement that is true when the box is ticked" },
+    "label": {
+      "type": "ReactNode",
+      "note": "the statement that is true when the box is ticked"
+    },
     "checked": {
       "type": "boolean",
       "optional": true,
@@ -21,9 +25,21 @@
       "optional": true,
       "note": "receives the new state, not the event"
     },
-    "help": { "type": "ReactNode", "optional": true, "note": "a second line under the label" },
-    "disabled": { "type": "boolean", "default": "false", "optional": true },
-    "name": { "type": "string", "optional": true, "note": "form field name" },
+    "help": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "a second line under the label"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": "false",
+      "optional": true
+    },
+    "name": {
+      "type": "string",
+      "optional": true,
+      "note": "form field name"
+    },
     "value": {
       "type": "string",
       "default": "on",

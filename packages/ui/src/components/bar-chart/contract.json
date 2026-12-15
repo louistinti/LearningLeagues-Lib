@@ -3,6 +3,7 @@
   "exported": false,
   "component": "BarChart",
   "rfc": "BarChart.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
     "label": {

@@ -3,6 +3,7 @@
   "exported": false,
   "component": "Icon",
   "rfc": "Icon.rfc.md",
+  "designSource": "code",
   "variants": ["sm", "md", "lg"],
   "props": {
     "name": {

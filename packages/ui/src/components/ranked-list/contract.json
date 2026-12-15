@@ -3,9 +3,13 @@
   "exported": false,
   "component": "RankedList",
   "rfc": "RankedList.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
-    "label": { "type": "string", "note": "names the list for screen readers; it is not shown" },
+    "label": {
+      "type": "string",
+      "note": "names the list for screen readers; it is not shown"
+    },
     "items": {
       "type": "{ id: string; label: ReactNode; value: number; valueText: string; icon?: ReactNode }[]",
       "note": "already sorted, best first. value sets the length of the bar, clamped to 0 and max. valueText is the value as shown and read, such as \"14 pts\". icon is decoration and hidden: an Icon or an image up to 32 pixels"

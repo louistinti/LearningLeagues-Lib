@@ -3,9 +3,13 @@
   "exported": false,
   "component": "PullQuote",
   "rfc": "PullQuote.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
-    "children": { "type": "ReactNode", "note": "the quoted sentence, as text or inline elements" },
+    "children": {
+      "type": "ReactNode",
+      "note": "the quoted sentence, as text or inline elements"
+    },
     "source": {
       "type": "ReactNode",
       "optional": true,

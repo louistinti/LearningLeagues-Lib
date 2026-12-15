@@ -57,7 +57,9 @@ can conclude that a candidate is not a component at all
 Addendum 2026-12-15 (Louis): « pars en full autonomie. Le but est de faire
 toute la librairie, pas sur figma mais de l'avoir rdy en dev / token et
 composant pour l'IA ». The components added from that day on are code-first:
-no Figma component set, no design node in their contract. Their values are the
+no Figma component set; their contract says `"designSource": "code"`, and
+`pnpm promote` accepts it (Louis, same day: « ok pour la promotion sans
+Figma »). Their values are the
 existing tokens, read against the site's own CSS. Tokens themselves still come
 from Figma only: nothing here opens a second way to write one.
 

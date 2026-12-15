@@ -3,6 +3,7 @@
   "exported": false,
   "component": "LetterNav",
   "rfc": "LetterNav.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
     "items": {

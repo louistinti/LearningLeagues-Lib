@@ -14,6 +14,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
 import { loadAllowlist } from "./lib/allowlist.ts";
+import { designSourceProblem } from "./lib/design-source.ts";
 
 const COMPONENTS = "packages/ui/src/components";
 const MANIFEST = "packages/ui/src/STATE-MANIFEST.md";
@@ -106,9 +107,11 @@ check(
 );
 
 // 3. Documentation complete.
+const designProblem = designSourceProblem(contract);
 check(
-  "design link in the contract",
-  typeof contract.designNode === "string" && contract.designNode.length > 0,
+  "design source in the contract (a Figma node, or declared code-first)",
+  !designProblem,
+  designProblem ?? undefined,
 );
 check("documented props in the contract", contract.props && Object.keys(contract.props).length > 0);
 check(
@@ -201,8 +204,14 @@ if (docs.status !== 0) {
   console.error("promote: docs regeneration failed after the flip — resolve before committing");
   process.exit(1);
 }
+// The catalogue prints every status, so it moves in the same commit.
+const catalog = spawnSync(process.execPath, ["scripts/generate-catalog.ts"], { stdio: "inherit" });
+if (catalog.status !== 0) {
+  console.error("promote: catalogue regeneration failed after the flip: resolve before committing");
+  process.exit(1);
+}
 console.log(`\non branch: ${branch}`);
-const add = spawnSync("git", ["add", contractPath, MANIFEST, "docs"], { stdio: "inherit" });
+const add = spawnSync("git", ["add", contractPath, MANIFEST, "docs", "dist"], { stdio: "inherit" });
 const commit = spawnSync(
   "git",
   [

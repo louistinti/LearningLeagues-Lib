@@ -20,6 +20,7 @@ const SUITES = [
   "scripts/lib/token-units.test.ts", // transform — FLOAT unit rule (px / unitless / opacity percent)
   "scripts/lib/example-children.test.ts", // docs + a11y engine — example children (string | { snippet, node })
   "scripts/lib/docs-ids.test.ts", // docs - one id per placement of a repeated example
+  "scripts/lib/design-source.test.ts", // promotion - a Figma node, or a component declared code-first
   "scripts/lib/catalog.test.ts", // AI catalogue - every component listed, no em dash shipped
   "scripts/lib/dist-scope.test.ts", // dist - one script scope: collisions refused, host globals kept out
   "scripts/lib/component-deps.test.ts", // dist + a11y engine — library-internal imports (first dependency: MetaStrip → Eyebrow)

@@ -3,9 +3,13 @@
   "exported": false,
   "component": "Switch",
   "rfc": "Switch.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
-    "label": { "type": "ReactNode", "note": "name of the setting; the same when on and off" },
+    "label": {
+      "type": "ReactNode",
+      "note": "name of the setting; the same when on and off"
+    },
     "checked": {
       "type": "boolean",
       "optional": true,
@@ -21,9 +25,21 @@
       "optional": true,
       "note": "receives the new state, not the event; apply the setting here"
     },
-    "help": { "type": "ReactNode", "optional": true, "note": "a second line under the label" },
-    "disabled": { "type": "boolean", "default": "false", "optional": true },
-    "name": { "type": "string", "optional": true, "note": "form field name, rarely needed" },
+    "help": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "a second line under the label"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": "false",
+      "optional": true
+    },
+    "name": {
+      "type": "string",
+      "optional": true,
+      "note": "form field name, rarely needed"
+    },
     "id": {
       "type": "string",
       "optional": true,

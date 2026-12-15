@@ -3,6 +3,7 @@
   "exported": false,
   "component": "Dialog",
   "rfc": "Dialog.rfc.md",
+  "designSource": "code",
   "variants": ["center", "side"],
   "props": {
     "open": {

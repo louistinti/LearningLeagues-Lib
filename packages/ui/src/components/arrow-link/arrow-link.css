@@ -1,0 +1,44 @@
+/* ArrowLink: a mono accent link with its arrow. fit-content keeps the click
+   area on the words when the parent is a stretching column, such as a card. */
+.ll-arrow-link {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ll-s-1);
+  width: fit-content;
+  max-width: 100%;
+  min-height: var(--ll-s-3);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: var(--ll-type-meta-case);
+  color: var(--ll-accent);
+  text-decoration: none;
+  border-radius: 0;
+}
+.ll-arrow-link-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-arrow-link:hover .ll-arrow-link-text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.ll-arrow-link:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+/* Read by screen readers, never drawn. */
+.ll-arrow-link-hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

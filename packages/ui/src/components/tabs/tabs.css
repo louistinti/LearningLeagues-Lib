@@ -1,0 +1,95 @@
+/* Tabs: a full-width segmented strip above the selected panel. */
+.ll-tabs {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ll-s-4);
+  min-width: 0;
+}
+/* The strip is measured, not the window: it also stacks in a narrow column. Only
+   the strip, because a container would trap fixed content of a panel. */
+.ll-tabs-strip {
+  container-type: inline-size;
+}
+.ll-tabs-list {
+  box-sizing: border-box;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+}
+.ll-tabs-tab {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--ll-s-15);
+  min-width: 0;
+  margin: 0;
+  padding: var(--ll-s-2) var(--ll-s-3);
+  background: transparent;
+  color: var(--ll-fg-dim);
+  border: 0;
+  border-right: 1px solid var(--ll-border);
+  border-radius: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.ll-tabs-tab:last-child {
+  border-right: 0;
+}
+.ll-tabs-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--ll-type-h3-family);
+  font-size: var(--ll-type-h3-size);
+  font-weight: var(--ll-type-h3-weight);
+  font-style: var(--ll-type-h3-style);
+  line-height: var(--ll-type-h3-line-height);
+  letter-spacing: var(--ll-type-h3-tracking);
+  text-transform: var(--ll-type-h3-case);
+}
+.ll-tabs-tab:hover,
+.ll-tabs-tab[aria-selected="true"] {
+  background: var(--ll-surface-2);
+  color: var(--ll-fg);
+}
+/* Drawn over the line below the tab, so the strip keeps its height. */
+.ll-tabs-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: var(--ll-accent);
+}
+/* Inside the tab: its neighbours would cover an outer ring. */
+.ll-tabs-tab:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: -2px;
+}
+.ll-tabs-panel {
+  min-width: 0;
+}
+.ll-tabs-panel[hidden] {
+  display: none;
+}
+.ll-tabs-panel:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+@container (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-tabs-list {
+    flex-direction: column;
+  }
+  .ll-tabs-tab {
+    border-right: 0;
+    border-bottom: 1px solid var(--ll-border);
+  }
+  .ll-tabs-tab:last-child {
+    border-bottom: 0;
+  }
+}

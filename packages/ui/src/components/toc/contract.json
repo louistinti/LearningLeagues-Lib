@@ -1,0 +1,36 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "Toc",
+  "rfc": "Toc.rfc.md",
+  "variants": [],
+  "props": {
+    "items": {
+      "type": "{ id: string; label: ReactNode; num?: string }[]",
+      "note": "one link each, in page order; id is the id of the section, num a short mark such as 01"
+    },
+    "label": {
+      "type": "string",
+      "default": "Contents",
+      "optional": true,
+      "note": "the visible title, also the name of the navigation region"
+    },
+    "activeId": {
+      "type": "string",
+      "optional": true,
+      "note": "marks this section and turns the scroll tracking off; leave it out in normal use"
+    },
+    "offset": {
+      "type": "number",
+      "default": "--ll-nav-h + 16",
+      "optional": true,
+      "note": "pixels hidden under a sticky header; a click sets it as the inline scroll-margin-top of the target section"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A nav named by label, with the same words as a visible title, holding an ordered list of links. The section being read carries aria-current location.",
+    "keyboard": "Tab reaches each link, Enter follows it. The browser does the jump, so the next Tab continues from the section.",
+    "decisions": "The link is native: address, history and focus keep working, and nothing animates the scroll. The current section has a thicker line as well as the accent. Links are at least 24 pixels high."
+  }
+}

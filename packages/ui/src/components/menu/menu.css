@@ -1,0 +1,129 @@
+/* Menu: a quiet button and the list it opens. */
+.ll-menu {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+.ll-menu-trigger,
+.ll-menu-item {
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ll-fg-dim);
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  line-height: var(--ll-type-body-sm-line-height);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  text-transform: var(--ll-type-body-sm-case);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ll-menu-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ll-s-1);
+  min-width: 0;
+  min-height: var(--ll-s-5);
+  padding: var(--ll-s-05) var(--ll-s-15);
+}
+.ll-menu-trigger-text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ll-s-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-menu-trigger:hover,
+.ll-menu-trigger[aria-expanded="true"],
+.ll-menu-trigger[aria-current="true"] {
+  color: var(--ll-accent);
+}
+/* The current page is in this menu. */
+.ll-menu-trigger[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  right: var(--ll-s-15);
+  bottom: var(--ll-s-05);
+  left: var(--ll-s-15);
+  height: 1px;
+  background: currentColor;
+}
+.ll-menu-trigger:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+/* The script shifts the list sideways when it would leave the window. The
+   height leaves room for the site header, where this menu lives. */
+.ll-menu-list {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + var(--ll-s-05));
+  z-index: var(--ll-z-menu);
+  width: max-content;
+  min-width: calc(var(--ll-s-5) * 4);
+  max-width: calc(100vw - var(--ll-s-3));
+  max-height: calc(100vh - var(--ll-nav-h) - var(--ll-s-2));
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--ll-s-05);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+}
+.ll-menu-list--start {
+  left: 0;
+}
+.ll-menu-list--end {
+  right: 0;
+}
+.ll-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ll-s-1);
+  width: 100%;
+  padding: var(--ll-s-1) var(--ll-s-15);
+}
+.ll-menu-label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-menu-hint {
+  flex: none;
+  min-width: var(--ll-s-275);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: uppercase;
+}
+.ll-menu-item[aria-current="page"],
+.ll-menu-item[aria-checked="true"] {
+  color: var(--ll-accent);
+}
+.ll-menu-item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: var(--ll-s-1);
+  bottom: var(--ll-s-1);
+  left: 0;
+  width: 2px;
+  background: var(--ll-accent);
+}
+.ll-menu-item:hover,
+.ll-menu-item:focus-visible {
+  background: var(--ll-surface-2);
+  color: var(--ll-fg);
+}
+.ll-menu-item:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: -2px;
+}

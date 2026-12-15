@@ -1,0 +1,36 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "Tabs",
+  "rfc": "Tabs.rfc.md",
+  "variants": [],
+  "props": {
+    "items": {
+      "type": "{ id: string; label: ReactNode; tag?: string; panel: ReactNode }[]",
+      "note": "one tab each, with unique ids; tag is a short mark before the label, such as 01"
+    },
+    "label": { "type": "string", "note": "what the tabs choose, read by screen readers" },
+    "value": {
+      "type": "string",
+      "optional": true,
+      "note": "id of the open tab, when the page controls it; pair it with onChange"
+    },
+    "defaultValue": {
+      "type": "string",
+      "default": "the first item",
+      "optional": true,
+      "note": "id of the tab open at first, when the component controls itself"
+    },
+    "onChange": {
+      "type": "(id: string) => void",
+      "optional": true,
+      "note": "called when another tab is chosen"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A tablist named by label. Each tab controls its tabpanel, and each panel is named by its tab. Every panel is in the page; all but the open one are hidden.",
+    "keyboard": "Tab reaches the open tab, then its panel. Left and Right move to the other tabs and wrap, Home and End go to the first and last. Moving opens the panel at once. Up and Down work too while the strip is stacked.",
+    "decisions": "Automatic activation, because every panel is already rendered. The open tab has an accent underline and a raised background as well as aria-selected. The focus ring of a tab sits inside it."
+  }
+}

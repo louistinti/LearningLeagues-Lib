@@ -1,0 +1,118 @@
+/* SelectField: a mono label above a native select with a drawn chevron. */
+.ll-select-field {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ll-s-1);
+  min-width: 0;
+}
+.ll-select-field-label,
+.ll-select-field-error-word {
+  margin: 0;
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  letter-spacing: var(--ll-type-meta-tracking);
+  line-height: var(--ll-type-meta-line-height);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.ll-select-field-label {
+  color: var(--ll-fg-dim);
+}
+.ll-select-field-required {
+  color: var(--ll-fg-mute);
+}
+.ll-select-field-box {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+/* color-scheme keeps the option list the browser draws dark like the page. */
+.ll-select-field-control {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding-block: var(--ll-s-125);
+  padding-inline: var(--ll-s-15) var(--ll-s-5);
+  appearance: none;
+  color-scheme: dark;
+  background: var(--ll-bg);
+  color: var(--ll-fg);
+  border: 1px solid var(--ll-fg-mute);
+  border-radius: 0;
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+  text-transform: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+/* iOS zooms the page when a focused control's text is under 16 pixels. No type
+   token has that size, so phones borrow the 16 step of the spacing ladder. */
+@media (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-select-field-control {
+    font-size: var(--ll-s-2);
+  }
+}
+.ll-select-field-option {
+  background: var(--ll-surface);
+  color: var(--ll-fg);
+}
+.ll-select-field-option:disabled,
+.ll-select-field-placeholder {
+  background: var(--ll-surface);
+  color: var(--ll-fg-mute);
+}
+.ll-select-field-icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--ll-s-15);
+  display: flex;
+  align-items: center;
+  color: var(--ll-fg-mute);
+  pointer-events: none;
+}
+/* The placeholder reads as one in the closed control too. */
+.ll-select-field-control:has(.ll-select-field-placeholder:checked) {
+  color: var(--ll-fg-mute);
+}
+.ll-select-field-control:hover {
+  border-color: var(--ll-fg-dim);
+}
+.ll-select-field-control:focus-visible {
+  border-color: var(--ll-accent);
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-select-field-control[aria-invalid="true"] {
+  border-color: var(--ll-danger);
+}
+.ll-select-field-control:disabled {
+  border-color: var(--ll-border);
+  color: var(--ll-fg-mute);
+  opacity: 1;
+  cursor: not-allowed;
+}
+.ll-select-field-error,
+.ll-select-field-help {
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+  overflow-wrap: anywhere;
+}
+.ll-select-field-error {
+  color: var(--ll-danger);
+}
+.ll-select-field-help {
+  color: var(--ll-fg-mute);
+}

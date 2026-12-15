@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "Menu",
   "rfc": "Menu.rfc.md",
@@ -43,7 +43,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "A button with aria-haspopup menu and aria-expanded. The open list is a menu named by label, with menuitem links or menuitemradio buttons. The current link carries aria-current page, and the button then carries aria-current true. The list is in the page only while it is open.",
     "keyboard": "Enter, Space and Down open the menu on its first item, Up on its last; a choice opens on the checked item. Up and Down wrap, Home and End jump, a letter goes to the next item that starts with it. Enter and Space choose. Escape closes and returns to the button. Tab closes and moves on from the button.",
     "decisions": "A press outside closes the menu. The checked item has a check mark and the current link a bar, so neither depends on colour. Items are over 37 pixels high."

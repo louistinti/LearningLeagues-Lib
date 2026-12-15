@@ -1314,7 +1314,7 @@
     {
       "name": "Menu",
       "category": "navigation",
-      "status": "draft",
+      "status": "stable",
       "description": "A button that opens a list. The list holds links, or a choice of which one item is checked. The whole menu works with the keyboard.",
       "useWhen": "A short list that opens from a button, in a header or a toolbar: the role guides, the language. For a choice inside a form, use a select field. For two to four views of one content, use Tabs.",
       "renders": [

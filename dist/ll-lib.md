@@ -118,7 +118,7 @@ They use the bare component name: write `LL.Button` in a page without a build st
 | --- | --- | --- |
 | [Card](#card) | A framed block for one thing: a lesson, a role, a skill, a champion, a panel. For a tip or a warning inside an article use Callout, for a mistake with its fix use ErrorCard, for a screen with nothing to show use EmptyState. | draft |
 | [Dialog](#dialog) | Something that needs the reader's whole attention before they go back to the page: a detail view, a confirmation, a short form. For content that can stay in the page use Card, for one term use Gloss. | draft |
-| [SectionHead](#sectionhead) | The numbered head that opens each section of a long page: number, title, optional lede. | draft |
+| [SectionHead](#sectionhead) | The numbered head that opens each section of a long page: number, title, optional lede. | stable |
 | [Sigil](#sigil) | The framed square that carries decorative art in a hero. Never for content that must be read. | stable |
 
 ### feedback

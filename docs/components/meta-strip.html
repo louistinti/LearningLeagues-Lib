@@ -529,9 +529,9 @@
 </div>
 </nav>
 <main id="main">
-<h1>MetaStrip <span class="badge badge--draft">draft</span></h1>
+<h1>MetaStrip <span class="badge badge--stable">stable</span></h1>
 <p>The row of small mono facts at the foot of a hero: a dashed top rule, then a wrapping list of facts — each a key rendered by the library's Eyebrow, followed by an optional value in fg/mute — or in the accent, with valueTone. Text only, no states; the parent places it.</p>
-<p class="facts">Variants: <code>dim</code> <code>accent</code> · A11y: <span class="badge badge--pending">pending</span></p>
+<p class="facts">Variants: <code>dim</code> <code>accent</code> · A11y: <span class="badge badge--pass">pass</span></p>
 <p class="notes">No states: nothing hovers, nothing focuses (RFC §3.3). The keys are real Eyebrows (the library's first component-to-component dependency, §3.5): a change to the Eyebrow is a change to the MetaStrip. The dashed rule is the browser's CSS dashed — the Figma set's [3, 3] dash array is a stand-in for it (§3.4).</p>
 <p class="meta-links">RFC: <code>MetaStrip.rfc.md</code> · Figma node: <a href="https://www.figma.com/design/6zp7CvEjdiFXzwh6ZGGwB8/Lib?node-id=106-29"><code>106:29</code></a></p>
 <h2 id="examples">Examples</h2>
@@ -632,7 +632,7 @@
       </tr>
   </tbody>
 </table>
-<h2 id="accessibility">Accessibility <span class="badge badge--pending">pending</span></h2>
+<h2 id="accessibility">Accessibility <span class="badge badge--pass">pass</span></h2>
 <dl class="a11y">
     <div><dt>Semantic structure</dt><dd>Exactly one &lt;ul class=&quot;ll-meta-strip&quot; role=&quot;list&quot;&gt; holding one &lt;li class=&quot;ll-meta-strip-item&quot;&gt; per entry of items, in order — no wrapper, nothing between two li (RFC §3.4, §4.1, §7 Q8). Each li holds the key's Eyebrow (&lt;span class=&quot;ll-eyebrow ll-eyebrow--{tone}&quot;&gt;) and, when a value is present, one literal space then &lt;span class=&quot;ll-meta-strip-value&quot;&gt; (plus ll-meta-strip-value--accent under valueTone=&quot;accent&quot;), so the DOM text reads &quot;label value&quot;. A list, not a dl: two of the site's content shapes have no definition. No heading semantics, no live region, no accessible name on the list, no ARIA attribute beyond role=&quot;list&quot;. The uppercase of the key is the Eyebrow's CSS text-transform, so assistive tech reads the author's casing. Empty items renders nothing, never an empty list.</dd></div>
     <div><dt>Keyboard</dt><dd>Nothing to do: no interactive element, nothing focusable — no a, button, input or tabindex is rendered by the component (RFC §3.3, §4.2). Interactive content in a value is not expected; if the product passes one it keeps its own semantics and focus, product-side.</dd></div>

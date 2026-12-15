@@ -73,6 +73,11 @@
     },
     {
       "fg": "Semantic/accent/default",
+      "bg": "Semantic/surface/raised",
+      "usage": "normal-text"
+    },
+    {
+      "fg": "Semantic/accent/default",
       "bg": "Semantic/accent/soft",
       "base": "Semantic/surface/default",
       "usage": "normal-text"

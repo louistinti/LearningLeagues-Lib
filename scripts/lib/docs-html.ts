@@ -3,7 +3,7 @@
 // contracts and the token artefacts, never hand-added (blueprint §2.3).
 import type { TokenEntry, TokenModel } from "./docs-tokens.ts";
 import { childSnippet, type ExampleChildren } from "./example-children.ts";
-import { uniqueIds } from "./docs-ids.ts";
+import { placeLandmarks, uniqueIds } from "./docs-ids.ts";
 
 export interface ComponentDoc {
   slug: string; // folder name, kebab-case
@@ -272,7 +272,7 @@ export function componentPage(
   const stageClass = c.meta.stage === "block" ? "stage stage--block" : "stage";
   const tileClass = c.meta.stage === "block" ? "accent-tile accent-tile--block" : "accent-tile";
   const exampleStage = `<div class="${stageClass}">
-${c.renderedExamples.map((html, i) => `  ${uniqueIds(html, `ex${i}`)}`).join("\n")}
+${c.renderedExamples.map((html, i) => `  ${uniqueIds(i === 0 ? html : placeLandmarks(html, `example ${i + 1}`), `ex${i}`)}`).join("\n")}
 </div>
 <pre class="code"><code>${c.meta.examples.map((e) => esc(jsxSource(c.meta.name, e))).join("\n")}</code></pre>`;
   // Guidelines: golden rules as a numbered card, do/dont as ✓/✗ columns —
@@ -307,7 +307,7 @@ ${g.dont.map((d) => `      <li>${esc(d)}</li>`).join("\n")}
     .map(
       (a) => `    <div class="${tileClass}" data-accent="${esc(a)}">
       <span class="accent-name">${esc(a)}</span>
-      ${uniqueIds(firstExample, `ac-${a}`)}
+      ${uniqueIds(placeLandmarks(firstExample, a), `ac-${a}`)}
     </div>`,
     )
     .join("\n");
@@ -318,7 +318,7 @@ ${g.dont.map((d) => `      <li>${esc(d)}</li>`).join("\n")}
       (s) => `<h3 id="state-${esc(s.state)}"><code>${esc(s.state)}</code></h3>
 <p>${esc(s.note)}</p>
 <div class="${stageClass}">
-${c.renderedExamples.map((html, i) => `  ${uniqueIds(withForcedState(html, s.state, s.attribute), `st-${s.state}-${i}`)}`).join("\n")}
+${c.renderedExamples.map((html, i) => `  ${uniqueIds(placeLandmarks(withForcedState(html, s.state, s.attribute), `${s.state} ${i + 1}`), `st-${s.state}-${i}`)}`).join("\n")}
 </div>`,
     )
     .join("\n");

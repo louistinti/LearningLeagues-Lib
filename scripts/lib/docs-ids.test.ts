@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { uniqueIds } from "./docs-ids.ts";
+import { placeLandmarks, uniqueIds } from "./docs-ids.ts";
 
 test("html without ids is returned byte-identical", () => {
   const html = '<a class="x" href="#s01">01</a>';
@@ -21,4 +21,18 @@ test("an id and everything that points at it move together", () => {
 test("radio groups are split per placement, other names are left alone", () => {
   const out = uniqueIds('<input type="radio" name="g"><input type="text" name="q">', "st0");
   assert.equal(out, '<input type="radio" name="g-st0"><input type="text" name="q">');
+});
+
+test("only a landmark's name takes the placement", () => {
+  assert.equal(
+    placeLandmarks(
+      '<nav aria-label="Contents"><button aria-label="Close">x</button></nav>',
+      "bleu",
+    ),
+    '<nav aria-label="Contents, bleu"><button aria-label="Close">x</button></nav>',
+  );
+  assert.equal(
+    placeLandmarks('<div role="region" aria-label="Scores" tabindex="0"></div>', "jade"),
+    '<div role="region" aria-label="Scores, jade" tabindex="0"></div>',
+  );
 });

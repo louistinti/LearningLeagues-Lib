@@ -49,3 +49,16 @@ export function uniqueIds(html: string, suffix: string): string {
       : tag,
   );
 }
+
+// A named landmark (nav, aside, section, role=region...) must be the only one
+// of its name on a page. A repeated example gets its placement added to that
+// name, in the docs only: "Breadcrumb, bleu". `first` keeps the first copy as
+// the component really renders it.
+const LANDMARK =
+  /<(?:nav|aside|section|form)\b[^>]*>|<[a-z][\w-]*\b[^>]*\srole="(?:region|navigation|complementary|search)"[^>]*>/g;
+
+export function placeLandmarks(html: string, placement: string): string {
+  return html.replace(LANDMARK, (tag) =>
+    tag.replace(/(\saria-label=")([^"]+)(")/, (_, a, v, z) => `${a}${v}, ${placement}${z}`),
+  );
+}

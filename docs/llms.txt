@@ -1,6 +1,6 @@
 # LearningLeagues component library
 
-> 9 React components and their design tokens for LearningLeagues. One dark theme, five accents, square corners.
+> 15 React components and their design tokens for LearningLeagues. One dark theme, five accents, square corners.
 
 ## Read first
 
@@ -9,12 +9,18 @@
 
 ## Components
 
+- [ArrowLink](https://louistinti.github.io/LearningLeagues-Lib/components/arrow-link.html): A quiet link to the next thing to read, at the foot of a card or a section. For the main action of a page, use Button.
+- [Breadcrumb](https://louistinti.github.io/LearningLeagues-Lib/components/breadcrumb.html): Where the page sits in the site, above its title. For moving through the sections of one page, use Toc.
 - [Button](https://louistinti.github.io/LearningLeagues-Lib/components/button.html): A click that does something or leads somewhere important: start, submit, open a page. One primary per view.
 - [Callout](https://louistinti.github.io/LearningLeagues-Lib/components/callout.html): One takeaway set apart from the prose: a key concept, a pro tip or a trap to avoid.
 - [Eyebrow](https://louistinti.github.io/LearningLeagues-Lib/components/eyebrow.html): A short uppercase label above a title or inside a card or a row. Never a sentence.
 - [Icon](https://louistinti.github.io/LearningLeagues-Lib/components/icon.html): A small line drawing next to a word, in the colour of that word. For a button that shows only an icon, use IconButton.
 - [IconButton](https://louistinti.github.io/LearningLeagues-Lib/components/icon-button.html): A compact action whose icon everyone knows: close, menu, search, previous, next. If the meaning needs a word, use Button.
+- [LetterNav](https://louistinti.github.io/LearningLeagues-Lib/components/letter-nav.html): Jumping to a letter in a long A to Z list such as the glossary. For the titled sections of a page, use Toc.
+- [Menu](https://louistinti.github.io/LearningLeagues-Lib/components/menu.html): A short list that opens from a button, in a header or a toolbar: the role guides, the language. For a choice inside a form, use a select field. For two to four views of one content, use Tabs.
 - [MetaStrip](https://louistinti.github.io/LearningLeagues-Lib/components/meta-strip.html): The row of short facts at the foot of a hero: difficulty, read time, patch.
 - [ProgressBar](https://louistinti.github.io/LearningLeagues-Lib/components/progress-bar.html): How far a known task has gone: a checklist, a quiz, an XP rail. Not a measurement or a score.
 - [SectionHead](https://louistinti.github.io/LearningLeagues-Lib/components/section-head.html): The numbered head that opens each section of a long page: number, title, optional lede.
 - [Sigil](https://louistinti.github.io/LearningLeagues-Lib/components/sigil.html): The framed square that carries decorative art in a hero. Never for content that must be read.
+- [Tabs](https://louistinti.github.io/LearningLeagues-Lib/components/tabs.html): Two to four versions of the same content, where people read one at a time: one build per archetype. If they need to compare them, show them all. For links to other pages, use Menu or plain links.
+- [Toc](https://louistinti.github.io/LearningLeagues-Lib/components/toc.html): The contents list of a long page with titled sections, such as a role guide. For a path through the site, use Breadcrumb. For an A to Z list, use LetterNav.

@@ -12,6 +12,106 @@
   ],
   "components": [
     {
+      "name": "ArrowLink",
+      "category": "navigation",
+      "status": "draft",
+      "description": "A small mono link in the accent colour, with an arrow. It can point back, or open another site in a new tab.",
+      "useWhen": "A quiet link to the next thing to read, at the foot of a card or a section. For the main action of a page, use Button.",
+      "renders": [
+        "Icon"
+      ],
+      "props": {
+        "href": {
+          "type": "string",
+          "note": "where the link goes"
+        },
+        "children": {
+          "type": "ReactNode",
+          "note": "the words of the link, without an arrow"
+        },
+        "direction": {
+          "type": "\"forward\" | \"back\"",
+          "default": "forward",
+          "optional": true,
+          "note": "back puts a left arrow before the words; ignored with external"
+        },
+        "external": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "opens a new tab, shows the external icon and says so to screen readers"
+        },
+        "onClick": {
+          "type": "(e: MouseEvent) => void",
+          "optional": true
+        }
+      },
+      "examples": [
+        {
+          "label": "Foot of a card",
+          "code": "<ArrowLink href=\"Support.html\">Full profile</ArrowLink>"
+        },
+        {
+          "label": "Back",
+          "code": "<ArrowLink href=\"Glossary.html\" direction=\"back\">Back to the glossary</ArrowLink>"
+        },
+        {
+          "label": "Another site",
+          "code": "<ArrowLink href=\"https://www.leagueoflegends.com/en-us/news/tags/patch-notes/\" external={true}>Official patch notes</ArrowLink>"
+        }
+      ],
+      "do": [
+        "Use external for every link that leaves the site.",
+        "Let the card or the section place it and draw any rule above it."
+      ],
+      "dont": [
+        "Don't type an arrow in the text: the component draws it.",
+        "Don't use it inside a sentence: write a plain link."
+      ],
+      "keyboard": "Tab reaches it, Enter follows it. All native."
+    },
+    {
+      "name": "Breadcrumb",
+      "category": "navigation",
+      "status": "draft",
+      "description": "The path from the home page to the current one. Every step but the last is a link; the last one is the page you are on.",
+      "useWhen": "Where the page sits in the site, above its title. For moving through the sections of one page, use Toc.",
+      "renders": [
+        "Icon"
+      ],
+      "props": {
+        "items": {
+          "type": "{ label: ReactNode; href?: string }[]",
+          "note": "from the home page to the current page; the last one is never a link"
+        },
+        "label": {
+          "type": "string",
+          "default": "Breadcrumb",
+          "optional": true,
+          "note": "name of the navigation region, read by screen readers"
+        }
+      },
+      "examples": [
+        {
+          "label": "Role guide",
+          "code": "<Breadcrumb items={[{\"label\":\"Home\",\"href\":\"index.html\"},{\"label\":\"Roles\",\"href\":\"index.html#roles\"},{\"label\":\"Support\"}]} />"
+        },
+        {
+          "label": "A step without a page of its own",
+          "code": "<Breadcrumb label=\"You are here\" items={[{\"label\":\"Home\",\"href\":\"index.html\"},{\"label\":\"Macro\"},{\"label\":\"Wave management\",\"href\":\"Waves.html\"},{\"label\":\"How to freeze a lane when the enemy jungler is near\"}]} />"
+        }
+      ],
+      "do": [
+        "Start with Home.",
+        "Use the same words as the titles of the pages."
+      ],
+      "dont": [
+        "Don't use it on the home page.",
+        "Don't add a separator in the labels: the component draws it."
+      ],
+      "keyboard": "Tab reaches each link, Enter follows it. All native. The current page is not focusable."
+    },
+    {
       "name": "Button",
       "category": "action",
       "status": "stable",
@@ -284,6 +384,106 @@
       "keyboard": "Tab reaches it. Enter activates both forms, Space activates the button. All native."
     },
     {
+      "name": "LetterNav",
+      "category": "navigation",
+      "status": "draft",
+      "description": "A row of square chips, one per letter. A letter with no entry stays visible but is not a link.",
+      "useWhen": "Jumping to a letter in a long A to Z list such as the glossary. For the titled sections of a page, use Toc.",
+      "renders": [],
+      "props": {
+        "items": {
+          "type": "{ label: string; href?: string }[]",
+          "note": "one chip each, with unique labels; without href the letter is shown but is not a link"
+        },
+        "label": {
+          "type": "string",
+          "default": "Jump to a letter",
+          "optional": true,
+          "note": "name of the navigation region, read by screen readers"
+        }
+      },
+      "examples": [
+        {
+          "label": "The whole alphabet",
+          "code": "<LetterNav items={[{\"label\":\"A\",\"href\":\"#letter-a\"},{\"label\":\"B\",\"href\":\"#letter-b\"},{\"label\":\"C\",\"href\":\"#letter-c\"},{\"label\":\"D\",\"href\":\"#letter-d\"},{\"label\":\"E\",\"href\":\"#letter-e\"},{\"label\":\"F\",\"href\":\"#letter-f\"},{\"label\":\"G\",\"href\":\"#letter-g\"},{\"label\":\"H\",\"href\":\"#letter-h\"},{\"label\":\"I\",\"href\":\"#letter-i\"},{\"label\":\"J\",\"href\":\"#letter-j\"},{\"label\":\"K\",\"href\":\"#letter-k\"},{\"label\":\"L\",\"href\":\"#letter-l\"},{\"label\":\"M\",\"href\":\"#letter-m\"},{\"label\":\"N\"},{\"label\":\"O\"},{\"label\":\"P\",\"href\":\"#letter-p\"},{\"label\":\"Q\"},{\"label\":\"R\",\"href\":\"#letter-r\"},{\"label\":\"S\",\"href\":\"#letter-s\"},{\"label\":\"T\",\"href\":\"#letter-t\"},{\"label\":\"U\"},{\"label\":\"V\",\"href\":\"#letter-v\"},{\"label\":\"W\",\"href\":\"#letter-w\"},{\"label\":\"X\"},{\"label\":\"Y\"},{\"label\":\"Z\"}]} />"
+        },
+        {
+          "label": "Only the letters in use",
+          "code": "<LetterNav label=\"Jump to a champion letter\" items={[{\"label\":\"0-9\",\"href\":\"#letter-0-9\"},{\"label\":\"A\",\"href\":\"#letter-a\"},{\"label\":\"B\",\"href\":\"#letter-b\"},{\"label\":\"C\",\"href\":\"#letter-c\"},{\"label\":\"E\",\"href\":\"#letter-e\"},{\"label\":\"J\",\"href\":\"#letter-j\"},{\"label\":\"L\",\"href\":\"#letter-l\"},{\"label\":\"T\",\"href\":\"#letter-t\"}]} />"
+        }
+      ],
+      "do": [
+        "Leave out href when a letter has no entry.",
+        "Give each group a scroll-margin-top when the page has a sticky header."
+      ],
+      "dont": [
+        "Don't use it for words: the chips are made for one to three characters.",
+        "Don't use it to filter a list: these are links to places on the page."
+      ],
+      "keyboard": "Tab reaches each link, Enter follows it. All native. Letters without a link are skipped."
+    },
+    {
+      "name": "Menu",
+      "category": "navigation",
+      "status": "draft",
+      "description": "A button that opens a list. The list holds links, or a choice of which one item is checked. The whole menu works with the keyboard.",
+      "useWhen": "A short list that opens from a button, in a header or a toolbar: the role guides, the language. For a choice inside a form, use a select field. For two to four views of one content, use Tabs.",
+      "renders": [
+        "Icon"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "name of the button and of the list; it must contain the words trigger shows, such as Language: EN"
+        },
+        "trigger": {
+          "type": "ReactNode",
+          "default": "label",
+          "optional": true,
+          "note": "what the button shows before its chevron: text, or text with an Icon"
+        },
+        "items": {
+          "type": "({ label: ReactNode; href: string; current?: boolean; hint?: string } | { label: ReactNode; value: string; hint?: string })[]",
+          "note": "items with href are links, items with value are a choice; current marks the page you are on, hint is a short mono prefix such as a language code"
+        },
+        "value": {
+          "type": "string",
+          "optional": true,
+          "note": "the checked value of a choice; left out, the menu remembers the last one chosen"
+        },
+        "onSelect": {
+          "type": "(value: string) => void",
+          "optional": true,
+          "note": "called with the value of the chosen item; links do not call it"
+        },
+        "align": {
+          "type": "\"start\" | \"end\"",
+          "default": "start",
+          "optional": true,
+          "note": "side of the button the list lines up with; it shifts by itself to stay in the window"
+        }
+      },
+      "examples": [
+        {
+          "label": "Links, one of them the current page",
+          "code": "<Menu label=\"Roles\" items={[{\"label\":\"Top\",\"href\":\"Top.html\"},{\"label\":\"Jungle\",\"href\":\"Jungle.html\"},{\"label\":\"Mid\",\"href\":\"Mid.html\"},{\"label\":\"ADC\",\"href\":\"ADC.html\"},{\"label\":\"Support\",\"href\":\"Support.html\",\"current\":true}]} />"
+        },
+        {
+          "label": "A choice, at the right end of a header",
+          "code": "<Menu\n  label={`Language: ${lang.toUpperCase()}`}\n  trigger={lang.toUpperCase()}\n  align=\"end\"\n  value={lang}\n  onSelect={setLang}\n  items={[\n    { label: \"English\", value: \"en\", hint: \"EN\" },\n    { label: \"Français\", value: \"fr\", hint: \"FR\" },\n    { label: \"Español\", value: \"es\", hint: \"ES\" },\n    { label: \"Deutsch\", value: \"de\", hint: \"DE\" },\n  ]}\n/>"
+        }
+      ],
+      "do": [
+        "Mark the link of the page you are on with current.",
+        "Use align end when the button sits at the right side of a bar."
+      ],
+      "dont": [
+        "Don't hide the main action of a page in a menu.",
+        "Don't use it for more than about ten items."
+      ],
+      "keyboard": "Enter, Space and Down open the menu on its first item, Up on its last; a choice opens on the checked item. Up and Down wrap, Home and End jump, a letter goes to the next item that starts with it. Enter and Space choose. Escape closes and returns to the button. Tab closes and moves on from the button."
+    },
+    {
       "name": "MetaStrip",
       "category": "data-display",
       "status": "draft",
@@ -495,6 +695,111 @@
         "Don't override the rings or the inset product-side: one ornament (§7 Q2)."
       ],
       "keyboard": "Nothing to do: no interactive element, nothing focusable: no a, button, input or tabindex is rendered by the component (RFC §3.3, §4.2). Interactive children are not expected: an aria-hidden subtree must not contain focusable content (WCAG 4.1.2, axe aria-hidden-focus): a dont guideline; the local suite asserts the component itself renders nothing focusable."
+    },
+    {
+      "name": "Tabs",
+      "category": "navigation",
+      "status": "draft",
+      "description": "A full-width strip of tabs above one visible panel. The arrow keys move between the tabs and show each panel at once. The strip stacks when it is narrow, as on phones.",
+      "useWhen": "Two to four versions of the same content, where people read one at a time: one build per archetype. If they need to compare them, show them all. For links to other pages, use Menu or plain links.",
+      "renders": [
+        "Eyebrow"
+      ],
+      "props": {
+        "items": {
+          "type": "{ id: string; label: ReactNode; tag?: string; panel: ReactNode }[]",
+          "note": "one tab each, with unique ids; tag is a short mark before the label, such as 01"
+        },
+        "label": {
+          "type": "string",
+          "note": "what the tabs choose, read by screen readers"
+        },
+        "value": {
+          "type": "string",
+          "optional": true,
+          "note": "id of the open tab, when the page controls it; pair it with onChange"
+        },
+        "defaultValue": {
+          "type": "string",
+          "default": "the first item",
+          "optional": true,
+          "note": "id of the tab open at first, when the component controls itself"
+        },
+        "onChange": {
+          "type": "(id: string) => void",
+          "optional": true,
+          "note": "called when another tab is chosen"
+        }
+      },
+      "examples": [
+        {
+          "label": "Build per archetype",
+          "code": "<Tabs\n  label=\"Archetype\"\n  items={[\n    { id: \"enchanter\", tag: \"01\", label: \"Enchanter\", panel: <EnchanterBuild /> },\n    { id: \"engage\", tag: \"02\", label: \"Engage\", panel: <EngageBuild /> },\n    { id: \"poke\", tag: \"03\", label: \"Poke\", panel: <PokeBuild /> },\n  ]}\n/>"
+        },
+        {
+          "label": "Without tags, second tab open",
+          "code": "<Tabs label=\"Phase of the game\" defaultValue=\"mid\" items={[{\"id\":\"early\",\"label\":\"Early game\",\"panel\":\"Trade when the enemy wave is smaller.\"},{\"id\":\"mid\",\"label\":\"Mid game\",\"panel\":\"Push the side wave, then group for Dragon.\"}]} />"
+        }
+      ],
+      "do": [
+        "Keep each label to one or two words.",
+        "Use value with onChange when the page must know which tab is open."
+      ],
+      "dont": [
+        "Don't use it for steps that people follow in order.",
+        "Don't put a strip of tabs inside a panel."
+      ],
+      "keyboard": "Tab reaches the open tab, then its panel. Left and Right move to the other tabs and wrap, Home and End go to the first and last. Moving opens the panel at once. Up and Down work too while the strip is stacked."
+    },
+    {
+      "name": "Toc",
+      "category": "navigation",
+      "status": "draft",
+      "description": "A titled list of links to the sections of the page. It follows the scroll by itself and marks the section being read.",
+      "useWhen": "The contents list of a long page with titled sections, such as a role guide. For a path through the site, use Breadcrumb. For an A to Z list, use LetterNav.",
+      "renders": [],
+      "props": {
+        "items": {
+          "type": "{ id: string; label: ReactNode; num?: string }[]",
+          "note": "one link each, in page order; id is the id of the section, num a short mark such as 01"
+        },
+        "label": {
+          "type": "string",
+          "default": "Contents",
+          "optional": true,
+          "note": "the visible title, also the name of the navigation region"
+        },
+        "activeId": {
+          "type": "string",
+          "optional": true,
+          "note": "marks this section and turns the scroll tracking off; leave it out in normal use"
+        },
+        "offset": {
+          "type": "number",
+          "default": "--ll-nav-h + 16",
+          "optional": true,
+          "note": "pixels hidden under a sticky header; a click sets it as the inline scroll-margin-top of the target section"
+        }
+      },
+      "examples": [
+        {
+          "label": "Role guide",
+          "code": "<Toc\n  items={[\n    { id: \"phases\", num: \"01\", label: \"Phases\" },\n    { id: \"map\", num: \"02\", label: \"Map\" },\n    { id: \"skills\", num: \"03\", label: \"Skills\" },\n    { id: \"triangle\", num: \"04\", label: \"Triangle\" },\n    { id: \"level-2\", num: \"05\", label: \"Level 2 priority\" },\n  ]}\n/>"
+        },
+        {
+          "label": "Without numbers, own title",
+          "code": "<Toc label=\"In this guide\" activeId=\"waves\" items={[{\"id\":\"waves\",\"label\":\"Wave management\"},{\"id\":\"vision\",\"label\":\"Vision\"},{\"id\":\"objectives\",\"label\":\"Objective timings\"}]} />"
+        }
+      ],
+      "do": [
+        "Leave out activeId: the component follows the scroll.",
+        "Set offset when something other than the site header covers the top of the page."
+      ],
+      "dont": [
+        "Don't use it for fewer than three sections.",
+        "Don't add your own scroll handler to the links."
+      ],
+      "keyboard": "Tab reaches each link, Enter follows it. The browser does the jump, so the next Tab continues from the section."
     }
   ],
   "tokens": [

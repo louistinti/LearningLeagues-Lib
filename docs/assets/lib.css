@@ -176,6 +176,107 @@
 
 /* utilities (agent-extensible zone): none yet */
 
+/* ArrowLink: a mono accent link with its arrow. fit-content keeps the click
+   area on the words when the parent is a stretching column, such as a card. */
+.ll-arrow-link {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ll-s-1);
+  width: fit-content;
+  max-width: 100%;
+  min-height: var(--ll-s-3);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: var(--ll-type-meta-case);
+  color: var(--ll-accent);
+  text-decoration: none;
+  border-radius: 0;
+}
+.ll-arrow-link-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-arrow-link:hover .ll-arrow-link-text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.ll-arrow-link:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+/* Read by screen readers, never drawn. */
+.ll-arrow-link-hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Breadcrumb: a wrapping row of mono links. The chevron belongs to the item it
+   follows, so a wrapped line never starts with a separator. */
+.ll-breadcrumb {
+  min-width: 0;
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: var(--ll-type-meta-case);
+  color: var(--ll-fg-mute);
+}
+.ll-breadcrumb-list {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--ll-s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ll-breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ll-s-1);
+  min-width: 0;
+  min-height: var(--ll-s-3);
+  margin: 0;
+  padding: 0;
+}
+.ll-breadcrumb-link,
+.ll-breadcrumb-text,
+.ll-breadcrumb-current {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ll-s-3);
+  color: inherit;
+  text-decoration: none;
+  border-radius: 0;
+}
+.ll-breadcrumb-link:hover {
+  color: var(--ll-accent);
+}
+.ll-breadcrumb-link:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-breadcrumb-current {
+  color: var(--ll-fg);
+}
+
 /* Button chrome: Button.rfc.md §3-§4, design node 16:18.
    Every colour, spacing and type value is a token, or derived live from one
    (the hover color-mix and glow follow --ll-accent across the accent axis;
@@ -439,6 +540,191 @@
   outline-offset: 3px;
 }
 
+/* LetterNav: a wrapping row of square chips. */
+.ll-letter-nav {
+  min-width: 0;
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: uppercase;
+}
+.ll-letter-nav-list {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ll-s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ll-letter-nav-item {
+  margin: 0;
+  padding: 0;
+}
+.ll-letter-nav-link,
+.ll-letter-nav-empty {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ll-s-4);
+  height: var(--ll-s-4);
+  padding: 0 var(--ll-s-1);
+  border: 1px solid var(--ll-border);
+  border-radius: 0;
+  color: var(--ll-fg-dim);
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* A letter with no entry: no box, so it does not look like something to press. */
+.ll-letter-nav-empty {
+  border-color: transparent;
+  color: var(--ll-fg-mute);
+}
+.ll-letter-nav-link:hover {
+  border-color: var(--ll-accent);
+  color: var(--ll-accent);
+}
+.ll-letter-nav-link:focus-visible {
+  border-color: var(--ll-accent);
+  color: var(--ll-accent);
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+
+/* Menu: a quiet button and the list it opens. */
+.ll-menu {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+.ll-menu-trigger,
+.ll-menu-item {
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ll-fg-dim);
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  line-height: var(--ll-type-body-sm-line-height);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  text-transform: var(--ll-type-body-sm-case);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ll-menu-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ll-s-1);
+  min-width: 0;
+  min-height: var(--ll-s-5);
+  padding: var(--ll-s-05) var(--ll-s-15);
+}
+.ll-menu-trigger-text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ll-s-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-menu-trigger:hover,
+.ll-menu-trigger[aria-expanded="true"],
+.ll-menu-trigger[aria-current="true"] {
+  color: var(--ll-accent);
+}
+/* The current page is in this menu. */
+.ll-menu-trigger[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  right: var(--ll-s-15);
+  bottom: var(--ll-s-05);
+  left: var(--ll-s-15);
+  height: 1px;
+  background: currentColor;
+}
+.ll-menu-trigger:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+/* The script shifts the list sideways when it would leave the window. The
+   height leaves room for the site header, where this menu lives. */
+.ll-menu-list {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + var(--ll-s-05));
+  z-index: var(--ll-z-menu);
+  width: max-content;
+  min-width: calc(var(--ll-s-5) * 4);
+  max-width: calc(100vw - var(--ll-s-3));
+  max-height: calc(100vh - var(--ll-nav-h) - var(--ll-s-2));
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--ll-s-05);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+}
+.ll-menu-list--start {
+  left: 0;
+}
+.ll-menu-list--end {
+  right: 0;
+}
+.ll-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ll-s-1);
+  width: 100%;
+  padding: var(--ll-s-1) var(--ll-s-15);
+}
+.ll-menu-label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-menu-hint {
+  flex: none;
+  min-width: var(--ll-s-275);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: uppercase;
+}
+.ll-menu-item[aria-current="page"],
+.ll-menu-item[aria-checked="true"] {
+  color: var(--ll-accent);
+}
+.ll-menu-item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: var(--ll-s-1);
+  bottom: var(--ll-s-1);
+  left: 0;
+  width: 2px;
+  background: var(--ll-accent);
+}
+.ll-menu-item:hover,
+.ll-menu-item:focus-visible {
+  background: var(--ll-surface-2);
+  color: var(--ll-fg);
+}
+.ll-menu-item:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: -2px;
+}
+
 /* MetaStrip: MetaStrip.rfc.md §3–§4, design node 106:29 (component set
    `MetaStrip`, variants Tone × Values: Dim/Mute 106:3, Accent/Mute 106:16,
    Dim/Accent 112:8, Accent/Accent 112:21: Values added 2026-10-14). A wrapping
@@ -680,8 +966,198 @@
   height: 100%;
 }
 
+/* Tabs: a full-width segmented strip above the selected panel. */
+.ll-tabs {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ll-s-4);
+  min-width: 0;
+}
+/* The strip is measured, not the window: it also stacks in a narrow column. Only
+   the strip, because a container would trap fixed content of a panel. */
+.ll-tabs-strip {
+  container-type: inline-size;
+}
+.ll-tabs-list {
+  box-sizing: border-box;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+}
+.ll-tabs-tab {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--ll-s-15);
+  min-width: 0;
+  margin: 0;
+  padding: var(--ll-s-2) var(--ll-s-3);
+  background: transparent;
+  color: var(--ll-fg-dim);
+  border: 0;
+  border-right: 1px solid var(--ll-border);
+  border-radius: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.ll-tabs-tab:last-child {
+  border-right: 0;
+}
+.ll-tabs-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--ll-type-h3-family);
+  font-size: var(--ll-type-h3-size);
+  font-weight: var(--ll-type-h3-weight);
+  font-style: var(--ll-type-h3-style);
+  line-height: var(--ll-type-h3-line-height);
+  letter-spacing: var(--ll-type-h3-tracking);
+  text-transform: var(--ll-type-h3-case);
+}
+.ll-tabs-tab:hover,
+.ll-tabs-tab[aria-selected="true"] {
+  background: var(--ll-surface-2);
+  color: var(--ll-fg);
+}
+/* Drawn over the line below the tab, so the strip keeps its height. */
+.ll-tabs-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: var(--ll-accent);
+}
+/* Inside the tab: its neighbours would cover an outer ring. */
+.ll-tabs-tab:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: -2px;
+}
+.ll-tabs-panel {
+  min-width: 0;
+}
+.ll-tabs-panel[hidden] {
+  display: none;
+}
+.ll-tabs-panel:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+@container (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-tabs-list {
+    flex-direction: column;
+  }
+  .ll-tabs-tab {
+    border-right: 0;
+    border-bottom: 1px solid var(--ll-border);
+  }
+  .ll-tabs-tab:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* Toc: a titled column of links along one line. It fills its container; the
+   page decides where that is and whether it stays on screen. */
+.ll-toc {
+  min-width: 0;
+}
+.ll-toc-title,
+.ll-toc-num {
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+}
+.ll-toc-title {
+  margin: 0 0 var(--ll-s-1);
+  padding: 0 0 var(--ll-s-125) var(--ll-s-15);
+  border-bottom: 1px dashed var(--ll-rule);
+  color: var(--ll-fg-mute);
+  text-transform: uppercase;
+}
+.ll-toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ll-toc-item {
+  margin: 0;
+  padding: 0;
+}
+.ll-toc-link {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--ll-s-1);
+  padding: var(--ll-s-05) var(--ll-s-15);
+  border-left: 1px solid var(--ll-rule);
+  border-radius: 0;
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  line-height: var(--ll-type-body-sm-line-height);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  text-transform: var(--ll-type-body-sm-case);
+  color: var(--ll-fg-mute);
+  text-decoration: none;
+}
+.ll-toc-num {
+  flex: none;
+  min-width: var(--ll-s-275);
+}
+.ll-toc-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-toc-link:hover {
+  color: var(--ll-fg);
+}
+.ll-toc-link[aria-current="location"] {
+  color: var(--ll-accent);
+}
+/* Twice as thick as the line it sits on: the mark is a shape, not only a colour. */
+.ll-toc-link[aria-current="location"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--ll-accent);
+}
+.ll-toc-link:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: -2px;
+}
+
 /* Docs-only forced-state mirrors — derived by `pnpm docs:build` from the
  * component rules above; never hand-written. */
+.ll-arrow-link.ll-docs-force-hover .ll-arrow-link-text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.ll-arrow-link.ll-docs-force-focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-breadcrumb-link.ll-docs-force-hover {
+  color: var(--ll-accent);
+}
+.ll-breadcrumb-link.ll-docs-force-focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
 .ll-button--primary.ll-docs-force-hover {
   background: color-mix(in oklab, var(--ll-accent) 88%, white);
   box-shadow:
@@ -709,6 +1185,54 @@
 .ll-icon-button.ll-docs-force-focus-visible {
   outline: 2px solid var(--ll-accent);
   outline-offset: 3px;
+}
+.ll-letter-nav-link.ll-docs-force-hover {
+  border-color: var(--ll-accent);
+  color: var(--ll-accent);
+}
+.ll-letter-nav-link.ll-docs-force-focus-visible {
+  border-color: var(--ll-accent);
+  color: var(--ll-accent);
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-menu-trigger.ll-docs-force-hover,
+.ll-menu-trigger[aria-expanded="true"],
+.ll-menu-trigger[aria-current="true"] {
+  color: var(--ll-accent);
+}
+.ll-menu-trigger.ll-docs-force-focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-menu-item.ll-docs-force-hover,
+.ll-menu-item.ll-docs-force-focus-visible {
+  background: var(--ll-surface-2);
+  color: var(--ll-fg);
+}
+.ll-menu-item.ll-docs-force-focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: -2px;
+}
+.ll-tabs-tab.ll-docs-force-hover,
+.ll-tabs-tab[aria-selected="true"] {
+  background: var(--ll-surface-2);
+  color: var(--ll-fg);
+}
+.ll-tabs-tab.ll-docs-force-focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: -2px;
+}
+.ll-tabs-panel.ll-docs-force-focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-toc-link.ll-docs-force-hover {
+  color: var(--ll-fg);
+}
+.ll-toc-link.ll-docs-force-focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: -2px;
 }
 
 /* Docs-only token visualisation classes — derived by `pnpm docs:build` from

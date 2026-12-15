@@ -6,6 +6,48 @@
  * Do not edit; edit the component .tsx sources and regenerate. */
 
 (function () {
+// ── ArrowLink (arrow-link) ──
+function ArrowLink({
+  href,
+  children,
+  direction = "forward",
+  external = false,
+  onClick
+}) {
+  const isBack = direction === "back" && !external;
+  return <a
+    className="ll-arrow-link"
+    href={href}
+    target={external ? "_blank" : void 0}
+    rel={external ? "noopener noreferrer" : void 0}
+    onClick={onClick}
+  >
+      {isBack && <Icon name="arrow-left" size="sm" />}
+      <span className="ll-arrow-link-text">{children}</span>
+      {!isBack && <Icon name={external ? "external" : "arrow-right"} size="sm" />}
+      {external && <span className="ll-arrow-link-hint"> (opens in a new tab)</span>}
+    </a>;
+}
+
+// ── Breadcrumb (breadcrumb) ──
+function Breadcrumb({ items, label = "Breadcrumb" }) {
+  return <nav className="ll-breadcrumb" aria-label={label}>
+      <ol className="ll-breadcrumb-list">
+        {items.map((item, i) => {
+    const isLast = i === items.length - 1;
+    return <li key={i} className="ll-breadcrumb-item">
+              {isLast ? <span className="ll-breadcrumb-current" aria-current="page">
+                  {item.label}
+                </span> : item.href !== void 0 ? <a className="ll-breadcrumb-link" href={item.href}>
+                  {item.label}
+                </a> : <span className="ll-breadcrumb-text">{item.label}</span>}
+              {!isLast && <Icon name="chevron-right" size="sm" />}
+            </li>;
+  })}
+      </ol>
+    </nav>;
+}
+
 // ── Button (button) ──
 function Button({
   variant = "primary",
@@ -120,6 +162,169 @@ function IconButton({ icon, label, href, type = "button", onClick }) {
     </button>;
 }
 
+// ── LetterNav (letter-nav) ──
+function LetterNav({ items, label = "Jump to a letter" }) {
+  return <nav className="ll-letter-nav" aria-label={label}>
+      <ul className="ll-letter-nav-list">
+        {items.map((item) => <li key={item.label} className="ll-letter-nav-item">
+            {item.href !== void 0 ? <a
+    className="ll-letter-nav-link"
+    href={item.href}
+    aria-label={`Jump to ${item.label}`}
+  >
+                {item.label}
+              </a> : <span className="ll-letter-nav-empty">{item.label}</span>}
+          </li>)}
+      </ul>
+    </nav>;
+}
+
+// ── Menu (menu) ──
+const MENU_EDGE = 8;
+function Menu({ label, trigger, items, value, onSelect, align = "start" }) {
+  const listId = React.useId();
+  const rootRef = React.useRef(null);
+  const triggerRef = React.useRef(null);
+  const listRef = React.useRef(null);
+  const [active, setActive] = React.useState(-1);
+  const [picked, setPicked] = React.useState();
+  const isOpen = active >= 0;
+  const chosen = value ?? picked;
+  const hasCurrent = items.some((item) => "href" in item && item.current);
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const keepOnScreen = () => {
+      const list = listRef.current;
+      if (!list) return;
+      list.style.translate = "none";
+      const { left, right } = list.getBoundingClientRect();
+      const overflow = document.documentElement.clientWidth - MENU_EDGE - right;
+      const shift = Math.max(MENU_EDGE - left, Math.min(0, overflow));
+      list.style.translate = `${shift}px`;
+    };
+    const closeOutside = (e) => {
+      if (!rootRef.current?.contains(e.target)) setActive(-1);
+    };
+    keepOnScreen();
+    window.addEventListener("resize", keepOnScreen);
+    document.addEventListener("pointerdown", closeOutside);
+    return () => {
+      window.removeEventListener("resize", keepOnScreen);
+      document.removeEventListener("pointerdown", closeOutside);
+    };
+  }, [isOpen]);
+  React.useEffect(() => {
+    if (active >= 0) listRef.current?.children[active]?.focus();
+  }, [active]);
+  const open = (fallback) => {
+    const checked = items.findIndex((item) => !("href" in item) && item.value === chosen);
+    if (items.length > 0) setActive(checked >= 0 ? checked : fallback);
+  };
+  const close = () => {
+    triggerRef.current?.focus();
+    setActive(-1);
+  };
+  const onKeyDown = (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const last = items.length - 1;
+    if (!isOpen) {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      open(e.key === "ArrowDown" ? 0 : last);
+      return;
+    }
+    if (e.key === "Tab") {
+      close();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActive(active >= last ? 0 : active + 1);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive(active === 0 ? last : active - 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setActive(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setActive(last);
+    } else if (e.key === " ") {
+      const item = e.target;
+      if (item.tagName !== "A") return;
+      e.preventDefault();
+      item.click();
+    } else if (e.key.length === 1) {
+      const labels = Array.from(listRef.current?.querySelectorAll(".ll-menu-label") ?? []);
+      const starts = (i) => (labels[i]?.textContent ?? "").trim().slice(0, 1).localeCompare(e.key, void 0, { sensitivity: "base" }) === 0;
+      const after = items.map((_, n) => (active + 1 + n) % items.length);
+      const match = after.find(starts);
+      if (match !== void 0) setActive(match);
+    }
+  };
+  return <div ref={rootRef} className="ll-menu" onKeyDown={onKeyDown}>
+      <button
+    ref={triggerRef}
+    type="button"
+    className="ll-menu-trigger"
+    aria-label={label}
+    aria-haspopup="menu"
+    aria-expanded={isOpen}
+    aria-controls={isOpen ? listId : void 0}
+    aria-current={hasCurrent ? "true" : void 0}
+    onClick={() => isOpen ? close() : open(0)}
+  >
+        <span className="ll-menu-trigger-text">{trigger ?? label}</span>
+        <Icon name="chevron-down" size="sm" />
+      </button>
+      {isOpen && <div
+    ref={listRef}
+    id={listId}
+    className={`ll-menu-list ll-menu-list--${align}`}
+    role="menu"
+    aria-label={label}
+  >
+          {items.map((item, i) => {
+    const content = <>
+                {item.hint !== void 0 && <span className="ll-menu-hint">{item.hint}</span>}
+                <span className="ll-menu-label">{item.label}</span>
+              </>;
+    if ("href" in item)
+      return <a
+        key={i}
+        className="ll-menu-item"
+        role="menuitem"
+        tabIndex={-1}
+        href={item.href}
+        aria-current={item.current ? "page" : void 0}
+        onClick={close}
+      >
+                  {content}
+                </a>;
+    const isChosen = item.value === chosen;
+    return <button
+      key={i}
+      type="button"
+      className="ll-menu-item"
+      role="menuitemradio"
+      tabIndex={-1}
+      aria-checked={isChosen}
+      onClick={() => {
+        setPicked(item.value);
+        onSelect?.(item.value);
+        close();
+      }}
+    >
+                {content}
+                {isChosen && <Icon name="check" size="sm" />}
+              </button>;
+  })}
+        </div>}
+    </div>;
+}
+
 // ── MetaStrip (meta-strip) ──
 function MetaStrip({ items, tone = "dim", valueTone = "mute" }) {
   if (items.length === 0) return null;
@@ -183,5 +388,141 @@ function Sigil({ children }) {
     </div>;
 }
 
-window.LL = Object.assign(window.LL || {}, { Button, Callout, Eyebrow, Icon, IconButton, MetaStrip, ProgressBar, SectionHead, Sigil });
+// ── Tabs (tabs) ──
+function Tabs({ items, label, value, defaultValue, onChange }) {
+  const uid = React.useId();
+  const listRef = React.useRef(null);
+  const [internal, setInternal] = React.useState(defaultValue);
+  const wanted = value ?? internal;
+  const selected = Math.max(
+    0,
+    items.findIndex((item) => item.id === wanted)
+  );
+  const select = (index) => {
+    if (index === selected) return;
+    setInternal(items[index].id);
+    onChange?.(items[index].id);
+  };
+  const onKeyDown = (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const tabs = Array.from(listRef.current?.children ?? []);
+    const isStacked = tabs.length > 1 && tabs[1].offsetTop > tabs[0].offsetTop;
+    const count = items.length;
+    let next;
+    if (e.key === "ArrowRight" || isStacked && e.key === "ArrowDown")
+      next = (selected + 1) % count;
+    else if (e.key === "ArrowLeft" || isStacked && e.key === "ArrowUp")
+      next = (selected - 1 + count) % count;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = count - 1;
+    else return;
+    e.preventDefault();
+    select(next);
+    tabs[next]?.focus();
+  };
+  return <div className="ll-tabs">
+      <div className="ll-tabs-strip">
+        <div
+    ref={listRef}
+    className="ll-tabs-list"
+    role="tablist"
+    aria-label={label}
+    onKeyDown={onKeyDown}
+  >
+          {items.map((item, i) => <button
+    key={item.id}
+    type="button"
+    role="tab"
+    className="ll-tabs-tab"
+    id={`${uid}-tab-${i}`}
+    aria-controls={`${uid}-panel-${i}`}
+    aria-selected={i === selected}
+    tabIndex={i === selected ? 0 : -1}
+    onClick={() => select(i)}
+  >
+              {item.tag !== void 0 && <Eyebrow tone={i === selected ? "accent" : "dim"}>{item.tag}</Eyebrow>}
+              <span className="ll-tabs-label">{item.label}</span>
+            </button>)}
+        </div>
+      </div>
+      {items.map((item, i) => <div
+    key={item.id}
+    role="tabpanel"
+    className="ll-tabs-panel"
+    id={`${uid}-panel-${i}`}
+    aria-labelledby={`${uid}-tab-${i}`}
+    tabIndex={0}
+    hidden={i !== selected}
+  >
+          {item.panel}
+        </div>)}
+    </div>;
+}
+
+// ── Toc (toc) ──
+const TOC_GAP = 16;
+const TOC_LEAD = 40;
+const tocOffset = (offset) => {
+  if (offset !== void 0) return offset;
+  const root = window.getComputedStyle(document.documentElement);
+  return (parseFloat(root.getPropertyValue("--ll-nav-h")) || 0) + TOC_GAP;
+};
+const tocCurrentId = (ids, offset) => {
+  const sections = ids.flatMap((id) => document.getElementById(id) ?? []);
+  if (sections.length === 0) return void 0;
+  let index = 0;
+  sections.forEach((section, i) => {
+    if (section.getBoundingClientRect().top <= offset + TOC_LEAD) index = i;
+  });
+  const page = document.documentElement;
+  if (window.scrollY > 0 && window.scrollY + window.innerHeight >= page.scrollHeight - 2) {
+    const target = sections.findIndex(
+      (section) => [`#${section.id}`, `#${encodeURIComponent(section.id)}`].includes(window.location.hash)
+    );
+    index = target > index ? target : sections.length - 1;
+  }
+  return sections[index].id;
+};
+function Toc({ items, label = "Contents", activeId, offset }) {
+  const [spied, setSpied] = React.useState();
+  const isSpying = activeId === void 0;
+  const ids = items.map((item) => item.id);
+  const idsKey = JSON.stringify(ids);
+  React.useEffect(() => {
+    if (!isSpying) return;
+    const update = () => setSpied(tocCurrentId(ids, tocOffset(offset)));
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    window.addEventListener("hashchange", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.removeEventListener("hashchange", update);
+    };
+  }, [isSpying, idsKey, offset]);
+  const clearHeader = (id) => {
+    const section = document.getElementById(id);
+    if (section) section.style.scrollMarginTop = `${tocOffset(offset)}px`;
+  };
+  const current = activeId ?? spied;
+  return <nav className="ll-toc" aria-label={label}>
+      <p className="ll-toc-title">{label}</p>
+      <ol className="ll-toc-list">
+        {items.map((item) => <li key={item.id} className="ll-toc-item">
+            <a
+    className="ll-toc-link"
+    href={`#${item.id}`}
+    aria-current={item.id === current ? "location" : void 0}
+    onClick={() => clearHeader(item.id)}
+  >
+              {item.num !== void 0 && <span className="ll-toc-num">{item.num}</span>}
+              <span className="ll-toc-text">{item.label}</span>
+            </a>
+          </li>)}
+      </ol>
+    </nav>;
+}
+
+window.LL = Object.assign(window.LL || {}, { ArrowLink, Breadcrumb, Button, Callout, Eyebrow, Icon, IconButton, LetterNav, Menu, MetaStrip, ProgressBar, SectionHead, Sigil, Tabs, Toc });
 })();

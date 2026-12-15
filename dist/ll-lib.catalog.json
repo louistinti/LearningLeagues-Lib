@@ -1013,7 +1013,7 @@
     {
       "name": "Gloss",
       "category": "typography",
-      "status": "draft",
+      "status": "stable",
       "description": "A term with a dotted underline that opens a small bubble with its definition, by mouse, keyboard or touch. It takes the typography of the sentence around it.",
       "useWhen": "A game term in a sentence that a new player may not know, at its first mention. For an explanation longer than two sentences use Callout, or link to the glossary.",
       "renders": [],

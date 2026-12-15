@@ -1113,7 +1113,7 @@
     {
       "name": "IconButton",
       "category": "action",
-      "status": "draft",
+      "status": "stable",
       "description": "A square button that shows one icon. Its label is required and read by screen readers. With an address it becomes a link.",
       "useWhen": "A compact action whose icon everyone knows: close, menu, search, previous, next. If the meaning needs a word, use Button.",
       "renders": [

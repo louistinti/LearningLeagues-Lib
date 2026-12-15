@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "IconButton",
   "rfc": "IconButton.rfc.md",
@@ -36,7 +36,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "A native button, or a native link with href, named by aria-label. The icon inside is hidden.",
     "keyboard": "Tab reaches it. Enter activates both forms, Space activates the button. All native.",
     "decisions": "40 by 40 pixels, above the 24 pixel minimum target of WCAG 2.2."

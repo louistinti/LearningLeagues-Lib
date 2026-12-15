@@ -89,7 +89,7 @@ They use the bare component name: write `LL.Button` in a page without a build st
 | Component | Use it for | Status |
 | --- | --- | --- |
 | [Button](#button) | A click that does something or leads somewhere important: start, submit, open a page. One primary per view. | stable |
-| [IconButton](#iconbutton) | A compact action whose icon everyone knows: close, menu, search, previous, next. If the meaning needs a word, use Button. | draft |
+| [IconButton](#iconbutton) | A compact action whose icon everyone knows: close, menu, search, previous, next. If the meaning needs a word, use Button. | stable |
 
 ### navigation
 

@@ -182,6 +182,65 @@ function Callout({ type, title, children }) {
     </article>;
 }
 
+// ── Card (card) ──
+function Card({
+  children,
+  title,
+  headingLevel = 3,
+  eyebrow,
+  meta,
+  media,
+  footer,
+  corners = "none",
+  rail = false,
+  href,
+  onClick,
+  current = false
+}) {
+  const action = Boolean(title) && (href !== void 0 || onClick !== void 0);
+  const Root = title ? "article" : "div";
+  const Heading = `h${headingLevel}`;
+  const className = [
+    "ll-card",
+    `ll-card--corners-${corners}`,
+    rail && "ll-card--rail",
+    action && "ll-card--action",
+    current && "ll-card--current"
+  ].filter(Boolean).join(" ");
+  let heading = title;
+  if (action) {
+    heading = href !== void 0 ? <a
+      className="ll-card-link"
+      href={href}
+      aria-current={current ? "page" : void 0}
+      onClick={onClick}
+    >
+          {title}
+        </a> : <button
+      className="ll-card-link"
+      type="button"
+      aria-current={current ? "true" : void 0}
+      onClick={onClick}
+    >
+          {title}
+        </button>;
+  }
+  return <Root className={className} aria-current={current && !action ? "true" : void 0}>
+      {media ? <div className="ll-card-media">{media}</div> : null}
+      <div className="ll-card-content">
+        {eyebrow || title || meta ? <div className="ll-card-head">
+            {eyebrow ? <div className="ll-card-eyebrow">
+                <Eyebrow tone="accent">{eyebrow}</Eyebrow>
+              </div> : null}
+            {title ? <Heading className="ll-card-title">{heading}</Heading> : null}
+            {meta ? <div className="ll-card-meta">{meta}</div> : null}
+          </div> : null}
+        {children ? <div className="ll-card-body">{children}</div> : null}
+        {footer ? <div className="ll-card-footer">{footer}</div> : null}
+      </div>
+    </Root>;
+}
+
 // ── Checkbox (checkbox) ──
 function Checkbox({
   label,
@@ -378,9 +437,254 @@ function DescriptionList({ items, variant = "spec" }) {
     </dl>;
 }
 
+// ── Dialog (dialog) ──
+function Dialog({ open, ...props }) {
+  return open ? <DialogWindow {...props} /> : null;
+}
+function dialogBackdropHit(e) {
+  if (e.target !== e.currentTarget) return false;
+  const box = e.currentTarget.getBoundingClientRect();
+  return e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom;
+}
+function DialogWindow({
+  onClose,
+  title,
+  children,
+  footer,
+  placement = "center",
+  closeLabel = "Close",
+  eyebrow
+}) {
+  const titleId = React.useId();
+  const dialogRef = React.useRef(null);
+  const bodyRef = React.useRef(null);
+  const pressedBackdrop = React.useRef(false);
+  const [scrolls, setScrolls] = React.useState(false);
+  const [opener] = React.useState(
+    () => typeof document === "undefined" ? null : document.activeElement
+  );
+  React.useEffect(() => {
+    const dialog = dialogRef.current;
+    if (dialog && typeof dialog.showModal === "function" && !dialog.matches(":modal")) {
+      const inside = dialog.contains(document.activeElement) ? document.activeElement : null;
+      dialog.removeAttribute("open");
+      dialog.showModal();
+      inside?.focus();
+    }
+    return () => {
+      if (opener?.isConnected) opener.focus();
+    };
+  }, [opener]);
+  React.useEffect(() => {
+    const body = bodyRef.current;
+    if (!body || typeof ResizeObserver === "undefined") return;
+    const measure = () => setScrolls(body.scrollHeight > body.clientHeight);
+    const observer = new ResizeObserver(measure);
+    observer.observe(body);
+    for (const child of Array.from(body.children)) observer.observe(child);
+    return () => observer.disconnect();
+  }, [children]);
+  return <dialog
+    ref={dialogRef}
+    open
+    className={`ll-dialog ll-dialog--${placement}`}
+    aria-labelledby={titleId}
+    onCancel={(e) => {
+      if (e.target !== e.currentTarget) return;
+      e.preventDefault();
+      onClose();
+    }}
+    onClose={(e) => {
+      if (e.target === e.currentTarget) onClose();
+    }}
+    onMouseDown={(e) => {
+      pressedBackdrop.current = dialogBackdropHit(e);
+    }}
+    onClick={(e) => {
+      if (pressedBackdrop.current && dialogBackdropHit(e)) onClose();
+      pressedBackdrop.current = false;
+    }}
+  >
+      <div className="ll-dialog-head">
+        <div className="ll-dialog-heading">
+          {eyebrow ? <div className="ll-dialog-eyebrow">
+              <Eyebrow tone="accent">{eyebrow}</Eyebrow>
+            </div> : null}
+          <h2 className="ll-dialog-title" id={titleId}>
+            {title}
+          </h2>
+        </div>
+        <IconButton icon="close" label={closeLabel} onClick={() => onClose()} />
+      </div>
+      <div
+    ref={bodyRef}
+    className="ll-dialog-body"
+    tabIndex={scrolls ? 0 : void 0}
+    role={scrolls ? "group" : void 0}
+    aria-labelledby={scrolls ? titleId : void 0}
+  >
+        <div className="ll-dialog-content">{children}</div>
+      </div>
+      {footer ? <div className="ll-dialog-footer">{footer}</div> : null}
+    </dialog>;
+}
+
+// ── EmptyState (empty-state) ──
+const EMPTY_STATE_ART = <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="0.8" focusable="false">
+    <path d="M60 10l42 22v50l-42 26-42-26V32z" opacity="0.7" />
+    <path d="M60 28l26 14v30L60 86 34 72V42z" opacity="0.5" />
+    <path d="M60 50l12 10-12 10-12-10z" opacity="0.8" />
+    <path d="M20 60h80" opacity="0.25" strokeDasharray="3 4" />
+  </svg>;
+function EmptyState({
+  title,
+  headingLevel = 3,
+  eyebrow,
+  children,
+  art = EMPTY_STATE_ART,
+  action
+}) {
+  const Heading = `h${headingLevel}`;
+  return <div className="ll-empty-state">
+      <div className="ll-empty-state-layout">
+        <div className="ll-empty-state-art" aria-hidden="true">
+          {art}
+        </div>
+        <div className="ll-empty-state-text">
+          {eyebrow ? <Eyebrow tone="accent">{eyebrow}</Eyebrow> : null}
+          <Heading className="ll-empty-state-title">{title}</Heading>
+          {children ? <div className="ll-empty-state-body">{children}</div> : null}
+          {action ? <div className="ll-empty-state-action">{action}</div> : null}
+        </div>
+      </div>
+    </div>;
+}
+
+// ── ErrorCard (error-card) ──
+function ErrorCard({
+  title,
+  symptom,
+  cause,
+  fix,
+  num,
+  headingLevel = 3,
+  labels = {}
+}) {
+  const Heading = `h${headingLevel}`;
+  const rows = [
+    [labels.symptom ?? "Symptom", symptom],
+    [labels.cause ?? "Cause", cause],
+    [labels.fix ?? "Fix", fix]
+  ];
+  return <article className="ll-error-card">
+      <div className="ll-error-card-head">
+        {num ? <span className="ll-error-card-num" aria-hidden="true">
+            {num}
+          </span> : null}
+        <Heading className="ll-error-card-title">{title}</Heading>
+      </div>
+      <dl className="ll-error-card-list">
+        {rows.map(([label, text], i) => <div className="ll-error-card-row" key={i}>
+            <dt className="ll-error-card-label">
+              <Eyebrow tone="accent">{label}</Eyebrow>
+            </dt>
+            <dd className="ll-error-card-text">{text}</dd>
+          </div>)}
+      </dl>
+    </article>;
+}
+
 // ── Eyebrow (eyebrow) ──
 function Eyebrow({ tone = "dim", children }) {
   return <span className={`ll-eyebrow ll-eyebrow--${tone}`}>{children}</span>;
+}
+
+// ── Gloss (gloss) ──
+function glossPlace(button, bubble) {
+  const gap = parseFloat(getComputedStyle(button).getPropertyValue("--ll-s-1")) || 0;
+  const view = document.documentElement;
+  const anchor = button.getBoundingClientRect();
+  const { width, height } = bubble.getBoundingClientRect();
+  const left = Math.max(gap, Math.min(anchor.left, view.clientWidth - gap - width));
+  const below = view.clientHeight - anchor.bottom;
+  const above = height + 2 * gap > below && anchor.top > below;
+  bubble.style.setProperty("--gloss-left", `${left}px`);
+  bubble.style.setProperty(
+    "--gloss-top",
+    `${above ? anchor.top - gap - height : anchor.bottom + gap}px`
+  );
+  bubble.dataset.side = above ? "above" : "below";
+}
+function Gloss({ children, definition, term }) {
+  const bubbleId = React.useId();
+  const rootRef = React.useRef(null);
+  const buttonRef = React.useRef(null);
+  const bubbleRef = React.useRef(null);
+  const [shown, setShown] = React.useState("no");
+  const open = shown !== "no";
+  React.useEffect(() => {
+    const root = rootRef.current;
+    const button = buttonRef.current;
+    const bubble = bubbleRef.current;
+    if (!open || !root || !button || !bubble) return;
+    const place = () => glossPlace(button, bubble);
+    const onKeyDown = (e) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      if (document.activeElement === bubble) button.focus();
+      setShown("no");
+    };
+    const onPointerDown = (e) => {
+      if (!root.contains(e.target)) setShown("no");
+    };
+    bubble.togglePopover?.(true);
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    document.addEventListener("keydown", onKeyDown, true);
+    document.addEventListener("pointerdown", onPointerDown, true);
+    return () => {
+      if (bubble.isConnected) bubble.togglePopover?.(false);
+      delete bubble.dataset.side;
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+      document.removeEventListener("keydown", onKeyDown, true);
+      document.removeEventListener("pointerdown", onPointerDown, true);
+    };
+  }, [open]);
+  return <span
+    ref={rootRef}
+    className="ll-gloss"
+    onPointerEnter={(e) => {
+      if (e.pointerType === "mouse") setShown((s) => s === "no" ? "hover" : s);
+    }}
+    onPointerLeave={() => setShown((s) => s === "hover" ? "no" : s)}
+    onBlur={(e) => {
+      if (!e.currentTarget.contains(e.relatedTarget)) setShown("no");
+    }}
+  >
+      <button
+    ref={buttonRef}
+    type="button"
+    className="ll-gloss-term"
+    aria-expanded={open}
+    aria-controls={bubbleId}
+    onClick={() => setShown((s) => s === "pinned" ? "no" : "pinned")}
+  >
+        {children}
+      </button>
+      <span
+    ref={bubbleRef}
+    id={bubbleId}
+    className="ll-gloss-bubble"
+    popover="manual"
+    hidden={!open}
+    tabIndex={-1}
+  >
+        {term ? <span className="ll-gloss-heading">{term}</span> : null}
+        <span className="ll-gloss-definition">{definition}</span>
+      </span>
+    </span>;
 }
 
 // ── Icon (icon) ──
@@ -787,6 +1091,14 @@ function ProgressBar({ value, max, valueText, label, labelledBy }) {
         <rect className="ll-progress-bar-fill" width={`${percent}%`} height="100%" />
       </svg>
     </div>;
+}
+
+// ── PullQuote (pull-quote) ──
+function PullQuote({ children, source }) {
+  return <figure className="ll-pull-quote">
+      <blockquote className="ll-pull-quote-text">{children}</blockquote>
+      {source ? <figcaption className="ll-pull-quote-source">{source}</figcaption> : null}
+    </figure>;
 }
 
 // ── RankedList (ranked-list) ──
@@ -1227,5 +1539,5 @@ function Toc({ items, label = "Contents", activeId, offset }) {
     </nav>;
 }
 
-window.LL = Object.assign(window.LL || {}, { ArrowLink, Badge, BarChart, Breadcrumb, Button, Callout, Checkbox, ChoiceGroup, DataTable, DescriptionList, Eyebrow, Icon, IconButton, Kbd, LetterNav, LineChart, Menu, MetaStrip, ProgressBar, RankedList, SectionHead, SelectField, Sigil, Stat, Switch, Tabs, TextField, TierBadge, Toc });
+window.LL = Object.assign(window.LL || {}, { ArrowLink, Badge, BarChart, Breadcrumb, Button, Callout, Card, Checkbox, ChoiceGroup, DataTable, DescriptionList, Dialog, EmptyState, ErrorCard, Eyebrow, Gloss, Icon, IconButton, Kbd, LetterNav, LineChart, Menu, MetaStrip, ProgressBar, PullQuote, RankedList, SectionHead, SelectField, Sigil, Stat, Switch, Tabs, TextField, TierBadge, Toc });
 })();

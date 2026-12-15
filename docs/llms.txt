@@ -1,6 +1,6 @@
 # LearningLeagues component library
 
-> 29 React components and their design tokens for LearningLeagues. One dark theme, five accents, square corners.
+> 35 React components and their design tokens for LearningLeagues. One dark theme, five accents, square corners.
 
 ## Read first
 
@@ -15,11 +15,16 @@
 - [Breadcrumb](https://louistinti.github.io/LearningLeagues-Lib/components/breadcrumb.html): Where the page sits in the site, above its title. For moving through the sections of one page, use Toc.
 - [Button](https://louistinti.github.io/LearningLeagues-Lib/components/button.html): A click that does something or leads somewhere important: start, submit, open a page. One primary per view.
 - [Callout](https://louistinti.github.io/LearningLeagues-Lib/components/callout.html): One takeaway set apart from the prose: a key concept, a pro tip or a trap to avoid.
+- [Card](https://louistinti.github.io/LearningLeagues-Lib/components/card.html): A framed block for one thing: a lesson, a role, a skill, a champion, a panel. For a tip or a warning inside an article use Callout, for a mistake with its fix use ErrorCard, for a screen with nothing to show use EmptyState.
 - [Checkbox](https://louistinti.github.io/LearningLeagues-Lib/components/checkbox.html): A yes or no that is submitted with a form, several answers to one question, or a line to tick off a checklist (variant row). For a setting that applies at once, use Switch. For one answer among several, use ChoiceGroup.
 - [ChoiceGroup](https://louistinti.github.io/LearningLeagues-Lib/components/choice-group.html): One answer among two to six, all visible: a quiz question, a short preference. With a longer list, use SelectField. If several answers can be true, use Checkbox for each.
 - [DataTable](https://louistinti.github.io/LearningLeagues-Lib/components/data-table.html): Rows that share the same columns, to compare or look up: a ladder, matchups, match history. For one name and one text per row use DescriptionList, for a ranking with bars use RankedList.
 - [DescriptionList](https://louistinti.github.io/LearningLeagues-Lib/components/description-list.html): Pairs of a name and its text: a rune page, a build path, glossary entries. For several values per line use DataTable, for one key figure use Stat.
+- [Dialog](https://louistinti.github.io/LearningLeagues-Lib/components/dialog.html): Something that needs the reader's whole attention before they go back to the page: a detail view, a confirmation, a short form. For content that can stay in the page use Card, for one term use Gloss.
+- [EmptyState](https://louistinti.github.io/LearningLeagues-Lib/components/empty-state.html): The place of a list, a table or a result that has nothing to show yet, with what to do next. For an error or a tip next to content use Callout.
+- [ErrorCard](https://louistinti.github.io/LearningLeagues-Lib/components/error-card.html): A common mistake taught in three steps: what it looks like, why it happens, how to fix it. It is lesson content. For a message about a problem in the product use Callout.
 - [Eyebrow](https://louistinti.github.io/LearningLeagues-Lib/components/eyebrow.html): A short uppercase label above a title or inside a card or a row. Never a sentence.
+- [Gloss](https://louistinti.github.io/LearningLeagues-Lib/components/gloss.html): A game term in a sentence that a new player may not know, at its first mention. For an explanation longer than two sentences use Callout, or link to the glossary.
 - [Icon](https://louistinti.github.io/LearningLeagues-Lib/components/icon.html): A small line drawing next to a word, in the colour of that word. For a button that shows only an icon, use IconButton.
 - [IconButton](https://louistinti.github.io/LearningLeagues-Lib/components/icon-button.html): A compact action whose icon everyone knows: close, menu, search, previous, next. If the meaning needs a word, use Button.
 - [Kbd](https://louistinti.github.io/LearningLeagues-Lib/components/kbd.html): A key or a key combination named in a sentence or a hint line. For a short label that is not a key use Badge.
@@ -28,6 +33,7 @@
 - [Menu](https://louistinti.github.io/LearningLeagues-Lib/components/menu.html): A short list that opens from a button, in a header or a toolbar: the role guides, the language. For a choice inside a form, use a select field. For two to four views of one content, use Tabs.
 - [MetaStrip](https://louistinti.github.io/LearningLeagues-Lib/components/meta-strip.html): The row of short facts at the foot of a hero: difficulty, read time, patch.
 - [ProgressBar](https://louistinti.github.io/LearningLeagues-Lib/components/progress-bar.html): How far a known task has gone: a checklist, a quiz, an XP rail. Not a measurement or a score.
+- [PullQuote](https://louistinti.github.io/LearningLeagues-Lib/components/pull-quote.html): One strong sentence that deserves to stand out of an article or a result, quoted or pulled from the text. For advice or a warning use Callout.
 - [RankedList](https://louistinti.github.io/LearningLeagues-Lib/components/ranked-list.html): Results in order, best first, where the gap between them matters: quiz scores per role, top champions. For several columns use DataTable, for values without a ranking use BarChart.
 - [SectionHead](https://louistinti.github.io/LearningLeagues-Lib/components/section-head.html): The numbered head that opens each section of a long page: number, title, optional lede.
 - [SelectField](https://louistinti.github.io/LearningLeagues-Lib/components/select-field.html): One choice in a list of about six or more, or where space is short. With fewer options, or options that need a sentence each, use ChoiceGroup: every answer stays visible.

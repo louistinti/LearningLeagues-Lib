@@ -1,0 +1,126 @@
+/* TextField: a mono label above a square, single-line or multi-line control. */
+.ll-text-field {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ll-s-1);
+  min-width: 0;
+}
+.ll-text-field-label,
+.ll-text-field-error-word {
+  margin: 0;
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  letter-spacing: var(--ll-type-meta-tracking);
+  line-height: var(--ll-type-meta-line-height);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.ll-text-field-label {
+  color: var(--ll-fg-dim);
+}
+.ll-text-field-required {
+  color: var(--ll-fg-mute);
+}
+.ll-text-field-box {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+/* color-scheme keeps what the browser draws itself (autofill, scrollbar,
+   resize handle) dark like the page. */
+.ll-text-field-control {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--ll-s-125) var(--ll-s-15);
+  appearance: none;
+  color-scheme: dark;
+  background: var(--ll-bg);
+  color: var(--ll-fg);
+  border: 1px solid var(--ll-fg-mute);
+  border-radius: 0;
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+  text-transform: none;
+}
+/* iOS zooms the page when a focused control's text is under 16 pixels. No type
+   token has that size, so phones borrow the 16 step of the spacing ladder. */
+@media (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-text-field-control {
+    font-size: var(--ll-s-2);
+  }
+}
+.ll-text-field-control::placeholder {
+  color: var(--ll-fg-mute);
+  opacity: 1;
+}
+.ll-text-field-control--multiline {
+  resize: vertical;
+}
+.ll-text-field-control--search {
+  padding-inline-end: var(--ll-s-5);
+}
+/* The clear cross exists in some browsers only and the keyboard cannot reach
+   it; the number arrows are under 24 pixels. The arrow keys still work. */
+.ll-text-field-control::-webkit-search-cancel-button,
+.ll-text-field-control::-webkit-search-decoration,
+.ll-text-field-control::-webkit-inner-spin-button,
+.ll-text-field-control::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.ll-text-field-control[type="number"] {
+  appearance: textfield;
+}
+.ll-text-field-icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--ll-s-15);
+  display: flex;
+  align-items: center;
+  color: var(--ll-fg-mute);
+  pointer-events: none;
+}
+.ll-text-field-control:hover {
+  border-color: var(--ll-fg-dim);
+}
+.ll-text-field-control:focus-visible {
+  border-color: var(--ll-accent);
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-text-field-control[aria-invalid="true"] {
+  border-color: var(--ll-danger);
+}
+.ll-text-field-control:disabled {
+  border-color: var(--ll-border);
+  color: var(--ll-fg-mute);
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.ll-text-field-error,
+.ll-text-field-help {
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+  overflow-wrap: anywhere;
+}
+.ll-text-field-error {
+  color: var(--ll-danger);
+}
+.ll-text-field-help {
+  color: var(--ll-fg-mute);
+}

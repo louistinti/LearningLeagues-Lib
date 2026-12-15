@@ -29,6 +29,102 @@ function ArrowLink({
     </a>;
 }
 
+// ── Badge (badge) ──
+function Badge({ tone = "neutral", variant = "outline", children }) {
+  return <span className={`ll-badge ll-badge--${variant} ll-badge--${tone}`}>{children}</span>;
+}
+
+// ── BarChart (bar-chart) ──
+const BAR_CHART_STEPS = [1, 2, 2.5, 5, 10];
+function barChartFormat(n) {
+  return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+}
+function barChartTicks(values, max) {
+  let top = 1;
+  let parts = 1;
+  if (max !== void 0 && Number.isFinite(max) && max > 0) {
+    top = max;
+    parts = 4;
+  } else {
+    const peak = Math.max(0, ...values.filter(Number.isFinite));
+    if (peak > 0) {
+      const power = 10 ** Math.floor(Math.log10(peak / 4));
+      const step = power * (BAR_CHART_STEPS.find((s) => s * power >= peak / 4) ?? 10);
+      parts = Math.max(1, Math.ceil(peak / step - 1e-9));
+      top = step * parts;
+    }
+  }
+  return Array.from({ length: parts + 1 }, (_, i) => top * i / parts);
+}
+function BarChart({ label, data, max, format = barChartFormat, unit }) {
+  if (data.length === 0)
+    return <p className="ll-bar-chart ll-bar-chart-empty">
+        <span className="ll-bar-chart-read">{label}: </span>
+        No data
+      </p>;
+  const ticks = barChartTicks(
+    data.map((d) => d.value),
+    max
+  );
+  const top = ticks[ticks.length - 1];
+  const percent = (n) => Number.isFinite(n) ? Math.round(Math.min(Math.max(n, 0), top) / top * 1e4) / 100 : 0;
+  return <div className="ll-bar-chart">
+      {
+    /* The list is the chart for screen readers, the drawing is for the eye. */
+  }
+      <ul className="ll-bar-chart-read" role="list" aria-label={label}>
+        {data.map((d, i) => <li key={i}>{`${d.label}: ${format(d.value)}${unit ? ` ${unit}` : ""}`}</li>)}
+      </ul>
+      <div className="ll-bar-chart-drawing" aria-hidden="true">
+        {unit && <span className="ll-bar-chart-unit">{unit}</span>}
+        <div className="ll-bar-chart-axis">
+          {[...ticks].reverse().map((t) => <span key={t} className="ll-bar-chart-tick">
+              {format(t)}
+            </span>)}
+        </div>
+        <div className="ll-bar-chart-plot">
+          <svg className="ll-bar-chart-grid" focusable="false">
+            {ticks.map((t, i) => <line
+    key={t}
+    className={i === 0 ? "ll-bar-chart-base" : "ll-bar-chart-line"}
+    x1="0"
+    x2="100%"
+    y1={`${100 - percent(t)}%`}
+    y2={`${100 - percent(t)}%`}
+  />)}
+          </svg>
+          {data.map((d, i) => {
+    const height = percent(d.value);
+    return <div key={i} className="ll-bar-chart-column">
+                <svg className="ll-bar-chart-bar" focusable="false">
+                  <rect
+      className="ll-bar-chart-fill"
+      y={`${100 - height}%`}
+      width="100%"
+      height={`${height}%`}
+    />
+                  <text
+      className="ll-bar-chart-value"
+      x="50%"
+      y={`${100 - height}%`}
+      dy="-6"
+      textAnchor="middle"
+    >
+                    {format(d.value)}
+                  </text>
+                </svg>
+              </div>;
+  })}
+        </div>
+        <div className="ll-bar-chart-labels">
+          {data.map((d, i) => <span key={i} className="ll-bar-chart-label">
+              {d.label}
+            </span>)}
+        </div>
+      </div>
+    </div>;
+}
+
 // ── Breadcrumb (breadcrumb) ──
 function Breadcrumb({ items, label = "Breadcrumb" }) {
   return <nav className="ll-breadcrumb" aria-label={label}>
@@ -84,6 +180,202 @@ function Callout({ type, title, children }) {
       {title ? <h3 className="ll-callout-title">{title}</h3> : null}
       <div className="ll-callout-body">{children}</div>
     </article>;
+}
+
+// ── Checkbox (checkbox) ──
+function Checkbox({
+  label,
+  checked,
+  defaultChecked,
+  onChange,
+  help,
+  disabled = false,
+  name,
+  value,
+  id,
+  variant = "plain"
+}) {
+  const autoId = React.useId();
+  const controlId = id ?? autoId;
+  const labelId = `${controlId}-label`;
+  const helpId = `${controlId}-help`;
+  return <label className={`ll-checkbox ll-checkbox--${variant}`}>
+      <input
+    className="ll-checkbox-control"
+    type="checkbox"
+    id={controlId}
+    name={name}
+    value={value}
+    checked={checked}
+    defaultChecked={defaultChecked}
+    disabled={disabled}
+    aria-labelledby={help ? labelId : void 0}
+    aria-describedby={help ? helpId : void 0}
+    onChange={(e) => onChange?.(e.target.checked)}
+  />
+      <span className="ll-checkbox-text">
+        <span className="ll-checkbox-label" id={labelId}>
+          {label}
+        </span>
+        {help && <span className="ll-checkbox-help" id={helpId}>
+            {help}
+          </span>}
+      </span>
+    </label>;
+}
+
+// ── ChoiceGroup (choice-group) ──
+function ChoiceGroup({
+  label,
+  hideLabel = false,
+  options,
+  value,
+  defaultValue,
+  onChange,
+  markers = false,
+  name,
+  layout = "rows",
+  error
+}) {
+  const autoId = React.useId();
+  const legendId = `${autoId}-legend`;
+  const errorId = `${autoId}-error`;
+  return <fieldset
+    className={`ll-choice-group ll-choice-group--${layout}`}
+    role="radiogroup"
+    aria-labelledby={legendId}
+    aria-invalid={error ? true : void 0}
+    aria-describedby={error ? errorId : void 0}
+  >
+      <legend
+    className={`ll-choice-group-legend${hideLabel ? " ll-choice-group-legend--hidden" : ""}`}
+    id={legendId}
+  >
+        {label}
+      </legend>
+      <div className="ll-choice-group-options">
+        {options.map((option, i) => {
+    const labelId = `${autoId}-${i}-label`;
+    const descriptionId = `${autoId}-${i}-description`;
+    return <label
+      className={`ll-choice-group-option${option.disabled ? " ll-choice-group-option--disabled" : ""}`}
+      key={option.value}
+    >
+              <input
+      className="ll-choice-group-control"
+      type="radio"
+      name={name ?? autoId}
+      value={option.value}
+      checked={value === void 0 ? void 0 : option.value === value}
+      defaultChecked={value === void 0 ? option.value === defaultValue : void 0}
+      disabled={option.disabled}
+      aria-labelledby={option.description ? labelId : void 0}
+      aria-describedby={option.description ? descriptionId : void 0}
+      onChange={() => onChange?.(option.value)}
+    />
+              {markers && <span className="ll-choice-group-marker" aria-hidden="true">
+                  {String.fromCharCode(65 + i)}
+                </span>}
+              <span className="ll-choice-group-text">
+                <span className="ll-choice-group-label" id={labelId}>
+                  {option.label}
+                </span>
+                {option.description && <span className="ll-choice-group-description" id={descriptionId}>
+                    {option.description}
+                  </span>}
+              </span>
+            </label>;
+  })}
+      </div>
+      {error && <span className="ll-choice-group-error" id={errorId}>
+          <span className="ll-choice-group-error-word">Error:</span> {error}
+        </span>}
+    </fieldset>;
+}
+
+// ── DataTable (data-table) ──
+function dataTableCellClass(column) {
+  return [
+    "ll-data-table-cell",
+    column.align === "end" && "ll-data-table-cell--end",
+    column.mono && "ll-data-table-cell--mono"
+  ].filter(Boolean).join(" ");
+}
+function DataTable({ caption, hideCaption = false, columns, rows, note }) {
+  const scrollRef = React.useRef(null);
+  const [scrolls, setScrolls] = React.useState(false);
+  React.useEffect(() => {
+    const box = scrollRef.current;
+    if (!box) return;
+    const measure = () => setScrolls(box.scrollWidth > box.clientWidth);
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    if (box.firstElementChild) observer.observe(box.firstElementChild);
+    return () => observer.disconnect();
+  }, []);
+  const markKey = (columns.find((c) => c.rowHeader) ?? columns[0])?.key;
+  const hasNote = note !== void 0 && note !== null && note !== false && note !== "";
+  return <div className="ll-data-table">
+      {(!hideCaption || hasNote) && <div className="ll-data-table-head">
+          {
+    /* The real caption is in the table; this copy is for the eye. */
+  }
+          {!hideCaption && <span aria-hidden="true">{caption}</span>}
+          {hasNote && <span className="ll-data-table-note">{note}</span>}
+        </div>}
+      <div
+    ref={scrollRef}
+    className="ll-data-table-scroll"
+    role={scrolls ? "region" : void 0}
+    aria-label={scrolls ? caption : void 0}
+    tabIndex={scrolls ? 0 : void 0}
+  >
+        <table className="ll-data-table-table">
+          <caption className="ll-data-table-caption">{caption}</caption>
+          <thead>
+            <tr>
+              {columns.map((c) => <th key={c.key} scope="col" className={`${dataTableCellClass(c)} ll-data-table-th`}>
+                  {c.label}
+                </th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => <tr
+    key={row.id}
+    className={`ll-data-table-row${row.highlight ? " ll-data-table-row--you" : ""}`}
+  >
+                {columns.map((c) => {
+    const content = <>
+                      {row.cells[c.key]}
+                      {row.highlight && c.key === markKey && <span className="ll-data-table-you"> · You</span>}
+                    </>;
+    return c.rowHeader ? <th
+      key={c.key}
+      scope="row"
+      className={`${dataTableCellClass(c)} ll-data-table-name`}
+    >
+                      {content}
+                    </th> : <td key={c.key} className={dataTableCellClass(c)}>
+                      {content}
+                    </td>;
+  })}
+              </tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>;
+}
+
+// ── DescriptionList (description-list) ──
+function DescriptionList({ items, variant = "spec" }) {
+  return <dl className={`ll-description-list ll-description-list--${variant}`}>
+      {items.map((item, i) => <div key={i} className="ll-description-list-row">
+          <dt className="ll-description-list-term">{item.term}</dt>
+          <dd className="ll-description-list-text">{item.description}</dd>
+        </div>)}
+    </dl>;
 }
 
 // ── Eyebrow (eyebrow) ──
@@ -162,6 +454,17 @@ function IconButton({ icon, label, href, type = "button", onClick }) {
     </button>;
 }
 
+// ── Kbd (kbd) ──
+function Kbd({ keys }) {
+  if (keys.length === 0) return null;
+  return <kbd className="ll-kbd">
+      {keys.map((key, i) => <React.Fragment key={i}>
+          {i > 0 && <span className="ll-kbd-plus"> + </span>}
+          <kbd className="ll-kbd-key">{key}</kbd>
+        </React.Fragment>)}
+    </kbd>;
+}
+
 // ── LetterNav (letter-nav) ──
 function LetterNav({ items, label = "Jump to a letter" }) {
   return <nav className="ll-letter-nav" aria-label={label}>
@@ -177,6 +480,126 @@ function LetterNav({ items, label = "Jump to a letter" }) {
           </li>)}
       </ul>
     </nav>;
+}
+
+// ── LineChart (line-chart) ──
+const LINE_CHART_STEPS = [1, 2, 2.5, 5, 10];
+const LINE_CHART_MAX_MARKS = 24;
+const LINE_CHART_AXIS_CHARACTERS = 28;
+function lineChartFormat(n) {
+  return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+}
+function lineChartTicks(values, min, max) {
+  const lowest = Math.min(...values);
+  let low = min ?? lowest;
+  let high = max ?? Math.max(...values);
+  if (high <= low) {
+    const room = Math.abs(low) / 10 || 1;
+    if (min === void 0 && lowest !== 0) low -= room;
+    if (max === void 0 || high <= low) high = low + room * 2;
+  }
+  const raw = (high - low) / 3;
+  const power = 10 ** Math.floor(Math.log10(raw));
+  const step = power * (LINE_CHART_STEPS.find((s) => s * power >= raw) ?? 10);
+  if (min === void 0) low = Math.floor(low / step + 1e-9) * step;
+  if (max === void 0) high = Math.ceil(high / step - 1e-9) * step;
+  const parts = min === void 0 && max === void 0 ? Math.max(1, Math.round((high - low) / step)) : 2;
+  return Array.from({ length: parts + 1 }, (_, i) => low + (high - low) * i / parts);
+}
+function LineChart({ label, data, min, max, format = lineChartFormat }) {
+  const points = data.filter((d) => Number.isFinite(d.value));
+  if (points.length === 0)
+    return <p className="ll-line-chart ll-line-chart-empty">
+        <span className="ll-line-chart-read">{label}: </span>
+        No data
+      </p>;
+  const ticks = lineChartTicks(
+    points.map((p) => p.value),
+    min,
+    max
+  );
+  const low = ticks[0];
+  const high = ticks[ticks.length - 1];
+  const last = points.length - 1;
+  const round = (n) => Math.round(n * 100) / 100;
+  const x = (i) => last === 0 ? 50 : round(i / last * 100);
+  const y = (n) => round(100 - (Math.min(Math.max(n, low), high) - low) / (high - low) * 100);
+  const middle = Math.floor(last / 2);
+  const axis = last === 0 ? [0] : last === 1 ? [0, 1] : [0, middle, last];
+  if (axis.length === 3 && axis.reduce((n, i) => n + points[i].label.length, 0) > LINE_CHART_AXIS_CHARACTERS)
+    axis.splice(1, 1);
+  const anchor = (i) => last === 0 || i !== 0 && i !== last ? "middle" : i === 0 ? "start" : "end";
+  const lastText = format(points[last].value);
+  return <div className="ll-line-chart">
+      {
+    /* The list is the chart for screen readers, the drawing is for the eye. */
+  }
+      <ul className="ll-line-chart-read" role="list" aria-label={label}>
+        {points.map((p, i) => <li key={i}>{`${p.label}: ${format(p.value)}`}</li>)}
+      </ul>
+      <div className="ll-line-chart-drawing" aria-hidden="true">
+        <div className="ll-line-chart-axis">
+          {[...ticks].reverse().map((t) => <span key={t} className="ll-line-chart-tick">
+              {format(t)}
+            </span>)}
+        </div>
+        <svg className="ll-line-chart-plot" focusable="false">
+          {ticks.map((t) => <line
+    key={t}
+    className="ll-line-chart-grid"
+    x1="0"
+    x2="100%"
+    y1={`${y(t)}%`}
+    y2={`${y(t)}%`}
+  />)}
+          {last > 0 && <svg
+    className="ll-line-chart-frame"
+    width="100%"
+    height="100%"
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+  >
+              <polyline
+    className="ll-line-chart-line"
+    points={points.map((p, i) => `${x(i)},${y(p.value)}`).join(" ")}
+    fill="none"
+    vectorEffect="non-scaling-stroke"
+  />
+            </svg>}
+          {points.map(
+    (p, i) => (i === last || points.length <= LINE_CHART_MAX_MARKS) && <circle
+      key={i}
+      className={i === last ? "ll-line-chart-end" : "ll-line-chart-mark"}
+      cx={`${x(i)}%`}
+      cy={`${y(p.value)}%`}
+      r={i === last ? 3.5 : 2.5}
+    />
+  )}
+        </svg>
+        {
+    /* The text in normal flow reserves the width of the drawn one. */
+  }
+        <div className="ll-line-chart-last">
+          <span className="ll-line-chart-room">{lastText}</span>
+          <svg className="ll-line-chart-last-drawing" focusable="false">
+            <text className="ll-line-chart-value" y={`${y(points[last].value)}%`} dy="0.35em">
+              {lastText}
+            </text>
+          </svg>
+        </div>
+        <svg className="ll-line-chart-labels" focusable="false">
+          {axis.map((i) => <text
+    key={i}
+    className="ll-line-chart-label"
+    x={`${x(i)}%`}
+    y="1em"
+    textAnchor={anchor(i)}
+  >
+              {points[i].label}
+            </text>)}
+        </svg>
+      </div>
+    </div>;
 }
 
 // ── Menu (menu) ──
@@ -366,6 +789,44 @@ function ProgressBar({ value, max, valueText, label, labelledBy }) {
     </div>;
 }
 
+// ── RankedList (ranked-list) ──
+function rankedListPercent(value, max) {
+  if (!(max > 0) || !Number.isFinite(value)) return 0;
+  return Math.min(Math.max(value, 0), max) * 100 / max;
+}
+function RankedList({ label, items, max, highlightFirst = true }) {
+  const hasIcons = items.some((item) => Boolean(item.icon));
+  return <div className="ll-ranked-list">
+      <ol
+    className={`ll-ranked-list-rows${hasIcons ? " ll-ranked-list-rows--icons" : ""}`}
+    role="list"
+    aria-label={label}
+  >
+        {items.map((item, i) => {
+    const first = highlightFirst && i === 0;
+    return <li
+      key={item.id}
+      className={`ll-ranked-list-item${first ? " ll-ranked-list-item--first" : ""}`}
+    >
+              <span className="ll-ranked-list-position">{String(i + 1).padStart(2, "0")}</span>{" "}
+              {hasIcons && <span className="ll-ranked-list-icon" aria-hidden="true">
+                  {item.icon}
+                </span>}
+              <span className="ll-ranked-list-label">{item.label}</span>{" "}
+              <svg className="ll-ranked-list-bar" aria-hidden="true" focusable="false">
+                <rect
+      className="ll-ranked-list-fill"
+      width={`${rankedListPercent(item.value, max)}%`}
+      height="100%"
+    />
+              </svg>
+              <span className="ll-ranked-list-value">{item.valueText}</span>
+            </li>;
+  })}
+      </ol>
+    </div>;
+}
+
 // ── SectionHead (section-head) ──
 function SectionHead({ num, title, lede, id }) {
   return <div className="ll-section-head">
@@ -381,11 +842,149 @@ function SectionHead({ num, title, lede, id }) {
     </div>;
 }
 
+// ── SelectField (select-field) ──
+function SelectField({
+  label,
+  options,
+  value,
+  defaultValue,
+  onChange,
+  placeholder,
+  help,
+  error,
+  required = false,
+  disabled = false,
+  name,
+  id
+}) {
+  const autoId = React.useId();
+  const controlId = id ?? autoId;
+  const errorId = `${controlId}-error`;
+  const helpId = `${controlId}-help`;
+  const describedBy = [error ? errorId : null, help ? helpId : null].filter(Boolean).join(" ");
+  const hasPlaceholder = placeholder !== void 0;
+  return <div className="ll-select-field">
+      <label className="ll-select-field-label" htmlFor={controlId}>
+        {label}
+        {required && <span className="ll-select-field-required"> (required)</span>}
+      </label>
+      <span className="ll-select-field-box">
+        {
+    /* Without the "" start value the browser skips the disabled
+       placeholder and silently picks the first real option. */
+  }
+        <select
+    className="ll-select-field-control"
+    id={controlId}
+    name={name}
+    value={value}
+    defaultValue={value === void 0 && hasPlaceholder ? defaultValue ?? "" : defaultValue}
+    required={required}
+    disabled={disabled}
+    aria-invalid={error ? true : void 0}
+    aria-describedby={describedBy || void 0}
+    onChange={(e) => onChange?.(e.target.value)}
+  >
+          {hasPlaceholder && <option className="ll-select-field-placeholder" value="" disabled>
+              {placeholder}
+            </option>}
+          {options.map((option) => <option
+    className="ll-select-field-option"
+    key={option.value}
+    value={option.value}
+    disabled={option.disabled}
+  >
+              {option.label}
+            </option>)}
+        </select>
+        <span className="ll-select-field-icon">
+          <Icon name="chevron-down" />
+        </span>
+      </span>
+      {error && <span className="ll-select-field-error" id={errorId}>
+          <span className="ll-select-field-error-word">Error:</span> {error}
+        </span>}
+      {help && <span className="ll-select-field-help" id={helpId}>
+          {help}
+        </span>}
+    </div>;
+}
+
 // ── Sigil (sigil) ──
 function Sigil({ children }) {
   return <div className="ll-sigil" aria-hidden="true">
       <div className="ll-sigil-art">{children}</div>
     </div>;
+}
+
+// ── Stat (stat) ──
+function Stat({ label, value, unit, note, trend, size = "md" }) {
+  const hasNote = note !== void 0 && note !== null && note !== false && note !== "";
+  return <div className={`ll-stat ll-stat--${size}`}>
+      <div className="ll-stat-label">{label}</div>
+      <div className="ll-stat-value">
+        <span className="ll-stat-number">{value}</span>
+        {unit && <>
+            {" "}
+            <span className="ll-stat-unit">{unit}</span>
+          </>}
+      </div>
+      {(hasNote || trend) && <div className={`ll-stat-note${trend ? ` ll-stat-note--${trend}` : ""}`}>
+          {trend && <>
+              <svg
+    className="ll-stat-mark"
+    viewBox="0 0 8 8"
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
+                <path d={trend === "up" ? "M4 1l4 6H0z" : "M4 7L0 1h8z"} />
+              </svg>
+              <span className="ll-stat-trend">{trend} </span>
+            </>}
+          {hasNote && <span className="ll-stat-note-text">{note}</span>}
+        </div>}
+    </div>;
+}
+
+// ── Switch (switch) ──
+function Switch({
+  label,
+  checked,
+  defaultChecked,
+  onChange,
+  help,
+  disabled = false,
+  name,
+  id
+}) {
+  const autoId = React.useId();
+  const controlId = id ?? autoId;
+  const labelId = `${controlId}-label`;
+  const helpId = `${controlId}-help`;
+  return <label className="ll-switch">
+      <input
+    className="ll-switch-control"
+    type="checkbox"
+    role="switch"
+    id={controlId}
+    name={name}
+    checked={checked}
+    defaultChecked={defaultChecked}
+    disabled={disabled}
+    aria-labelledby={help ? labelId : void 0}
+    aria-describedby={help ? helpId : void 0}
+    onChange={(e) => onChange?.(e.target.checked)}
+  />
+      <span className="ll-switch-text">
+        <span className="ll-switch-label" id={labelId}>
+          {label}
+        </span>
+        {help && <span className="ll-switch-help" id={helpId}>
+            {help}
+          </span>}
+      </span>
+    </label>;
 }
 
 // ── Tabs (tabs) ──
@@ -459,6 +1058,110 @@ function Tabs({ items, label, value, defaultValue, onChange }) {
     </div>;
 }
 
+// ── TextField (text-field) ──
+function TextField({
+  label,
+  value,
+  defaultValue,
+  onChange,
+  type = "text",
+  placeholder,
+  help,
+  error,
+  required = false,
+  disabled = false,
+  name,
+  id,
+  autoComplete,
+  multiline = false,
+  rows = 4
+}) {
+  const autoId = React.useId();
+  const controlId = id ?? autoId;
+  const errorId = `${controlId}-error`;
+  const helpId = `${controlId}-help`;
+  const describedBy = [error ? errorId : null, help ? helpId : null].filter(Boolean).join(" ");
+  const search = type === "search" && !multiline;
+  const control = {
+    id: controlId,
+    name,
+    value,
+    defaultValue,
+    placeholder,
+    required,
+    disabled,
+    autoComplete,
+    "aria-invalid": error ? true : void 0,
+    "aria-describedby": describedBy || void 0,
+    onChange: (e) => onChange?.(e.target.value)
+  };
+  return <div className="ll-text-field">
+      <label className="ll-text-field-label" htmlFor={controlId}>
+        {label}
+        {required && <span className="ll-text-field-required"> (required)</span>}
+      </label>
+      {multiline ? <textarea
+    className="ll-text-field-control ll-text-field-control--multiline"
+    rows={rows}
+    {...control}
+  /> : <span className="ll-text-field-box">
+          <input
+    className={`ll-text-field-control${search ? " ll-text-field-control--search" : ""}`}
+    type={type}
+    {...control}
+  />
+          {search && <span className="ll-text-field-icon">
+              <Icon name="search" />
+            </span>}
+        </span>}
+      {error && <span className="ll-text-field-error" id={errorId}>
+          <span className="ll-text-field-error-word">Error:</span> {error}
+        </span>}
+      {help && <span className="ll-text-field-help" id={helpId}>
+          {help}
+        </span>}
+    </div>;
+}
+
+// ── TierBadge (tier-badge) ──
+const TIER_BADGE_NAMES = {
+  iron: "Iron",
+  bronze: "Bronze",
+  silver: "Silver",
+  gold: "Gold",
+  platinum: "Platinum",
+  emerald: "Emerald",
+  diamond: "Diamond",
+  master: "Master",
+  grandmaster: "Grandmaster",
+  challenger: "Challenger"
+};
+const TIER_BADGE_NO_DIVISION = ["master", "grandmaster", "challenger"];
+function TierBadge({ tier, division, lp, size = "sm" }) {
+  const rank = division && !TIER_BADGE_NO_DIVISION.includes(tier) ? ` ${division}` : "";
+  return <span className={`ll-tier-badge ll-tier-badge--${size}`}>
+      <svg
+    className={`ll-tier-badge-crest ll-tier-badge-crest--${tier}`}
+    viewBox="0 0 64 64"
+    fill="none"
+    stroke="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
+        <path d="M32 4l26 14v28L32 60 6 46V18z" />
+        {size === "lg" && <path d="M32 14l18 10v16L32 50 14 40V24z" />}
+        <path d="M32 20l10 12-10 12-10-12z" fill="currentColor" stroke="none" />
+      </svg>
+      <span className="ll-tier-badge-text">
+        <span className="ll-tier-badge-name">
+          {TIER_BADGE_NAMES[tier]}
+          {rank}
+        </span>
+        {lp !== void 0 && <span className="ll-tier-badge-lp"> {lp} LP</span>}
+      </span>
+    </span>;
+}
+
 // ── Toc (toc) ──
 const TOC_GAP = 16;
 const TOC_LEAD = 40;
@@ -524,5 +1227,5 @@ function Toc({ items, label = "Contents", activeId, offset }) {
     </nav>;
 }
 
-window.LL = Object.assign(window.LL || {}, { ArrowLink, Breadcrumb, Button, Callout, Eyebrow, Icon, IconButton, LetterNav, Menu, MetaStrip, ProgressBar, SectionHead, Sigil, Tabs, Toc });
+window.LL = Object.assign(window.LL || {}, { ArrowLink, Badge, BarChart, Breadcrumb, Button, Callout, Checkbox, ChoiceGroup, DataTable, DescriptionList, Eyebrow, Icon, IconButton, Kbd, LetterNav, LineChart, Menu, MetaStrip, ProgressBar, RankedList, SectionHead, SelectField, Sigil, Stat, Switch, Tabs, TextField, TierBadge, Toc });
 })();

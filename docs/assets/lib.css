@@ -221,6 +221,185 @@
   white-space: nowrap;
 }
 
+/* Badge: a static mono label in a 1px box. The capitals are CSS, so screen
+   readers get the author's casing. */
+.ll-badge {
+  box-sizing: border-box;
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--ll-s-05) var(--ll-s-125);
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ll-fg-dim);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: uppercase;
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.ll-badge--neutral {
+  border-color: var(--ll-border);
+}
+.ll-badge--accent {
+  color: var(--ll-accent);
+}
+.ll-badge--success {
+  color: var(--ll-success);
+}
+.ll-badge--danger {
+  color: var(--ll-danger);
+}
+.ll-badge--warn {
+  color: var(--ll-warn);
+}
+
+/* Soft keeps a transparent border so both variants have the same size. */
+.ll-badge--soft {
+  border-color: transparent;
+  background: var(--ll-surface-2);
+}
+.ll-badge--soft.ll-badge--accent,
+.ll-badge--soft.ll-badge--warn {
+  background: var(--ll-accent-soft);
+}
+.ll-badge--soft.ll-badge--success {
+  background: var(--ll-success-soft);
+}
+.ll-badge--soft.ll-badge--danger {
+  background: var(--ll-danger-soft);
+}
+
+/* BarChart: the lengths are SVG attributes in percent and there is no viewBox,
+   so the text keeps its size at every width. */
+.ll-bar-chart {
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+}
+.ll-bar-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--ll-s-6) * 4);
+  border: 1px dashed var(--ll-border);
+}
+
+/* Read, not seen. */
+.ll-bar-chart-read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  list-style: none;
+}
+
+.ll-bar-chart-drawing {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--ll-s-1);
+}
+.ll-bar-chart-unit {
+  grid-column: 1 / -1;
+  text-transform: uppercase;
+}
+
+/* Every tick is zero high and centred on its line, so equal gaps are exact. */
+.ll-bar-chart-axis {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: var(--ll-s-3);
+}
+.ll-bar-chart-tick {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 0;
+  white-space: nowrap;
+}
+
+.ll-bar-chart-plot {
+  position: relative;
+  grid-column: 2;
+  display: flex;
+  height: calc(var(--ll-s-6) * 4);
+  margin-top: var(--ll-s-3);
+}
+.ll-bar-chart-grid {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ll-bar-chart-line {
+  stroke: var(--ll-rule);
+  stroke-width: 1px;
+  stroke-dasharray: 3 3;
+}
+.ll-bar-chart-base {
+  stroke: var(--ll-border);
+  stroke-width: 1px;
+}
+
+.ll-bar-chart-column {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+}
+.ll-bar-chart-bar {
+  display: block;
+  width: 60%;
+  max-width: var(--ll-s-4);
+  height: 100%;
+  overflow: visible;
+}
+.ll-bar-chart-fill {
+  fill: var(--ll-accent);
+}
+.ll-bar-chart-value {
+  fill: var(--ll-fg);
+}
+
+.ll-bar-chart-labels {
+  grid-column: 2;
+  display: flex;
+  margin-top: var(--ll-s-1);
+}
+.ll-bar-chart-label {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 1px;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
 /* Breadcrumb: a wrapping row of mono links. The chevron belongs to the item it
    follows, so a wrapped line never starts with a separator. */
 .ll-breadcrumb {
@@ -463,6 +642,588 @@
   color: var(--ll-fg);
 }
 
+/* Checkbox: the native input is the 24 pixel target; its pseudo-elements draw
+   the 16 pixel box and the tick. Both are borders, so they stay visible when
+   the system forces its own colours. */
+.ll-checkbox {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ll-s-1);
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  cursor: pointer;
+}
+.ll-checkbox-control {
+  box-sizing: border-box;
+  position: relative;
+  flex: none;
+  width: var(--ll-s-3);
+  height: var(--ll-s-3);
+  margin: 0;
+  /* The drawn box, not the target around it, sits on the left edge. */
+  margin-inline-start: calc(-1 * var(--ll-s-05));
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: inherit;
+}
+.ll-checkbox-control::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  inset: var(--ll-s-05);
+  background: var(--ll-bg);
+  border: 1px solid var(--ll-fg-mute);
+}
+.ll-checkbox-control:checked::before {
+  background: var(--ll-accent);
+  border-color: var(--ll-accent);
+}
+.ll-checkbox-control:checked::after {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: 6px;
+  left: 9px;
+  width: 6px;
+  height: 10px;
+  border: solid var(--ll-bg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.ll-checkbox:hover .ll-checkbox-control:enabled::before {
+  border-color: var(--ll-accent);
+}
+.ll-checkbox-control:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-checkbox-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-checkbox-label {
+  color: var(--ll-fg-dim);
+  font-family: var(--ll-type-body-family);
+  font-size: var(--ll-type-body-size);
+  font-weight: var(--ll-type-body-weight);
+  font-style: var(--ll-type-body-style);
+  letter-spacing: var(--ll-type-body-tracking);
+  line-height: var(--ll-type-body-line-height);
+}
+.ll-checkbox-help {
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+}
+
+/* Row: a line of a checklist. Each row has its own frame; stacked rows, bare
+   or in list items, overlap by one line so the frames read as one. */
+.ll-checkbox--row {
+  gap: var(--ll-s-15);
+  width: auto;
+  padding: var(--ll-s-2) var(--ll-s-3);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+}
+.ll-checkbox--row + .ll-checkbox--row,
+li + li > .ll-checkbox--row {
+  margin-top: -1px;
+}
+.ll-checkbox--row:hover {
+  background: var(--ll-surface-2);
+}
+.ll-checkbox--row .ll-checkbox-control:checked ~ .ll-checkbox-text .ll-checkbox-label {
+  color: var(--ll-fg-mute);
+  text-decoration-line: line-through;
+}
+
+.ll-checkbox:has(.ll-checkbox-control:disabled) {
+  cursor: not-allowed;
+}
+.ll-checkbox--row:has(.ll-checkbox-control:disabled) {
+  background: var(--ll-surface);
+}
+.ll-checkbox-control:disabled::before {
+  border-color: var(--ll-border);
+}
+.ll-checkbox-control:disabled:checked::before {
+  background: var(--ll-fg-mute);
+  border-color: var(--ll-fg-mute);
+}
+.ll-checkbox-control:disabled ~ .ll-checkbox-text .ll-checkbox-label {
+  color: var(--ll-fg-mute);
+}
+
+/* ChoiceGroup: one answer among several. The native radio is stretched over
+   its option, so the whole option is the target and carries the focus ring.
+   It draws the accent frame, the 2px bar and the diamond; all three are
+   borders, so they stay visible when the system forces its own colours. */
+.ll-choice-group {
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ll-choice-group-legend,
+.ll-choice-group-marker,
+.ll-choice-group-error-word {
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  letter-spacing: var(--ll-type-meta-tracking);
+  line-height: var(--ll-type-meta-line-height);
+  text-transform: uppercase;
+}
+.ll-choice-group-legend {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0 var(--ll-s-15);
+  color: var(--ll-fg-dim);
+  overflow-wrap: anywhere;
+}
+.ll-choice-group-legend--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ll-choice-group-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ll-s-15);
+}
+.ll-choice-group-option {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--ll-s-15);
+  min-width: 0;
+  padding: var(--ll-s-2) var(--ll-s-3);
+  /* Room for the diamond, which the stretched radio draws. */
+  padding-inline-start: calc(var(--ll-s-3) + var(--ll-s-2) + var(--ll-s-2));
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  cursor: pointer;
+}
+.ll-choice-group-control {
+  box-sizing: border-box;
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  cursor: inherit;
+}
+.ll-choice-group-control::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(var(--ll-s-2) + 6px);
+  inset-inline-start: calc(var(--ll-s-3) + 2px);
+  width: 12px;
+  height: 12px;
+  background: var(--ll-bg);
+  border: 1px solid var(--ll-fg-mute);
+  transform: rotate(45deg);
+}
+.ll-choice-group-marker {
+  flex: none;
+  min-width: var(--ll-s-2);
+  color: var(--ll-accent);
+}
+.ll-choice-group-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--ll-s-05);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-choice-group-label {
+  color: var(--ll-fg-dim);
+  font-family: var(--ll-type-body-family);
+  font-size: var(--ll-type-body-size);
+  font-weight: var(--ll-type-body-weight);
+  font-style: var(--ll-type-body-style);
+  letter-spacing: var(--ll-type-body-tracking);
+  line-height: var(--ll-type-body-line-height);
+}
+.ll-choice-group-description,
+.ll-choice-group-error {
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+}
+.ll-choice-group-description {
+  color: var(--ll-fg-mute);
+}
+.ll-choice-group-error {
+  display: block;
+  padding-top: var(--ll-s-15);
+  color: var(--ll-danger);
+  overflow-wrap: anywhere;
+}
+
+/* Cards: the marker over a dashed rule, then a display label. The diamond
+   moves to the top corner. */
+.ll-choice-group--cards .ll-choice-group-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ll-s-2);
+}
+@media (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-choice-group--cards .ll-choice-group-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ll-choice-group--cards .ll-choice-group-option {
+  flex-direction: column;
+  align-items: stretch;
+  padding: var(--ll-s-3);
+}
+.ll-choice-group--cards .ll-choice-group-control::before {
+  top: calc(var(--ll-s-3) + 7px);
+  inset-inline: auto calc(var(--ll-s-3) + 2px);
+}
+.ll-choice-group--cards .ll-choice-group-control:has(+ .ll-choice-group-marker)::before {
+  top: calc(var(--ll-s-3) + 2px);
+}
+.ll-choice-group--cards .ll-choice-group-marker {
+  padding-bottom: var(--ll-s-15);
+  border-bottom: 1px dashed var(--ll-rule);
+}
+/* Without a marker the label shares its first line with the diamond. */
+.ll-choice-group--cards .ll-choice-group-control + .ll-choice-group-text {
+  padding-inline-end: var(--ll-s-4);
+}
+.ll-choice-group--cards .ll-choice-group-label {
+  color: var(--ll-fg);
+  font-family: var(--ll-type-h3-family);
+  font-size: var(--ll-type-h3-size);
+  font-weight: var(--ll-type-h3-weight);
+  font-style: var(--ll-type-h3-style);
+  letter-spacing: var(--ll-type-h3-tracking);
+  line-height: var(--ll-type-h3-line-height);
+}
+
+/* Hovered: raised surface and a brighter frame, no accent. */
+.ll-choice-group-option:hover {
+  background: var(--ll-surface-2);
+  border-color: var(--ll-fg-mute);
+}
+.ll-choice-group-option:hover .ll-choice-group-label {
+  color: var(--ll-fg);
+}
+
+/* Picked: accent frame, 2px bar, filled diamond. */
+.ll-choice-group-control:checked {
+  border-color: var(--ll-accent);
+}
+.ll-choice-group-control:checked::after {
+  content: "";
+  position: absolute;
+  inset-block: -1px;
+  inset-inline-start: -1px;
+  border-inline-start: 2px solid var(--ll-accent);
+}
+.ll-choice-group-control:checked::before {
+  border: 6px solid var(--ll-accent);
+}
+.ll-choice-group-control:checked ~ .ll-choice-group-text .ll-choice-group-label {
+  color: var(--ll-fg);
+}
+
+/* Focused: the ring, around the whole option. */
+.ll-choice-group-control:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+
+.ll-choice-group[aria-invalid="true"] .ll-choice-group-control:enabled:not(:checked)::before {
+  border-color: var(--ll-danger);
+}
+
+.ll-choice-group-option--disabled,
+.ll-choice-group-option--disabled:hover {
+  background: var(--ll-surface);
+  border-color: var(--ll-border);
+  cursor: not-allowed;
+}
+.ll-choice-group-control:disabled::before {
+  border-color: var(--ll-border);
+}
+.ll-choice-group-control:disabled:checked,
+.ll-choice-group-control:disabled:checked::before,
+.ll-choice-group-control:disabled:checked::after {
+  border-color: var(--ll-fg-mute);
+}
+.ll-choice-group .ll-choice-group-option--disabled .ll-choice-group-marker,
+.ll-choice-group .ll-choice-group-option--disabled .ll-choice-group-label {
+  color: var(--ll-fg-mute);
+}
+
+/* DataTable: a framed table with dashed rows. The frame stays put and the
+   table scrolls sideways inside it when it does not fit. */
+.ll-data-table {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  border: 1px solid var(--ll-border);
+  background: var(--ll-surface);
+}
+
+.ll-data-table-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--ll-s-05) var(--ll-s-2);
+  padding: var(--ll-s-2) var(--ll-s-3);
+  border-bottom: 1px dashed var(--ll-rule);
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+/* Alone in its line, the note keeps its side. */
+.ll-data-table-note:only-child {
+  margin-inline-start: auto;
+}
+
+.ll-data-table-scroll {
+  position: relative;
+  overflow-x: auto;
+}
+.ll-data-table-scroll:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: -2px;
+}
+
+.ll-data-table-table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+.ll-data-table-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Text columns keep a readable width, so a table of sentences scrolls instead
+   of collapsing into one word per line. */
+.ll-data-table-cell {
+  box-sizing: border-box;
+  min-width: calc(var(--ll-s-8) * 2);
+  padding: var(--ll-s-15) var(--ll-s-2);
+  border: 0;
+  border-bottom: 1px dashed var(--ll-rule);
+  background: transparent;
+  color: var(--ll-fg-dim);
+  text-align: start;
+  vertical-align: baseline;
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  line-height: var(--ll-type-body-sm-line-height);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+}
+.ll-data-table-cell:first-child {
+  padding-inline-start: var(--ll-s-3);
+}
+.ll-data-table-cell:last-child {
+  padding-inline-end: var(--ll-s-3);
+}
+.ll-data-table-row:last-child > .ll-data-table-cell {
+  border-bottom: 0;
+}
+.ll-data-table-cell--end {
+  text-align: end;
+}
+
+.ll-data-table-name {
+  color: var(--ll-fg);
+  font-family: var(--ll-type-h3-family);
+  font-size: var(--ll-type-h3-size);
+  font-weight: var(--ll-type-h3-weight);
+  font-style: var(--ll-type-h3-style);
+  line-height: var(--ll-type-h3-line-height);
+  letter-spacing: var(--ll-type-h3-tracking);
+}
+.ll-data-table-cell--mono,
+.ll-data-table-th,
+.ll-data-table-you {
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+}
+.ll-data-table-cell--mono {
+  min-width: 0;
+  white-space: nowrap;
+}
+.ll-data-table-th {
+  color: var(--ll-fg-mute);
+  text-transform: uppercase;
+}
+
+.ll-data-table-row--you {
+  background: var(--ll-accent-soft);
+}
+.ll-data-table-row--you > .ll-data-table-cell {
+  color: var(--ll-fg);
+}
+.ll-data-table-row--you > .ll-data-table-name,
+.ll-data-table-you {
+  color: var(--ll-accent);
+}
+.ll-data-table-you {
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Phones: tighter cells. */
+@media (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-data-table-head {
+    padding-inline: var(--ll-s-2);
+  }
+  .ll-data-table-cell {
+    padding-inline: var(--ll-s-1);
+  }
+  .ll-data-table-cell:first-child {
+    padding-inline-start: var(--ll-s-2);
+  }
+  .ll-data-table-cell:last-child {
+    padding-inline-end: var(--ll-s-2);
+  }
+}
+
+/* DescriptionList: one term and its text per row. The term column is a
+   multiple of a spacing step: 96 pixels for spec, 200 for glossary. The text
+   drops under the term when the container leaves it too little room. */
+.ll-description-list {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.ll-description-list-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  border-bottom: 1px dashed var(--ll-rule);
+}
+.ll-description-list-row:last-child {
+  border-bottom: 0;
+}
+.ll-description-list--spec > .ll-description-list-row {
+  gap: var(--ll-s-05) var(--ll-s-2);
+  padding: var(--ll-s-15) 0;
+}
+.ll-description-list--glossary > .ll-description-list-row {
+  gap: var(--ll-s-05) var(--ll-s-3);
+  padding: var(--ll-s-2) 0;
+}
+
+.ll-description-list-term,
+.ll-description-list-text {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.ll-description-list--spec .ll-description-list-term {
+  flex: 0 0 calc(var(--ll-s-6) * 2);
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: uppercase;
+}
+.ll-description-list--glossary .ll-description-list-term {
+  flex: 0 1 calc(var(--ll-s-5) * 5);
+  color: var(--ll-fg);
+  font-family: var(--ll-type-h3-family);
+  font-size: var(--ll-type-h3-size);
+  font-weight: var(--ll-type-h3-weight);
+  font-style: var(--ll-type-h3-style);
+  line-height: var(--ll-type-h3-line-height);
+  letter-spacing: var(--ll-type-h3-tracking);
+}
+
+.ll-description-list-text {
+  flex: 1 1 calc(var(--ll-s-5) * 4);
+  color: var(--ll-fg-dim);
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  line-height: var(--ll-type-body-sm-line-height);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+}
+.ll-description-list--glossary .ll-description-list-text {
+  flex-basis: calc(var(--ll-s-5) * 6);
+  font-family: var(--ll-type-body-family);
+  font-size: var(--ll-type-body-size);
+  font-weight: var(--ll-type-body-weight);
+  font-style: var(--ll-type-body-style);
+  line-height: var(--ll-type-body-line-height);
+  letter-spacing: var(--ll-type-body-tracking);
+}
+
+@media (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-description-list .ll-description-list-term,
+  .ll-description-list .ll-description-list-text {
+    flex-basis: 100%;
+  }
+}
+
 /* Eyebrow: Eyebrow.rfc.md §3–§4, design node 80:7 (component set `Eyebrow`,
    variants Tone=Dim 80:3 / Tone=Accent 80:5). One recipe: the type/meta
    text style (11px / 400 / 0.06em, RFC §7 Q2, 2026-09-16, and Q7,
@@ -540,6 +1301,38 @@
   outline-offset: 3px;
 }
 
+/* Kbd: one keycap per key, joined by a written plus. */
+.ll-kbd {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: none;
+  white-space: nowrap;
+}
+.ll-kbd-key {
+  box-sizing: border-box;
+  display: inline-block;
+  min-width: var(--ll-s-275);
+  margin: 0;
+  padding: 1px var(--ll-s-05);
+  border: 1px solid var(--ll-border);
+  border-radius: 0;
+  background: var(--ll-surface-2);
+  color: var(--ll-fg-dim);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: center;
+}
+
 /* LetterNav: a wrapping row of square chips. */
 .ll-letter-nav {
   min-width: 0;
@@ -593,6 +1386,124 @@
   color: var(--ll-accent);
   outline: 2px solid var(--ll-accent);
   outline-offset: 3px;
+}
+
+/* LineChart: positions are SVG attributes in percent. Only the line sits in a
+   stretched viewBox, with a stroke that does not scale; the text never does. */
+.ll-line-chart {
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+}
+.ll-line-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--ll-s-8) * 2);
+  border: 1px dashed var(--ll-border);
+}
+
+/* Read, not seen. */
+.ll-line-chart-read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  list-style: none;
+}
+
+.ll-line-chart-drawing {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--ll-s-125);
+  padding-top: var(--ll-s-1);
+}
+
+/* Every tick is zero high and centred on its line, so equal gaps are exact. */
+.ll-line-chart-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ll-line-chart-tick {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 0;
+  white-space: nowrap;
+}
+
+.ll-line-chart-plot {
+  display: block;
+  width: 100%;
+  height: calc(var(--ll-s-8) * 2);
+  overflow: visible;
+}
+.ll-line-chart-frame {
+  overflow: visible;
+}
+.ll-line-chart-grid {
+  stroke: var(--ll-rule);
+  stroke-width: 1px;
+  stroke-dasharray: 3 3;
+}
+.ll-line-chart-line {
+  stroke: var(--ll-accent);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+}
+.ll-line-chart-mark {
+  fill: var(--ll-bg);
+  stroke: var(--ll-accent);
+  stroke-width: 1.25px;
+}
+.ll-line-chart-end {
+  fill: var(--ll-accent);
+}
+
+.ll-line-chart-last {
+  position: relative;
+}
+.ll-line-chart-room {
+  visibility: hidden;
+  white-space: nowrap;
+}
+.ll-line-chart-last-drawing {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ll-line-chart-value {
+  fill: var(--ll-fg);
+}
+
+.ll-line-chart-labels {
+  grid-column: 2;
+  display: block;
+  width: 100%;
+  height: var(--ll-s-2);
+  margin-top: var(--ll-s-1);
+  overflow: visible;
+}
+.ll-line-chart-label {
+  fill: var(--ll-fg-mute);
+  text-transform: uppercase;
 }
 
 /* Menu: a quiet button and the list it opens. */
@@ -809,6 +1720,134 @@
   fill: var(--ll-accent);
 }
 
+/* RankedList: rows share their columns through subgrid, so every bar starts
+   and ends at the same place whatever the labels are. The outer box is measured
+   as a container, so the list also fits a narrow card on a wide screen. */
+.ll-ranked-list {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  container-type: inline-size;
+}
+
+.ll-ranked-list-rows {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto fit-content(40%) minmax(0, 1fr) auto;
+  column-gap: var(--ll-s-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ll-border);
+  background: var(--ll-surface);
+  list-style: none;
+}
+.ll-ranked-list-rows--icons {
+  grid-template-columns: auto auto fit-content(40%) minmax(0, 1fr) auto;
+}
+
+.ll-ranked-list-item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  margin: 0;
+  padding: var(--ll-s-2) var(--ll-s-3);
+  border-bottom: 1px dashed var(--ll-rule);
+}
+.ll-ranked-list-item:last-child {
+  border-bottom: 0;
+}
+
+.ll-ranked-list-position,
+.ll-ranked-list-value {
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+}
+.ll-ranked-list-value {
+  text-align: end;
+  text-transform: uppercase;
+}
+
+.ll-ranked-list-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ll-s-4);
+  height: var(--ll-s-4);
+  color: var(--ll-fg-mute);
+}
+.ll-ranked-list-icon > * {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.ll-ranked-list-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ll-fg-dim);
+  font-family: var(--ll-type-h3-family);
+  font-size: var(--ll-type-h3-size);
+  font-weight: var(--ll-type-h3-weight);
+  font-style: var(--ll-type-h3-style);
+  line-height: var(--ll-type-h3-line-height);
+  letter-spacing: var(--ll-type-h3-tracking);
+}
+
+.ll-ranked-list-bar {
+  display: block;
+  width: 100%;
+  height: var(--ll-s-05);
+  background: var(--ll-border-soft);
+}
+.ll-ranked-list-fill {
+  fill: var(--ll-fg-mute);
+}
+
+.ll-ranked-list-item--first > .ll-ranked-list-label {
+  color: var(--ll-fg);
+}
+.ll-ranked-list-item--first > .ll-ranked-list-position,
+.ll-ranked-list-item--first > .ll-ranked-list-icon,
+.ll-ranked-list-item--first > .ll-ranked-list-value {
+  color: var(--ll-accent);
+}
+.ll-ranked-list-item--first .ll-ranked-list-fill {
+  fill: var(--ll-accent);
+}
+
+/* Narrow: the bar and the value move under the label. */
+@container (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-ranked-list-rows {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--ll-s-15);
+  }
+  .ll-ranked-list-rows--icons {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+  }
+  .ll-ranked-list-item {
+    row-gap: var(--ll-s-05);
+    padding: var(--ll-s-15) var(--ll-s-2);
+  }
+  .ll-ranked-list-label {
+    grid-column: -3 / -1;
+  }
+  .ll-ranked-list-bar {
+    grid-row: 2;
+    grid-column: -3 / -2;
+  }
+  .ll-ranked-list-value {
+    grid-row: 2;
+    grid-column: -2 / -1;
+  }
+}
+
 /* SectionHead: SectionHead.rfc.md §3–§4, design node 109:9 (component set
    `SectionHead`: Viewport=Desktop 106:34, Viewport=Mobile 109:2). A two-
    column grid: the number column s-8 wide (§7 Q6), the columns s-4 apart
@@ -916,6 +1955,125 @@
   }
 }
 
+/* SelectField: a mono label above a native select with a drawn chevron. */
+.ll-select-field {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ll-s-1);
+  min-width: 0;
+}
+.ll-select-field-label,
+.ll-select-field-error-word {
+  margin: 0;
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  letter-spacing: var(--ll-type-meta-tracking);
+  line-height: var(--ll-type-meta-line-height);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.ll-select-field-label {
+  color: var(--ll-fg-dim);
+}
+.ll-select-field-required {
+  color: var(--ll-fg-mute);
+}
+.ll-select-field-box {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+/* color-scheme keeps the option list the browser draws dark like the page. */
+.ll-select-field-control {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding-block: var(--ll-s-125);
+  padding-inline: var(--ll-s-15) var(--ll-s-5);
+  appearance: none;
+  color-scheme: dark;
+  background: var(--ll-bg);
+  color: var(--ll-fg);
+  border: 1px solid var(--ll-fg-mute);
+  border-radius: 0;
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+  text-transform: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+/* iOS zooms the page when a focused control's text is under 16 pixels. No type
+   token has that size, so phones borrow the 16 step of the spacing ladder. */
+@media (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-select-field-control {
+    font-size: var(--ll-s-2);
+  }
+}
+.ll-select-field-option {
+  background: var(--ll-surface);
+  color: var(--ll-fg);
+}
+.ll-select-field-option:disabled,
+.ll-select-field-placeholder {
+  background: var(--ll-surface);
+  color: var(--ll-fg-mute);
+}
+.ll-select-field-icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--ll-s-15);
+  display: flex;
+  align-items: center;
+  color: var(--ll-fg-mute);
+  pointer-events: none;
+}
+/* The placeholder reads as one in the closed control too. */
+.ll-select-field-control:has(.ll-select-field-placeholder:checked) {
+  color: var(--ll-fg-mute);
+}
+.ll-select-field-control:hover {
+  border-color: var(--ll-fg-dim);
+}
+.ll-select-field-control:focus-visible {
+  border-color: var(--ll-accent);
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-select-field-control[aria-invalid="true"] {
+  border-color: var(--ll-danger);
+}
+.ll-select-field-control:disabled {
+  border-color: var(--ll-border);
+  color: var(--ll-fg-mute);
+  opacity: 1;
+  cursor: not-allowed;
+}
+.ll-select-field-error,
+.ll-select-field-help {
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+  overflow-wrap: anywhere;
+}
+.ll-select-field-error {
+  color: var(--ll-danger);
+}
+.ll-select-field-help {
+  color: var(--ll-fg-mute);
+}
+
 /* Sigil: Sigil.rfc.md §3–§4, design node 89:4 (component `Sigil`, page
    `Sigil` 89:3: rings 89:5 / 89:6, art slot 92:7 inside the accent ring).
    The framed decorative square: 1px border, surface fill, colour = the live
@@ -964,6 +2122,202 @@
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Stat: one figure with its label. No frame and no padding: the page builds
+   the card or the row around it. It is positioned to hold the hidden trend
+   word. */
+.ll-stat {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ll-s-1);
+  min-width: 0;
+  margin: 0;
+}
+
+.ll-stat-label,
+.ll-stat-note {
+  margin: 0;
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  overflow-wrap: anywhere;
+}
+.ll-stat-label {
+  color: var(--ll-fg-mute);
+  text-transform: uppercase;
+}
+.ll-stat--lg .ll-stat-label {
+  order: 1;
+}
+
+.ll-stat-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--ll-s-05);
+  margin: 0;
+  color: var(--ll-fg);
+}
+/* type/h1-italic set upright: the italic is kept for the unit. */
+.ll-stat-number {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--ll-type-h1-italic-family);
+  font-size: var(--ll-type-h1-italic-size);
+  font-weight: var(--ll-type-h1-italic-weight);
+  font-style: normal;
+  line-height: var(--ll-type-h1-italic-line-height);
+  letter-spacing: var(--ll-type-h1-italic-tracking);
+}
+.ll-stat--lg .ll-stat-number {
+  font-family: var(--ll-type-display-family);
+  font-size: var(--ll-type-display-size);
+  font-weight: var(--ll-type-display-weight);
+  font-style: var(--ll-type-display-style);
+  line-height: var(--ll-type-display-line-height);
+  letter-spacing: var(--ll-type-display-tracking);
+}
+.ll-stat-unit {
+  color: var(--ll-accent);
+  font-family: var(--ll-type-h2-family);
+  font-size: var(--ll-type-h2-size);
+  font-weight: var(--ll-type-h2-weight);
+  font-style: var(--ll-type-h1-italic-style);
+  line-height: var(--ll-type-h2-line-height);
+  letter-spacing: var(--ll-type-h2-tracking);
+}
+.ll-stat--lg .ll-stat-unit {
+  font-family: var(--ll-type-h1-italic-family);
+  font-size: var(--ll-type-h1-italic-size);
+  font-weight: var(--ll-type-h1-italic-weight);
+  line-height: var(--ll-type-h1-italic-line-height);
+  letter-spacing: var(--ll-type-h1-italic-tracking);
+}
+
+.ll-stat-note {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ll-s-05);
+  color: var(--ll-fg-dim);
+}
+.ll-stat-note--up {
+  color: var(--ll-success);
+}
+.ll-stat-note--down {
+  color: var(--ll-danger);
+}
+.ll-stat-note-text {
+  min-width: 0;
+}
+.ll-stat-mark {
+  display: block;
+  flex: none;
+  width: var(--ll-s-1);
+  height: var(--ll-s-1);
+}
+/* Read, not seen: the mark already shows it. */
+.ll-stat-trend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Switch: the native input is the track; the thumb moves from the start to the
+   end. The thumb is a solid border, so it stays visible when the system forces
+   its own colours. */
+.ll-switch {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ll-s-15);
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  cursor: pointer;
+}
+.ll-switch-control {
+  box-sizing: border-box;
+  position: relative;
+  flex: none;
+  width: var(--ll-s-5);
+  height: var(--ll-s-3);
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: var(--ll-bg);
+  border: 1px solid var(--ll-fg-mute);
+  border-radius: 0;
+  cursor: inherit;
+}
+.ll-switch-control::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  width: var(--ll-s-2);
+  height: var(--ll-s-2);
+  border: var(--ll-s-1) solid var(--ll-fg-mute);
+}
+.ll-switch-control:checked {
+  border-color: var(--ll-accent);
+}
+.ll-switch-control:checked::before {
+  inset-inline: auto 3px;
+  border-color: var(--ll-accent);
+}
+.ll-switch:hover .ll-switch-control:enabled {
+  border-color: var(--ll-accent);
+}
+.ll-switch-control:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-switch-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-switch-label {
+  color: var(--ll-fg-dim);
+  font-family: var(--ll-type-body-family);
+  font-size: var(--ll-type-body-size);
+  font-weight: var(--ll-type-body-weight);
+  font-style: var(--ll-type-body-style);
+  letter-spacing: var(--ll-type-body-tracking);
+  line-height: var(--ll-type-body-line-height);
+}
+.ll-switch-help {
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+}
+.ll-switch:has(.ll-switch-control:disabled) {
+  cursor: not-allowed;
+}
+.ll-switch-control:disabled {
+  border-color: var(--ll-border);
+}
+.ll-switch-control:disabled::before {
+  border-color: var(--ll-fg-mute);
+}
+.ll-switch-control:disabled ~ .ll-switch-text .ll-switch-label {
+  color: var(--ll-fg-mute);
 }
 
 /* Tabs: a full-width segmented strip above the selected panel. */
@@ -1060,6 +2414,217 @@
   .ll-tabs-tab:last-child {
     border-bottom: 0;
   }
+}
+
+/* TextField: a mono label above a square, single-line or multi-line control. */
+.ll-text-field {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ll-s-1);
+  min-width: 0;
+}
+.ll-text-field-label,
+.ll-text-field-error-word {
+  margin: 0;
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  letter-spacing: var(--ll-type-meta-tracking);
+  line-height: var(--ll-type-meta-line-height);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.ll-text-field-label {
+  color: var(--ll-fg-dim);
+}
+.ll-text-field-required {
+  color: var(--ll-fg-mute);
+}
+.ll-text-field-box {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+/* color-scheme keeps what the browser draws itself (autofill, scrollbar,
+   resize handle) dark like the page. */
+.ll-text-field-control {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--ll-s-125) var(--ll-s-15);
+  appearance: none;
+  color-scheme: dark;
+  background: var(--ll-bg);
+  color: var(--ll-fg);
+  border: 1px solid var(--ll-fg-mute);
+  border-radius: 0;
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+  text-transform: none;
+}
+/* iOS zooms the page when a focused control's text is under 16 pixels. No type
+   token has that size, so phones borrow the 16 step of the spacing ladder. */
+@media (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-text-field-control {
+    font-size: var(--ll-s-2);
+  }
+}
+.ll-text-field-control::placeholder {
+  color: var(--ll-fg-mute);
+  opacity: 1;
+}
+.ll-text-field-control--multiline {
+  resize: vertical;
+}
+.ll-text-field-control--search {
+  padding-inline-end: var(--ll-s-5);
+}
+/* The clear cross exists in some browsers only and the keyboard cannot reach
+   it; the number arrows are under 24 pixels. The arrow keys still work. */
+.ll-text-field-control::-webkit-search-cancel-button,
+.ll-text-field-control::-webkit-search-decoration,
+.ll-text-field-control::-webkit-inner-spin-button,
+.ll-text-field-control::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.ll-text-field-control[type="number"] {
+  appearance: textfield;
+}
+.ll-text-field-icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--ll-s-15);
+  display: flex;
+  align-items: center;
+  color: var(--ll-fg-mute);
+  pointer-events: none;
+}
+.ll-text-field-control:hover {
+  border-color: var(--ll-fg-dim);
+}
+.ll-text-field-control:focus-visible {
+  border-color: var(--ll-accent);
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-text-field-control[aria-invalid="true"] {
+  border-color: var(--ll-danger);
+}
+.ll-text-field-control:disabled {
+  border-color: var(--ll-border);
+  color: var(--ll-fg-mute);
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.ll-text-field-error,
+.ll-text-field-help {
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+  overflow-wrap: anywhere;
+}
+.ll-text-field-error {
+  color: var(--ll-danger);
+}
+.ll-text-field-help {
+  color: var(--ll-fg-mute);
+}
+
+/* TierBadge: a rank. The tier colour paints the crest only; several tier
+   colours are too dark to read as text. */
+.ll-tier-badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ll-s-1);
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: var(--ll-type-meta-case);
+}
+.ll-tier-badge--lg {
+  flex-direction: column;
+  gap: var(--ll-s-15);
+  text-align: center;
+}
+
+.ll-tier-badge-crest {
+  display: block;
+  flex: none;
+  width: var(--ll-s-3);
+  height: var(--ll-s-3);
+}
+.ll-tier-badge--lg .ll-tier-badge-crest {
+  width: var(--ll-s-7);
+  height: var(--ll-s-7);
+}
+/* The same line weight at 24 and at 56 pixels. */
+.ll-tier-badge-crest path {
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+
+.ll-tier-badge-text {
+  min-width: 0;
+}
+.ll-tier-badge-name {
+  color: var(--ll-fg);
+}
+.ll-tier-badge-lp {
+  color: var(--ll-fg-mute);
+}
+.ll-tier-badge--lg .ll-tier-badge-lp {
+  display: block;
+}
+
+.ll-tier-badge-crest--iron {
+  color: var(--ll-tier-iron);
+}
+.ll-tier-badge-crest--bronze {
+  color: var(--ll-tier-bronze);
+}
+.ll-tier-badge-crest--silver {
+  color: var(--ll-tier-silver);
+}
+.ll-tier-badge-crest--gold {
+  color: var(--ll-tier-gold);
+}
+.ll-tier-badge-crest--platinum {
+  color: var(--ll-tier-platinum);
+}
+.ll-tier-badge-crest--emerald {
+  color: var(--ll-tier-emerald);
+}
+.ll-tier-badge-crest--diamond {
+  color: var(--ll-tier-diamond);
+}
+.ll-tier-badge-crest--master {
+  color: var(--ll-tier-master);
+}
+.ll-tier-badge-crest--grandmaster {
+  color: var(--ll-tier-grandmaster);
+}
+.ll-tier-badge-crest--challenger {
+  color: var(--ll-tier-challenger);
 }
 
 /* Toc: a titled column of links along one line. It fills its container; the
@@ -1178,6 +2743,37 @@
   outline: 2px solid var(--ll-accent);
   outline-offset: 3px;
 }
+.ll-checkbox.ll-docs-force-hover .ll-checkbox-control:enabled::before {
+  border-color: var(--ll-accent);
+}
+.ll-checkbox-control.ll-docs-force-focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-checkbox--row.ll-docs-force-hover {
+  background: var(--ll-surface-2);
+}
+.ll-choice-group-option.ll-docs-force-hover {
+  background: var(--ll-surface-2);
+  border-color: var(--ll-fg-mute);
+}
+.ll-choice-group-option.ll-docs-force-hover .ll-choice-group-label {
+  color: var(--ll-fg);
+}
+.ll-choice-group-control.ll-docs-force-focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-choice-group-option--disabled,
+.ll-choice-group-option--disabled.ll-docs-force-hover {
+  background: var(--ll-surface);
+  border-color: var(--ll-border);
+  cursor: not-allowed;
+}
+.ll-data-table-scroll.ll-docs-force-focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: -2px;
+}
 .ll-icon-button.ll-docs-force-hover {
   color: var(--ll-accent);
   border-color: var(--ll-accent);
@@ -1214,6 +2810,21 @@
   outline: 2px solid var(--ll-accent);
   outline-offset: -2px;
 }
+.ll-select-field-control.ll-docs-force-hover {
+  border-color: var(--ll-fg-dim);
+}
+.ll-select-field-control.ll-docs-force-focus-visible {
+  border-color: var(--ll-accent);
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-switch.ll-docs-force-hover .ll-switch-control:enabled {
+  border-color: var(--ll-accent);
+}
+.ll-switch-control.ll-docs-force-focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
 .ll-tabs-tab.ll-docs-force-hover,
 .ll-tabs-tab[aria-selected="true"] {
   background: var(--ll-surface-2);
@@ -1224,6 +2835,14 @@
   outline-offset: -2px;
 }
 .ll-tabs-panel.ll-docs-force-focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-text-field-control.ll-docs-force-hover {
+  border-color: var(--ll-fg-dim);
+}
+.ll-text-field-control.ll-docs-force-focus-visible {
+  border-color: var(--ll-accent);
   outline: 2px solid var(--ll-accent);
   outline-offset: 3px;
 }

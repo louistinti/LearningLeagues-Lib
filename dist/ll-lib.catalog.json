@@ -71,6 +71,120 @@
       "keyboard": "Tab reaches it, Enter follows it. All native."
     },
     {
+      "name": "Badge",
+      "category": "data-display",
+      "status": "draft",
+      "description": "A one or two word label in mono capitals, outlined or on a soft fill, in five tones. It is static: it never filters, opens or removes anything.",
+      "useWhen": "A short fact attached to something: a difficulty, a result, a region, a patch. For a rank use TierBadge, for a label above a title use Eyebrow, for something to click use Button.",
+      "renders": [],
+      "props": {
+        "children": {
+          "type": "ReactNode",
+          "note": "one or two words, in normal case"
+        },
+        "tone": {
+          "type": "\"neutral\" | \"accent\" | \"success\" | \"danger\" | \"warn\"",
+          "default": "neutral",
+          "optional": true,
+          "note": "the colour of the text; accent follows the page accent, warn is always amber"
+        },
+        "variant": {
+          "type": "\"outline\" | \"soft\"",
+          "default": "outline",
+          "optional": true,
+          "note": "a 1px border, or a tinted fill without a visible border; both have the same size"
+        }
+      },
+      "examples": [
+        {
+          "label": "Accent",
+          "code": "<Badge tone=\"accent\">EUW</Badge>"
+        },
+        {
+          "label": "Neutral",
+          "code": "<Badge>Patch 26.X</Badge>"
+        },
+        {
+          "label": "Success, soft",
+          "code": "<Badge tone=\"success\" variant=\"soft\">Win</Badge>"
+        },
+        {
+          "label": "Danger, soft",
+          "code": "<Badge tone=\"danger\" variant=\"soft\">Loss</Badge>"
+        }
+      ],
+      "do": [
+        "Keep it to one or two words, written in normal case: the capitals are CSS.",
+        "Use success for easy or won, danger for hard or lost, warn for take care, accent for the one to notice.",
+        "Pick one variant per group of badges."
+      ],
+      "dont": [
+        "Don't make it clickable or use it as a filter.",
+        "Don't put a sentence in it.",
+        "Don't use an outline danger badge in the highlighted row of a DataTable: the contrast is too low there."
+      ],
+      "keyboard": "Nothing to do: a badge is never focusable."
+    },
+    {
+      "name": "BarChart",
+      "category": "data-display",
+      "status": "draft",
+      "description": "Vertical accent bars over dashed gridlines, with each value printed above its bar. It fills the width it is given and starts at zero.",
+      "useWhen": "One value for each of two to eight categories, to compare their size: KDA per role, games per day of the week. For a value over time use LineChart, for a ranking with long names use RankedList.",
+      "renders": [],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "names the chart for screen readers; it is not shown, so put a title above"
+        },
+        "data": {
+          "type": "{ label: string; value: number }[]",
+          "note": "two to eight bars, in display order. A negative or non-finite value draws no bar and its number is still printed. An empty list shows \"No data\""
+        },
+        "max": {
+          "type": "number",
+          "optional": true,
+          "note": "the top of the scale, cut in four; a higher value fills the whole height. Without it, the top is the next round number. 0 or less is ignored"
+        },
+        "format": {
+          "type": "(n: number) => string",
+          "optional": true,
+          "default": "up to 2 decimals, commas for thousands",
+          "note": "writes the printed values and the axis; keep it short and without the unit"
+        },
+        "unit": {
+          "type": "string",
+          "optional": true,
+          "note": "\"%\", \"LP\": shown once above the axis, read after each value"
+        }
+      },
+      "examples": [
+        {
+          "label": "KDA per role",
+          "code": "<BarChart label=\"KDA per role\" unit=\"KDA\" data={[{\"label\":\"Top\",\"value\":1.8},{\"label\":\"Jng\",\"value\":2.5},{\"label\":\"Mid\",\"value\":2.1},{\"label\":\"Adc\",\"value\":3.1},{\"label\":\"Sup\",\"value\":3.7}]} />"
+        },
+        {
+          "label": "Percentages, out of 100",
+          "code": "<BarChart label=\"Win rate per patch\" unit=\"%\" max={100} data={[{\"label\":\"26.1\",\"value\":48},{\"label\":\"26.2\",\"value\":52},{\"label\":\"26.3\",\"value\":0},{\"label\":\"26.4\",\"value\":61}]} />"
+        },
+        {
+          "label": "Nothing to show yet",
+          "code": "<BarChart label=\"Games per day\" data={[]} />"
+        }
+      ],
+      "do": [
+        "Keep labels to three or four letters when there are more than four bars.",
+        "Put the unit in unit: it is shown once above the axis and read after each value.",
+        "Set max when the scale has a known end, such as 100 for a percentage."
+      ],
+      "dont": [
+        "Don't pass negative values: they are drawn as an empty bar, with the number still printed.",
+        "Don't go over eight bars: the values collide on a phone.",
+        "Don't repeat the numbers in a table below: the chart already prints them."
+      ],
+      "keyboard": "Nothing to do: nothing is focusable and nothing is hidden behind a hover."
+    },
+    {
       "name": "Breadcrumb",
       "category": "navigation",
       "status": "draft",
@@ -226,6 +340,272 @@
         "Don't make the body a bare link or a list: that is another component."
       ],
       "keyboard": "Nothing to do: no interactive element inside the component. Interactive children (glossary terms) keep their own semantics, product-side."
+    },
+    {
+      "name": "Checkbox",
+      "category": "input",
+      "status": "draft",
+      "description": "A native checkbox with its label. The row variant is the checklist line of the role guides: full width, and struck through once done.",
+      "useWhen": "A yes or no that is submitted with a form, several answers to one question, or a line to tick off a checklist (variant row). For a setting that applies at once, use Switch. For one answer among several, use ChoiceGroup.",
+      "renders": [],
+      "props": {
+        "label": {
+          "type": "ReactNode",
+          "note": "the statement that is true when the box is ticked"
+        },
+        "checked": {
+          "type": "boolean",
+          "optional": true,
+          "note": "controlled state; pass it with onChange"
+        },
+        "defaultChecked": {
+          "type": "boolean",
+          "optional": true,
+          "note": "start state when the form keeps it; not with checked"
+        },
+        "onChange": {
+          "type": "(checked: boolean) => void",
+          "optional": true,
+          "note": "receives the new state, not the event"
+        },
+        "help": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "a second line under the label"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true
+        },
+        "name": {
+          "type": "string",
+          "optional": true,
+          "note": "form field name"
+        },
+        "value": {
+          "type": "string",
+          "default": "on",
+          "optional": true,
+          "note": "what the form sends when the box is ticked"
+        },
+        "id": {
+          "type": "string",
+          "optional": true,
+          "note": "id of the input; generated when absent"
+        },
+        "variant": {
+          "type": "\"plain\" | \"row\"",
+          "default": "plain",
+          "optional": true,
+          "note": "plain is as wide as its text; row is a full-width checklist line, struck through when ticked"
+        }
+      },
+      "examples": [
+        {
+          "label": "Checklist row, done",
+          "code": "<Checkbox variant=\"row\" label=\"I place a control ward every time I recall.\" defaultChecked={true} />"
+        },
+        {
+          "label": "Checklist row, controlled",
+          "code": "const [done, setDone] = React.useState(false);\n\n<Checkbox\n  variant=\"row\"\n  label=\"I track the enemy jungler for the first four minutes.\"\n  checked={done}\n  onChange={setDone}\n/>"
+        },
+        {
+          "label": "In a form, with help",
+          "code": "<Checkbox label=\"Send me the weekly recap\" help=\"One email every Monday. You can stop it at any time.\" name=\"recap\" value=\"weekly\" defaultChecked={true} />"
+        },
+        {
+          "label": "Disabled",
+          "code": "<Checkbox label=\"Share my progress with my team\" disabled={true} />"
+        }
+      ],
+      "do": [
+        "Stack rows in a list with no gap: their frames join into one.",
+        "Give several boxes of one question a fieldset with a legend."
+      ],
+      "dont": [
+        "Don't apply a setting as soon as it is ticked: use Switch for that.",
+        "Don't put a link in the label of a row: the whole line is already the target."
+      ],
+      "keyboard": "Tab reaches it, Space toggles it. All native."
+    },
+    {
+      "name": "ChoiceGroup",
+      "category": "input",
+      "status": "draft",
+      "description": "A question with one answer. Each option is a full-width row, or a card when the labels are short and the choice matters.",
+      "useWhen": "One answer among two to six, all visible: a quiz question, a short preference. With a longer list, use SelectField. If several answers can be true, use Checkbox for each.",
+      "renders": [],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "the question"
+        },
+        "hideLabel": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "hides the question on screen and keeps it for screen readers; for a heading that already asks it"
+        },
+        "options": {
+          "type": "{ value: string; label: ReactNode; description?: ReactNode; disabled?: boolean }[]",
+          "note": "in display order; values are unique"
+        },
+        "value": {
+          "type": "string",
+          "optional": true,
+          "note": "controlled value; pass it with onChange, and \"\" for nothing picked yet"
+        },
+        "defaultValue": {
+          "type": "string",
+          "optional": true,
+          "note": "start value when the form keeps the state; not with value"
+        },
+        "onChange": {
+          "type": "(value: string) => void",
+          "optional": true,
+          "note": "receives the value of the picked option"
+        },
+        "markers": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "A, B, C before the options, for the eye only; they bind no keyboard key"
+        },
+        "name": {
+          "type": "string",
+          "optional": true,
+          "note": "form field name; generated when absent"
+        },
+        "layout": {
+          "type": "\"rows\" | \"cards\"",
+          "default": "rows",
+          "optional": true,
+          "note": "cards sit two by two, one by one up to 768 pixels"
+        },
+        "error": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "turns on the error state; the word Error: is written before it"
+        }
+      },
+      "examples": [
+        {
+          "label": "Quiz question, controlled",
+          "code": "const [answer, setAnswer] = React.useState(\"\");\n\n<ChoiceGroup\n  label=\"Your lane is pushed. What do you do?\"\n  markers\n  value={answer}\n  options={[\n    { value: \"recall\", label: \"Recall at once, whatever my gold.\" },\n    { value: \"ward\", label: \"Ward the river, then look at the map.\" },\n    { value: \"trade\", label: \"Stay and trade under their tower.\" },\n  ]}\n  onChange={setAnswer}\n/>"
+        },
+        {
+          "label": "Cards with a description",
+          "code": "<ChoiceGroup label=\"How do you want to learn?\" layout=\"cards\" name=\"path\" defaultValue=\"basics\" options={[{\"value\":\"basics\",\"label\":\"Start with the basics\",\"description\":\"Waves, vision and trades, in order.\"},{\"value\":\"role\",\"label\":\"Go straight to my role\",\"description\":\"The guide of one lane, from draft to late game.\"}]} />"
+        },
+        {
+          "label": "In error, one option closed",
+          "code": "<ChoiceGroup label=\"Pick a format\" name=\"format\" error=\"Pick a format to continue.\" options={[{\"value\":\"solo\",\"label\":\"Solo queue\"},{\"value\":\"flex\",\"label\":\"Flex queue\"},{\"value\":\"clash\",\"label\":\"Clash\",\"description\":\"Opens on the next tournament weekend.\",\"disabled\":true}]} />"
+        }
+      ],
+      "do": [
+        "Use hideLabel when a heading right above already asks the question. Keep label anyway: screen readers need it.",
+        "Use markers when the text around refers to answer A or B.",
+        "For a controlled group with nothing picked yet, pass value=\"\"."
+      ],
+      "dont": [
+        "Don't use cards for long sentences: rows read faster.",
+        "Don't put links or buttons in an option: the whole option is the target."
+      ],
+      "keyboard": "Tab enters the group on the picked option, or the first one. The arrows move and pick, Space picks. All native."
+    },
+    {
+      "name": "DataTable",
+      "category": "data-display",
+      "status": "draft",
+      "description": "A framed table with mono headers and dashed rows. It can highlight the reader's own row, and it scrolls sideways inside its frame when it is too wide. It does not sort.",
+      "useWhen": "Rows that share the same columns, to compare or look up: a ladder, matchups, match history. For one name and one text per row use DescriptionList, for a ranking with bars use RankedList.",
+      "renders": [],
+      "props": {
+        "caption": {
+          "type": "string",
+          "note": "the name of the table, shown in the line above it and read by screen readers"
+        },
+        "hideCaption": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "hides the caption from the eye only, when a title just above says the same"
+        },
+        "columns": {
+          "type": "{ key: string; label: ReactNode; align?: \"start\" | \"end\"; mono?: boolean; rowHeader?: boolean }[]",
+          "note": "in display order. key reads the cell from row.cells. align \"end\" for numbers. mono for codes, ranks and numbers, which then never wrap. rowHeader on the one column that names the row"
+        },
+        "rows": {
+          "type": "{ id: string; cells: Record<string, ReactNode>; highlight?: boolean }[]",
+          "note": "already sorted. id is unique. cells is keyed by column key; a missing key leaves an empty cell. highlight marks the reader's own row"
+        },
+        "note": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "a short text at the right of the caption line, such as the number of players"
+        }
+      },
+      "examples": [
+        {
+          "label": "A ladder, with the reader's own row",
+          "code": "<DataTable caption=\"Weekly, cohort 14\" note=\"2,418 players\" columns={[{\"key\":\"rank\",\"label\":\"#\",\"mono\":true},{\"key\":\"player\",\"label\":\"Player\",\"rowHeader\":true},{\"key\":\"tier\",\"label\":\"Tier\",\"mono\":true},{\"key\":\"lp\",\"label\":\"LP\",\"mono\":true,\"align\":\"end\"},{\"key\":\"change\",\"label\":\"24h\",\"mono\":true,\"align\":\"end\"}]} rows={[{\"id\":\"wardingshogun\",\"cells\":{\"rank\":\"04\",\"player\":\"WardingShogun\",\"tier\":\"Platinum I\",\"lp\":198,\"change\":\"+22\"}},{\"id\":\"lumi\",\"highlight\":true,\"cells\":{\"rank\":\"05\",\"player\":\"Lumi\",\"tier\":\"Platinum II\",\"lp\":162,\"change\":\"+18\"}},{\"id\":\"bluepillbot\",\"cells\":{\"rank\":\"06\",\"player\":\"BluePillBot\",\"tier\":\"Platinum II\",\"lp\":154,\"change\":\"-10\"}}]} />"
+        },
+        {
+          "label": "Sentences in the cells",
+          "code": "<DataTable\n  caption=\"Support matchups\"\n  hideCaption\n  columns={[\n    { key: \"champion\", label: \"Matchup\", rowHeader: true },\n    { key: \"level\", label: \"Difficulty\", mono: true },\n    { key: \"win\", label: \"You win if\" },\n    { key: \"lose\", label: \"You lose if\" },\n  ]}\n  rows={[\n    {\n      id: \"blitzcrank\",\n      cells: {\n        champion: \"Blitzcrank\",\n        level: \"Hard\",\n        win: <strong>You stay behind your minions</strong>,\n        lose: \"You walk up before his hook is down\",\n      },\n    },\n    {\n      id: \"soraka\",\n      cells: {\n        champion: \"Soraka\",\n        level: \"Easy\",\n        win: <strong>You force short trades at level 2</strong>,\n        lose: \"You let her heal for ten minutes\",\n      },\n    },\n  ]}\n/>"
+        }
+      ],
+      "do": [
+        "Align numbers to the end and set mono on them.",
+        "Give the rows in the order you want: the table does not sort.",
+        "Keep the caption even when a title is above: hide it with hideCaption."
+      ],
+      "dont": [
+        "Don't use it to lay out a page.",
+        "Don't put red text in the highlighted row: the contrast is too low on that fill.",
+        "Don't add your own scrolling box around it."
+      ],
+      "keyboard": "Nothing to do while the table fits. When it is wider than its frame, the frame becomes a tab stop and the arrow keys scroll it."
+    },
+    {
+      "name": "DescriptionList",
+      "category": "data-display",
+      "status": "draft",
+      "description": "Rows of a term and its description, separated by dashed lines. Spec has a narrow mono term for settings, glossary a wide serif term for definitions. The two stack on phones.",
+      "useWhen": "Pairs of a name and its text: a rune page, a build path, glossary entries. For several values per line use DataTable, for one key figure use Stat.",
+      "renders": [],
+      "props": {
+        "items": {
+          "type": "{ term: ReactNode; description: ReactNode }[]",
+          "note": "one row each, in display order"
+        },
+        "variant": {
+          "type": "\"spec\" | \"glossary\"",
+          "default": "spec",
+          "optional": true,
+          "note": "spec is a 96 pixel mono term in capitals with small text, glossary a 200 pixel serif term with body text"
+        }
+      },
+      "examples": [
+        {
+          "label": "Spec: a build",
+          "code": "<DescriptionList items={[{\"term\":\"Starter\",\"description\":\"World Atlas, two Health Potions\"},{\"term\":\"First back\",\"description\":\"Boots and a Control Ward\"},{\"term\":\"Core\",\"description\":\"Moonstone Renewer, then Redemption\"},{\"term\":\"Situational\",\"description\":\"Mikael's Blessing against heavy crowd control\"}]} />"
+        },
+        {
+          "label": "Glossary: definitions",
+          "code": "<DescriptionList variant=\"glossary\" items={[{\"term\":\"Freeze\",\"description\":\"Keeping the minion wave in front of your tower, so your opponent must walk into danger to farm.\"},{\"term\":\"Roam\",\"description\":\"Leaving your lane for a short time to create an advantage somewhere else.\"},{\"term\":\"Wave management\",\"description\":\"Deciding where the minions meet, and when they reach a tower.\"}]} />"
+        }
+      ],
+      "do": [
+        "Use spec inside a card or a narrow column, glossary at the full width of the page.",
+        "Write terms in normal case: the capitals of spec are CSS."
+      ],
+      "dont": [
+        "Don't use it for steps in order.",
+        "Don't use it to lay out a form."
+      ],
+      "keyboard": "Nothing to do: nothing is focusable unless the caller passes a link."
     },
     {
       "name": "Eyebrow",
@@ -384,6 +764,43 @@
       "keyboard": "Tab reaches it. Enter activates both forms, Space activates the button. All native."
     },
     {
+      "name": "Kbd",
+      "category": "typography",
+      "status": "draft",
+      "description": "Small mono keycaps inside running text. Several keys are one combination, pressed together and joined by a plus.",
+      "useWhen": "A key or a key combination named in a sentence or a hint line. For a short label that is not a key use Badge.",
+      "renders": [],
+      "props": {
+        "keys": {
+          "type": "string[]",
+          "note": "the keys pressed together, in order, such as [\"Ctrl\", \"K\"]; an empty list renders nothing"
+        }
+      },
+      "examples": [
+        {
+          "label": "A combination",
+          "code": "<Kbd keys={[\"Ctrl\",\"K\"]} />"
+        },
+        {
+          "label": "One key",
+          "code": "<Kbd keys={[\"Backspace\"]} />"
+        },
+        {
+          "label": "Three keys",
+          "code": "<Kbd keys={[\"Ctrl\",\"Shift\",\"P\"]} />"
+        }
+      ],
+      "do": [
+        "Write the name printed on the key: Ctrl, Backspace, Enter.",
+        "Put it in the sentence that says what the key does."
+      ],
+      "dont": [
+        "Don't use symbols such as ⌫ or ⌘ alone: many screen readers skip them.",
+        "Don't use it as a button: it presses nothing."
+      ],
+      "keyboard": "Nothing to do: it only names keys. The page owns the shortcut."
+    },
+    {
       "name": "LetterNav",
       "category": "navigation",
       "status": "draft",
@@ -421,6 +838,64 @@
         "Don't use it to filter a list: these are links to places on the page."
       ],
       "keyboard": "Tab reaches each link, Enter follows it. All native. Letters without a link are skipped."
+    },
+    {
+      "name": "LineChart",
+      "category": "data-display",
+      "status": "draft",
+      "description": "One accent line over dashed gridlines. The last value is printed at the end of the line, and the axis shows the first, middle and last labels.",
+      "useWhen": "One value that changes over time: LP over a season, win rate per patch. For separate categories use BarChart, for the latest figure alone use Stat.",
+      "renders": [],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "names the chart for screen readers; it is not shown, so put a title above"
+        },
+        "data": {
+          "type": "{ label: string; value: number }[]",
+          "note": "in time order, evenly spaced. Negative values are drawn. A non-finite value is left out. One point is drawn alone in the middle. An empty list shows \"No data\""
+        },
+        "min": {
+          "type": "number",
+          "optional": true,
+          "note": "the bottom of the scale; without it, the round number under the lowest value. Lower values sit on the edge"
+        },
+        "max": {
+          "type": "number",
+          "optional": true,
+          "note": "the top of the scale; without it, the round number above the highest value. Higher values sit on the edge"
+        },
+        "format": {
+          "type": "(n: number) => string",
+          "optional": true,
+          "default": "up to 2 decimals, commas for thousands",
+          "note": "writes the axis, the last value and the values read by screen readers; put the unit here"
+        }
+      },
+      "examples": [
+        {
+          "label": "LP over nine matches",
+          "code": "<LineChart label=\"LP over the last nine matches\" min={0} max={80} data={[{\"label\":\"M1\",\"value\":20},{\"label\":\"M2\",\"value\":35},{\"label\":\"M3\",\"value\":28},{\"label\":\"M4\",\"value\":42},{\"label\":\"M5\",\"value\":38},{\"label\":\"M6\",\"value\":55},{\"label\":\"M7\",\"value\":48},{\"label\":\"M8\",\"value\":62},{\"label\":\"M9\",\"value\":70}]} />"
+        },
+        {
+          "label": "Scale chosen from the data, with a format",
+          "code": "<LineChart\n  label=\"Win rate per patch\"\n  format={(n) => `${n.toFixed(1)}%`}\n  data={[\n    { label: \"26.1\", value: 54.2 },\n    { label: \"26.2\", value: 53.1 },\n    { label: \"26.3\", value: 51.8 },\n    { label: \"26.4\", value: 52.4 },\n    { label: \"26.5\", value: 50.6 },\n  ]}\n/>"
+        },
+        {
+          "label": "A single point",
+          "code": "<LineChart label=\"LP since placement\" data={[{\"label\":\"Placement\",\"value\":40}]} />"
+        }
+      ],
+      "do": [
+        "Give the points in time order, at regular intervals.",
+        "Keep labels under ten characters: 26.4, M12, 3 Mar.",
+        "Put the unit in format, or in the title above the chart."
+      ],
+      "dont": [
+        "Don't draw two series with two charts on top of each other.",
+        "Don't use it for categories without an order."
+      ],
+      "keyboard": "Nothing to do: nothing is focusable and nothing is hidden behind a hover."
     },
     {
       "name": "Menu",
@@ -610,6 +1085,53 @@
       "keyboard": "Nothing to do: a progressbar is not interactive and nothing is focusable: no a, button, input or tabindex is rendered by the component (RFC §3.3, §4.2); the local suite asserts it."
     },
     {
+      "name": "RankedList",
+      "category": "data-display",
+      "status": "draft",
+      "description": "An ordered list where each row shows its position, a label, a thin bar and the value as text. The first row takes the accent.",
+      "useWhen": "Results in order, best first, where the gap between them matters: quiz scores per role, top champions. For several columns use DataTable, for values without a ranking use BarChart.",
+      "renders": [],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "names the list for screen readers; it is not shown"
+        },
+        "items": {
+          "type": "{ id: string; label: ReactNode; value: number; valueText: string; icon?: ReactNode }[]",
+          "note": "already sorted, best first. value sets the length of the bar, clamped to 0 and max. valueText is the value as shown and read, such as \"14 pts\". icon is decoration and hidden: an Icon or an image up to 32 pixels"
+        },
+        "max": {
+          "type": "number",
+          "note": "the value of a full bar: the best score, or the highest possible one; 0 or less draws empty bars"
+        },
+        "highlightFirst": {
+          "type": "boolean",
+          "default": "true",
+          "optional": true,
+          "note": "paints the first row in the accent; turn it off when nobody has won"
+        }
+      },
+      "examples": [
+        {
+          "label": "Quiz result",
+          "code": "<RankedList label=\"Your roles, best match first\" max={14} items={[{\"id\":\"support\",\"label\":\"Support\",\"value\":14,\"valueText\":\"14 pts\"},{\"id\":\"mid\",\"label\":\"Mid\",\"value\":9,\"valueText\":\"9 pts\"},{\"id\":\"jungle\",\"label\":\"Jungle\",\"value\":6,\"valueText\":\"6 pts\"},{\"id\":\"adc\",\"label\":\"ADC\",\"value\":3,\"valueText\":\"3 pts\"},{\"id\":\"top\",\"label\":\"Top\",\"value\":0,\"valueText\":\"0 pts\"}]} />"
+        },
+        {
+          "label": "No winner yet",
+          "code": "<RankedList label=\"Most played champions\" max={100} highlightFirst={false} items={[{\"id\":\"lulu\",\"label\":\"Lulu\",\"value\":61,\"valueText\":\"61 games\"},{\"id\":\"thresh\",\"label\":\"Thresh\",\"value\":48,\"valueText\":\"48 games\"},{\"id\":\"renata\",\"label\":\"Renata Glasc\",\"value\":22,\"valueText\":\"22 games\"}]} />"
+        }
+      ],
+      "do": [
+        "Sort the items before you pass them: the list numbers them as they come.",
+        "Use the best score as max to fill the first bar, or the highest possible score to show how far everyone is from it."
+      ],
+      "dont": [
+        "Don't use it for progress through a task: use ProgressBar.",
+        "Don't give an icon to some rows only."
+      ],
+      "keyboard": "Nothing to do: nothing is focusable."
+    },
+    {
       "name": "SectionHead",
       "category": "layout",
       "status": "draft",
@@ -662,6 +1184,100 @@
       "keyboard": "Nothing to do: no interactive element, nothing focusable: no a, button, input or tabindex is rendered by the component (RFC §3.3, §4.2). The aria-hidden number holds text only, so aria-hidden-focus has nothing to find. Interactive content in title or lede is not expected; if the product nests a link it keeps its own semantics, product-side."
     },
     {
+      "name": "SelectField",
+      "category": "input",
+      "status": "draft",
+      "description": "A labelled native select. The closed control follows the library; the open list is the one of the device, so phones show their own picker.",
+      "useWhen": "One choice in a list of about six or more, or where space is short. With fewer options, or options that need a sentence each, use ChoiceGroup: every answer stays visible.",
+      "renders": [
+        "Icon"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "visible name of the field, above the control"
+        },
+        "options": {
+          "type": "{ value: string; label: string; disabled?: boolean }[]",
+          "note": "in display order; values are unique and not empty"
+        },
+        "value": {
+          "type": "string",
+          "optional": true,
+          "note": "controlled value; pass it with onChange, and \"\" for nothing chosen yet"
+        },
+        "defaultValue": {
+          "type": "string",
+          "optional": true,
+          "note": "start value when the form keeps the state; not with value"
+        },
+        "onChange": {
+          "type": "(value: string) => void",
+          "optional": true,
+          "note": "receives the chosen value, not the event"
+        },
+        "placeholder": {
+          "type": "string",
+          "optional": true,
+          "note": "a first line that cannot be picked; shown until a choice is made. Without it the first option is chosen from the start"
+        },
+        "help": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "advice under the control"
+        },
+        "error": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "turns on the error state; the word Error: is written before it"
+        },
+        "required": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "native required, and (required) written in the label; pair it with placeholder"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true
+        },
+        "name": {
+          "type": "string",
+          "optional": true,
+          "note": "form field name"
+        },
+        "id": {
+          "type": "string",
+          "optional": true,
+          "note": "id of the control, to focus it or link to it; generated when absent"
+        }
+      },
+      "examples": [
+        {
+          "label": "With a start value",
+          "code": "<SelectField label=\"Main role\" name=\"role\" defaultValue=\"support\" options={[{\"value\":\"top\",\"label\":\"Top\"},{\"value\":\"jungle\",\"label\":\"Jungle\"},{\"value\":\"mid\",\"label\":\"Mid\"},{\"value\":\"adc\",\"label\":\"ADC\"},{\"value\":\"support\",\"label\":\"Support\"}]} help=\"Sets the guides shown first.\" />"
+        },
+        {
+          "label": "With a placeholder, controlled",
+          "code": "const [region, setRegion] = React.useState(\"\");\n\n<SelectField\n  label=\"Region\"\n  required\n  placeholder=\"Choose a region\"\n  value={region}\n  options={[\n    { value: \"euw\", label: \"EU West\" },\n    { value: \"eune\", label: \"EU Nordic and East\" },\n    { value: \"na\", label: \"North America\" },\n    { value: \"kr\", label: \"Korea\" },\n  ]}\n  onChange={setRegion}\n/>"
+        },
+        {
+          "label": "In error",
+          "code": "<SelectField label=\"Current rank\" name=\"rank\" placeholder=\"Choose a rank\" error=\"Choose your rank to see the matching guides.\" options={[{\"value\":\"iron\",\"label\":\"Iron\"},{\"value\":\"bronze\",\"label\":\"Bronze\"},{\"value\":\"silver\",\"label\":\"Silver\"},{\"value\":\"gold\",\"label\":\"Gold\"}]} />"
+        }
+      ],
+      "do": [
+        "Sort the options in the order people expect: by lane, by rank, or by name.",
+        "For a controlled field with nothing chosen yet, pass value=\"\"."
+      ],
+      "dont": [
+        "Don't put two or three options in a select: use ChoiceGroup.",
+        "Don't jump to another page on change: people browse the list with the arrow keys."
+      ],
+      "keyboard": "All native: Tab reaches it, the arrows and the first letters change the choice, Space or Alt and Down open the list."
+    },
+    {
       "name": "Sigil",
       "category": "layout",
       "status": "stable",
@@ -695,6 +1311,144 @@
         "Don't override the rings or the inset product-side: one ornament (§7 Q2)."
       ],
       "keyboard": "Nothing to do: no interactive element, nothing focusable: no a, button, input or tabindex is rendered by the component (RFC §3.3, §4.2). Interactive children are not expected: an aria-hidden subtree must not contain focusable content (WCAG 4.1.2, axe aria-hidden-focus): a dont guideline; the local suite asserts the component itself renders nothing focusable."
+    },
+    {
+      "name": "Stat",
+      "category": "data-display",
+      "status": "draft",
+      "description": "A large serif number with its label, an optional unit and a note. It has no frame, so it works alone in a card or repeated in a row the page builds.",
+      "useWhen": "One figure people should notice: a win rate, games played, an average. For several values to compare use DataTable or BarChart, for progress towards an end use ProgressBar.",
+      "renders": [],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "what is counted, over which period; normal case, the capitals are CSS"
+        },
+        "value": {
+          "type": "ReactNode",
+          "note": "the figure, already formatted, or one short word"
+        },
+        "unit": {
+          "type": "string",
+          "optional": true,
+          "note": "\"%\", \"LP\"; smaller, in accent italic after the number"
+        },
+        "note": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "one short line of context"
+        },
+        "trend": {
+          "type": "\"up\" | \"down\"",
+          "optional": true,
+          "note": "colours the note green or red, adds a triangle and the hidden word up or down; works without a note"
+        },
+        "size": {
+          "type": "\"md\" | \"lg\"",
+          "default": "md",
+          "optional": true,
+          "note": "md is 44 pixels with the label above, lg is 64 pixels with the label below"
+        }
+      },
+      "examples": [
+        {
+          "label": "Large, with a trend",
+          "code": "<Stat label=\"Win rate, last 30 games\" value=\"62\" unit=\"%\" note=\"+4.2 vs patch 26.W\" trend=\"up\" size=\"lg\" />"
+        },
+        {
+          "label": "In a row",
+          "code": "<Stat label=\"Games played\" value=\"147\" note=\"this season\" />"
+        },
+        {
+          "label": "Going down",
+          "code": "<Stat label=\"Vision score per game\" value=\"38\" note=\"-3 vs last patch\" trend=\"down\" />"
+        },
+        {
+          "label": "A word as the value",
+          "code": "<Stat label=\"Most played\" value=\"Lulu\" note=\"61 games\" />"
+        }
+      ],
+      "do": [
+        "Use lg for one figure per view, md for a row of up to four.",
+        "Build the row with your own grid: each Stat fills the cell it is given.",
+        "Start a trend note with the signed change, such as +4.2 vs last patch."
+      ],
+      "dont": [
+        "Don't put the unit inside value when there is one: use unit.",
+        "Don't set trend when a higher number is bad news: up is always green. Write the note without it."
+      ],
+      "keyboard": "Nothing to do: nothing is focusable."
+    },
+    {
+      "name": "Switch",
+      "category": "input",
+      "status": "draft",
+      "description": "An on and off control for a setting that applies the moment it moves. The thumb sits on the left when off and on the right when on.",
+      "useWhen": "A setting that turns on or off and applies at once, with no submit button. If the answer is sent with a form, or ticks off a task, use Checkbox.",
+      "renders": [],
+      "props": {
+        "label": {
+          "type": "ReactNode",
+          "note": "name of the setting; the same when on and off"
+        },
+        "checked": {
+          "type": "boolean",
+          "optional": true,
+          "note": "controlled state, true is on; pass it with onChange"
+        },
+        "defaultChecked": {
+          "type": "boolean",
+          "optional": true,
+          "note": "start state when the component keeps it; not with checked"
+        },
+        "onChange": {
+          "type": "(checked: boolean) => void",
+          "optional": true,
+          "note": "receives the new state, not the event; apply the setting here"
+        },
+        "help": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "a second line under the label"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true
+        },
+        "name": {
+          "type": "string",
+          "optional": true,
+          "note": "form field name, rarely needed"
+        },
+        "id": {
+          "type": "string",
+          "optional": true,
+          "note": "id of the input; generated when absent"
+        }
+      },
+      "examples": [
+        {
+          "label": "On, with help",
+          "code": "<Switch label=\"Competition mode\" help=\"Hides the beginner tips in every guide.\" defaultChecked={true} />"
+        },
+        {
+          "label": "Off, controlled",
+          "code": "const [french, setFrench] = React.useState(false);\n\n<Switch label=\"Show French terms\" checked={french} onChange={setFrench} />"
+        },
+        {
+          "label": "Disabled",
+          "code": "<Switch label=\"Sync with the client\" disabled={true} />"
+        }
+      ],
+      "do": [
+        "Keep the result of the switch visible, or say it in help."
+      ],
+      "dont": [
+        "Don't use it for a choice between two things, such as EUW or NA: use ChoiceGroup.",
+        "Don't write On or Off in the label: the thumb and screen readers already say it."
+      ],
+      "keyboard": "Tab reaches it, Space toggles it. All native."
     },
     {
       "name": "Tabs",
@@ -750,6 +1504,181 @@
         "Don't put a strip of tabs inside a panel."
       ],
       "keyboard": "Tab reaches the open tab, then its panel. Left and Right move to the other tabs and wrap, Home and End go to the first and last. Moving opens the panel at once. Up and Down work too while the strip is stacked."
+    },
+    {
+      "name": "TextField",
+      "category": "input",
+      "status": "draft",
+      "description": "A labelled text control, on one line or several. It carries its help text and its error message, and tells screen readers about both.",
+      "useWhen": "The person types a value: a name, an email, a search, a longer message (multiline). To pick from a known list, use SelectField or ChoiceGroup.",
+      "renders": [
+        "Icon"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "note": "visible name of the field, above the control"
+        },
+        "value": {
+          "type": "string",
+          "optional": true,
+          "note": "controlled value; pass it with onChange"
+        },
+        "defaultValue": {
+          "type": "string",
+          "optional": true,
+          "note": "start value when the form keeps the state; not with value"
+        },
+        "onChange": {
+          "type": "(value: string) => void",
+          "optional": true,
+          "note": "receives the new text, not the event; a number field gives a string too"
+        },
+        "type": {
+          "type": "\"text\" | \"search\" | \"email\" | \"url\" | \"tel\" | \"number\" | \"password\"",
+          "default": "text",
+          "optional": true,
+          "note": "search adds the search icon; ignored with multiline"
+        },
+        "placeholder": {
+          "type": "string",
+          "optional": true,
+          "note": "an example of a value, never the label"
+        },
+        "help": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "advice under the control"
+        },
+        "error": {
+          "type": "ReactNode",
+          "optional": true,
+          "note": "turns on the error state; the word Error: is written before it"
+        },
+        "required": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "native required, and (required) written in the label"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true
+        },
+        "name": {
+          "type": "string",
+          "optional": true,
+          "note": "form field name"
+        },
+        "id": {
+          "type": "string",
+          "optional": true,
+          "note": "id of the control, to focus it or link to it; generated when absent"
+        },
+        "autoComplete": {
+          "type": "string",
+          "optional": true,
+          "note": "HTML autocomplete value, such as email, username or off"
+        },
+        "multiline": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "renders a textarea that the person can make taller"
+        },
+        "rows": {
+          "type": "number",
+          "default": "4",
+          "optional": true,
+          "note": "visible lines, with multiline only"
+        }
+      },
+      "examples": [
+        {
+          "label": "With help",
+          "code": "<TextField label=\"Summoner name\" name=\"summoner\" defaultValue=\"HextechMain\" help=\"The name shown in the client, without the tag.\" required={true} autoComplete=\"off\" />"
+        },
+        {
+          "label": "Search, controlled",
+          "code": "const [query, setQuery] = React.useState(\"\");\n\n<TextField\n  label=\"Find a champion\"\n  type=\"search\"\n  value={query}\n  placeholder=\"Lulu, Thresh, Nautilus...\"\n  onChange={setQuery}\n/>"
+        },
+        {
+          "label": "In error",
+          "code": "<TextField label=\"Email\" type=\"email\" name=\"email\" defaultValue=\"hextech.main\" error=\"Add the part after the @, as in you@example.com.\" autoComplete=\"email\" />"
+        },
+        {
+          "label": "Several lines",
+          "code": "<TextField label=\"What went wrong in your last game?\" name=\"review\" multiline={true} rows={4} placeholder=\"I lost lane at level 3 because...\" />"
+        }
+      ],
+      "do": [
+        "Set autoComplete on personal data, such as email or name.",
+        "After a failed submit, move the focus to the first field in error: its message is then read out.",
+        "Pass value with onChange to control it, or defaultValue to let the form keep it."
+      ],
+      "dont": [
+        "Don't use a placeholder instead of label or help.",
+        "Don't show an error while the person is still typing: wait until they leave the field or submit."
+      ],
+      "keyboard": "Tab reaches it. Everything else is native, including the up and down arrows of a number field."
+    },
+    {
+      "name": "TierBadge",
+      "category": "data-display",
+      "status": "draft",
+      "description": "A rank with its crest: the tier name, its division and the league points. One line for tables and text, or a stacked tile with a large crest.",
+      "useWhen": "A League of Legends rank, from Iron to Challenger, in a table, a profile or a text row. For any other short label use Badge.",
+      "renders": [],
+      "props": {
+        "tier": {
+          "type": "\"iron\" | \"bronze\" | \"silver\" | \"gold\" | \"platinum\" | \"emerald\" | \"diamond\" | \"master\" | \"grandmaster\" | \"challenger\"",
+          "note": "sets the written name and the crest colour"
+        },
+        "division": {
+          "type": "\"I\" | \"II\" | \"III\" | \"IV\"",
+          "optional": true,
+          "note": "ignored for master, grandmaster and challenger, which have none"
+        },
+        "lp": {
+          "type": "number",
+          "optional": true,
+          "note": "league points, written as \"68 LP\"; 0 is shown"
+        },
+        "size": {
+          "type": "\"sm\" | \"lg\"",
+          "default": "sm",
+          "optional": true,
+          "note": "sm is one line with a 24 pixel crest, lg is a centred stack with a 56 pixel crest"
+        }
+      },
+      "examples": [
+        {
+          "label": "Tile",
+          "code": "<TierBadge tier=\"platinum\" division=\"II\" lp={12} size=\"lg\" />"
+        },
+        {
+          "label": "In a line",
+          "code": "<TierBadge tier=\"gold\" division=\"IV\" lp={68} />"
+        },
+        {
+          "label": "Rank only",
+          "code": "<TierBadge tier=\"emerald\" division=\"I\" />"
+        },
+        {
+          "label": "Top tier, no division",
+          "code": "<TierBadge tier=\"challenger\" lp={1204} />"
+        }
+      ],
+      "do": [
+        "Use sm in tables, lists and sentences, lg for a profile or a grid of ranks.",
+        "Put the lg size inside your own frame: the component draws none."
+      ],
+      "dont": [
+        "Don't write the rank again next to it.",
+        "Don't use a tier colour for anything that is not a rank."
+      ],
+      "keyboard": "Nothing to do: it is never focusable."
     },
     {
       "name": "Toc",

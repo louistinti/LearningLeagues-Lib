@@ -1,0 +1,78 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "TextField",
+  "rfc": "TextField.rfc.md",
+  "variants": [],
+  "props": {
+    "label": { "type": "string", "note": "visible name of the field, above the control" },
+    "value": {
+      "type": "string",
+      "optional": true,
+      "note": "controlled value; pass it with onChange"
+    },
+    "defaultValue": {
+      "type": "string",
+      "optional": true,
+      "note": "start value when the form keeps the state; not with value"
+    },
+    "onChange": {
+      "type": "(value: string) => void",
+      "optional": true,
+      "note": "receives the new text, not the event; a number field gives a string too"
+    },
+    "type": {
+      "type": "\"text\" | \"search\" | \"email\" | \"url\" | \"tel\" | \"number\" | \"password\"",
+      "default": "text",
+      "optional": true,
+      "note": "search adds the search icon; ignored with multiline"
+    },
+    "placeholder": {
+      "type": "string",
+      "optional": true,
+      "note": "an example of a value, never the label"
+    },
+    "help": { "type": "ReactNode", "optional": true, "note": "advice under the control" },
+    "error": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "turns on the error state; the word Error: is written before it"
+    },
+    "required": {
+      "type": "boolean",
+      "default": "false",
+      "optional": true,
+      "note": "native required, and (required) written in the label"
+    },
+    "disabled": { "type": "boolean", "default": "false", "optional": true },
+    "name": { "type": "string", "optional": true, "note": "form field name" },
+    "id": {
+      "type": "string",
+      "optional": true,
+      "note": "id of the control, to focus it or link to it; generated when absent"
+    },
+    "autoComplete": {
+      "type": "string",
+      "optional": true,
+      "note": "HTML autocomplete value, such as email, username or off"
+    },
+    "multiline": {
+      "type": "boolean",
+      "default": "false",
+      "optional": true,
+      "note": "renders a textarea that the person can make taller"
+    },
+    "rows": {
+      "type": "number",
+      "default": "4",
+      "optional": true,
+      "note": "visible lines, with multiline only"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A native input or textarea named by a real label element. The error, then the help, describe it through aria-describedby. An error also sets aria-invalid.",
+    "keyboard": "Tab reaches it. Everything else is native, including the up and down arrows of a number field.",
+    "decisions": "The search icon is hidden from screen readers. The browser's own clear cross and number arrows are removed: they cannot be reached with the keyboard or are under 24 pixels. On screens up to 768 pixels the text is 16 pixels, so iOS does not zoom on focus."
+  }
+}

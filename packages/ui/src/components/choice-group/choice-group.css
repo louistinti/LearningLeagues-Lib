@@ -1,0 +1,223 @@
+/* ChoiceGroup: one answer among several. The native radio is stretched over
+   its option, so the whole option is the target and carries the focus ring.
+   It draws the accent frame, the 2px bar and the diamond; all three are
+   borders, so they stay visible when the system forces its own colours. */
+.ll-choice-group {
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ll-choice-group-legend,
+.ll-choice-group-marker,
+.ll-choice-group-error-word {
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  letter-spacing: var(--ll-type-meta-tracking);
+  line-height: var(--ll-type-meta-line-height);
+  text-transform: uppercase;
+}
+.ll-choice-group-legend {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0 var(--ll-s-15);
+  color: var(--ll-fg-dim);
+  overflow-wrap: anywhere;
+}
+.ll-choice-group-legend--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ll-choice-group-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ll-s-15);
+}
+.ll-choice-group-option {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--ll-s-15);
+  min-width: 0;
+  padding: var(--ll-s-2) var(--ll-s-3);
+  /* Room for the diamond, which the stretched radio draws. */
+  padding-inline-start: calc(var(--ll-s-3) + var(--ll-s-2) + var(--ll-s-2));
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  cursor: pointer;
+}
+.ll-choice-group-control {
+  box-sizing: border-box;
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  cursor: inherit;
+}
+.ll-choice-group-control::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(var(--ll-s-2) + 6px);
+  inset-inline-start: calc(var(--ll-s-3) + 2px);
+  width: 12px;
+  height: 12px;
+  background: var(--ll-bg);
+  border: 1px solid var(--ll-fg-mute);
+  transform: rotate(45deg);
+}
+.ll-choice-group-marker {
+  flex: none;
+  min-width: var(--ll-s-2);
+  color: var(--ll-accent);
+}
+.ll-choice-group-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--ll-s-05);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-choice-group-label {
+  color: var(--ll-fg-dim);
+  font-family: var(--ll-type-body-family);
+  font-size: var(--ll-type-body-size);
+  font-weight: var(--ll-type-body-weight);
+  font-style: var(--ll-type-body-style);
+  letter-spacing: var(--ll-type-body-tracking);
+  line-height: var(--ll-type-body-line-height);
+}
+.ll-choice-group-description,
+.ll-choice-group-error {
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+}
+.ll-choice-group-description {
+  color: var(--ll-fg-mute);
+}
+.ll-choice-group-error {
+  display: block;
+  padding-top: var(--ll-s-15);
+  color: var(--ll-danger);
+  overflow-wrap: anywhere;
+}
+
+/* Cards: the marker over a dashed rule, then a display label. The diamond
+   moves to the top corner. */
+.ll-choice-group--cards .ll-choice-group-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ll-s-2);
+}
+@media (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-choice-group--cards .ll-choice-group-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ll-choice-group--cards .ll-choice-group-option {
+  flex-direction: column;
+  align-items: stretch;
+  padding: var(--ll-s-3);
+}
+.ll-choice-group--cards .ll-choice-group-control::before {
+  top: calc(var(--ll-s-3) + 7px);
+  inset-inline: auto calc(var(--ll-s-3) + 2px);
+}
+.ll-choice-group--cards .ll-choice-group-control:has(+ .ll-choice-group-marker)::before {
+  top: calc(var(--ll-s-3) + 2px);
+}
+.ll-choice-group--cards .ll-choice-group-marker {
+  padding-bottom: var(--ll-s-15);
+  border-bottom: 1px dashed var(--ll-rule);
+}
+/* Without a marker the label shares its first line with the diamond. */
+.ll-choice-group--cards .ll-choice-group-control + .ll-choice-group-text {
+  padding-inline-end: var(--ll-s-4);
+}
+.ll-choice-group--cards .ll-choice-group-label {
+  color: var(--ll-fg);
+  font-family: var(--ll-type-h3-family);
+  font-size: var(--ll-type-h3-size);
+  font-weight: var(--ll-type-h3-weight);
+  font-style: var(--ll-type-h3-style);
+  letter-spacing: var(--ll-type-h3-tracking);
+  line-height: var(--ll-type-h3-line-height);
+}
+
+/* Hovered: raised surface and a brighter frame, no accent. */
+.ll-choice-group-option:hover {
+  background: var(--ll-surface-2);
+  border-color: var(--ll-fg-mute);
+}
+.ll-choice-group-option:hover .ll-choice-group-label {
+  color: var(--ll-fg);
+}
+
+/* Picked: accent frame, 2px bar, filled diamond. */
+.ll-choice-group-control:checked {
+  border-color: var(--ll-accent);
+}
+.ll-choice-group-control:checked::after {
+  content: "";
+  position: absolute;
+  inset-block: -1px;
+  inset-inline-start: -1px;
+  border-inline-start: 2px solid var(--ll-accent);
+}
+.ll-choice-group-control:checked::before {
+  border: 6px solid var(--ll-accent);
+}
+.ll-choice-group-control:checked ~ .ll-choice-group-text .ll-choice-group-label {
+  color: var(--ll-fg);
+}
+
+/* Focused: the ring, around the whole option. */
+.ll-choice-group-control:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+
+.ll-choice-group[aria-invalid="true"] .ll-choice-group-control:enabled:not(:checked)::before {
+  border-color: var(--ll-danger);
+}
+
+.ll-choice-group-option--disabled,
+.ll-choice-group-option--disabled:hover {
+  background: var(--ll-surface);
+  border-color: var(--ll-border);
+  cursor: not-allowed;
+}
+.ll-choice-group-control:disabled::before {
+  border-color: var(--ll-border);
+}
+.ll-choice-group-control:disabled:checked,
+.ll-choice-group-control:disabled:checked::before,
+.ll-choice-group-control:disabled:checked::after {
+  border-color: var(--ll-fg-mute);
+}
+.ll-choice-group .ll-choice-group-option--disabled .ll-choice-group-marker,
+.ll-choice-group .ll-choice-group-option--disabled .ll-choice-group-label {
+  color: var(--ll-fg-mute);
+}

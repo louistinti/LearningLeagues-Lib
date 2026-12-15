@@ -1,0 +1,59 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "SelectField",
+  "rfc": "SelectField.rfc.md",
+  "variants": [],
+  "props": {
+    "label": { "type": "string", "note": "visible name of the field, above the control" },
+    "options": {
+      "type": "{ value: string; label: string; disabled?: boolean }[]",
+      "note": "in display order; values are unique and not empty"
+    },
+    "value": {
+      "type": "string",
+      "optional": true,
+      "note": "controlled value; pass it with onChange, and \"\" for nothing chosen yet"
+    },
+    "defaultValue": {
+      "type": "string",
+      "optional": true,
+      "note": "start value when the form keeps the state; not with value"
+    },
+    "onChange": {
+      "type": "(value: string) => void",
+      "optional": true,
+      "note": "receives the chosen value, not the event"
+    },
+    "placeholder": {
+      "type": "string",
+      "optional": true,
+      "note": "a first line that cannot be picked; shown until a choice is made. Without it the first option is chosen from the start"
+    },
+    "help": { "type": "ReactNode", "optional": true, "note": "advice under the control" },
+    "error": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "turns on the error state; the word Error: is written before it"
+    },
+    "required": {
+      "type": "boolean",
+      "default": "false",
+      "optional": true,
+      "note": "native required, and (required) written in the label; pair it with placeholder"
+    },
+    "disabled": { "type": "boolean", "default": "false", "optional": true },
+    "name": { "type": "string", "optional": true, "note": "form field name" },
+    "id": {
+      "type": "string",
+      "optional": true,
+      "note": "id of the control, to focus it or link to it; generated when absent"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A native select named by a real label element. The error, then the help, describe it through aria-describedby. An error also sets aria-invalid.",
+    "keyboard": "All native: Tab reaches it, the arrows and the first letters change the choice, Space or Alt and Down open the list.",
+    "decisions": "The chevron is hidden from screen readers and lets clicks through to the select. On screens up to 768 pixels the text is 16 pixels, so iOS does not zoom on focus."
+  }
+}

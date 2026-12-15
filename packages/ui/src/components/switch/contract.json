@@ -1,0 +1,39 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "Switch",
+  "rfc": "Switch.rfc.md",
+  "variants": [],
+  "props": {
+    "label": { "type": "ReactNode", "note": "name of the setting; the same when on and off" },
+    "checked": {
+      "type": "boolean",
+      "optional": true,
+      "note": "controlled state, true is on; pass it with onChange"
+    },
+    "defaultChecked": {
+      "type": "boolean",
+      "optional": true,
+      "note": "start state when the component keeps it; not with checked"
+    },
+    "onChange": {
+      "type": "(checked: boolean) => void",
+      "optional": true,
+      "note": "receives the new state, not the event; apply the setting here"
+    },
+    "help": { "type": "ReactNode", "optional": true, "note": "a second line under the label" },
+    "disabled": { "type": "boolean", "default": "false", "optional": true },
+    "name": { "type": "string", "optional": true, "note": "form field name, rarely needed" },
+    "id": {
+      "type": "string",
+      "optional": true,
+      "note": "id of the input; generated when absent"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A label element around a native checkbox with role switch, so screen readers say on or off. With help, the name is the label alone and the help is the description.",
+    "keyboard": "Tab reaches it, Space toggles it. All native.",
+    "decisions": "The state shows by the position of the thumb as well as by colour. The thumb is drawn with a border, so it stays visible in Windows high contrast. The track is 40 by 24 pixels and the label is clickable too."
+  }
+}

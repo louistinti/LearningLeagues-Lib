@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "Breadcrumb",
   "rfc": "Breadcrumb.rfc.md",
@@ -18,7 +18,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "A nav named by label, holding an ordered list. The last item carries aria-current page. The chevrons are hidden.",
     "keyboard": "Tab reaches each link, Enter follows it. All native. The current page is not focusable.",
     "decisions": "Links are at least 24 pixels high. The current page differs from the links by aria-current, position and the missing separator, not only by colour."

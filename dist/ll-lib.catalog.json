@@ -187,7 +187,7 @@
     {
       "name": "Breadcrumb",
       "category": "navigation",
-      "status": "draft",
+      "status": "stable",
       "description": "The path from the home page to the current one. Every step but the last is a link; the last one is the page you are on.",
       "useWhen": "Where the page sits in the site, above its title. For moving through the sections of one page, use Toc.",
       "renders": [

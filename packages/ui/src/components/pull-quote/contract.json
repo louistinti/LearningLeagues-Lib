@@ -1,0 +1,21 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "PullQuote",
+  "rfc": "PullQuote.rfc.md",
+  "variants": [],
+  "props": {
+    "children": { "type": "ReactNode", "note": "the quoted sentence, as text or inline elements" },
+    "source": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "who said it or where it comes from"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A figure holding a blockquote and, with a source, its figcaption.",
+    "keyboard": "Nothing to do: the quote is not interactive.",
+    "decisions": "The figcaption names the figure, so the source is tied to the quote."
+  }
+}

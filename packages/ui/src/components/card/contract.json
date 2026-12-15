@@ -1,0 +1,75 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "Card",
+  "rfc": "Card.rfc.md",
+  "variants": ["corners none", "corners pair", "corners all", "rail"],
+  "props": {
+    "children": { "type": "ReactNode", "optional": true, "note": "the body, in small body text" },
+    "title": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "the heading; required with href or onClick, because it names the link"
+    },
+    "headingLevel": {
+      "type": "2 | 3 | 4",
+      "default": "3",
+      "optional": true,
+      "note": "the rank of the title in the page; the look does not change"
+    },
+    "eyebrow": {
+      "type": "string",
+      "optional": true,
+      "note": "short category above the title, rendered by Eyebrow outside the heading"
+    },
+    "meta": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "a short fact at the top right, such as 12 min"
+    },
+    "media": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "an image or a drawing across the full width, above everything; give a decorative image an empty alt"
+    },
+    "footer": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "text or controls under a dashed rule, pinned to the bottom of the card; its links and buttons stay clickable on a clickable card"
+    },
+    "corners": {
+      "type": "\"none\" | \"pair\" | \"all\"",
+      "default": "none",
+      "optional": true,
+      "note": "accent brackets: pair marks the top left and bottom right corners, all marks the four"
+    },
+    "rail": {
+      "type": "boolean",
+      "default": "false",
+      "optional": true,
+      "note": "a 2 pixel accent line on the left edge"
+    },
+    "href": {
+      "type": "string",
+      "optional": true,
+      "note": "makes the whole card a link, carried by the title"
+    },
+    "onClick": {
+      "type": "(e: MouseEvent) => void",
+      "optional": true,
+      "note": "without href the title is a button and the whole card presses it"
+    },
+    "current": {
+      "type": "boolean",
+      "default": "false",
+      "optional": true,
+      "note": "marks the card of the page or item being viewed: four corners, accent border and aria-current"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "An article when it has a title, otherwise a div. The title is a heading of the given level; on a clickable card the heading holds the one link or button, stretched over the surface. The eyebrow is read before the heading, the meta after it.",
+    "keyboard": "Tab reaches the title, then the controls of the body and the footer. Enter opens the link, Enter or Space presses the button. The focus ring goes around the whole card.",
+    "decisions": "The control is named by the title alone, not by the whole text of the card. current is announced with aria-current: page on a link, true otherwise; its brackets are a shape, so it does not rest on colour. Text under the stretched control cannot be selected with the mouse."
+  }
+}

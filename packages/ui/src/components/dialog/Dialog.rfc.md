@@ -1,0 +1,61 @@
+# RFC: Dialog
+
+> **Status:** draft
+> **Author:** Claude (full-library session), under the design lead's delegation
+> **Date:** 2026-12-15
+> **Design node:** none (code-first, see §7)
+> **Docs page:** no docs page, reported 2026-12-15
+> **Base primitive:** native `<dialog>`
+> **Category:** layout
+> **Manifest entry:** dialog
+
+## 1. Summary
+
+The Fundamentals page has an overlay and a drawer. Neither takes the focus,
+keeps it or gives it back, and neither is announced as a dialog. Dialog does
+both shapes on the native element.
+
+## 2. Product usage analysis
+
+Measured on LearningLeagues `c45e820`: `InCardOverlay`
+(`fundamentals-cards.jsx` 108-196) with `.ft-overlay*` (`fundamentals.css`
+72-104): 78% background, 26px brackets, up to 940px wide; the drawer
+(`fundamentals-graph.jsx` 176-230) with `.ft-drawer*` (183-196): 360px, full
+height, left border.
+
+## 3. API design
+
+Props are in `contract.json`. `open` and `onClose` are required: the parent owns
+the state. The component renders nothing when closed.
+
+## 4. Accessibility commitment
+
+`showModal` makes the page inert and keeps Tab inside. Focus enters on the close
+button, or on a child with `autoFocus`, and returns to the opener. Escape, the
+close button and a press that starts and ends on the backdrop close. Checked in
+Chromium: focus in, Tab, Escape, return, backdrop, drag from inside.
+
+## 5. Known limitations
+
+<!-- HUMAN ONLY. -->
+
+## 6. Ratification checklist
+
+<!-- HUMAN ONLY. -->
+
+- [ ] Gates pass (conformity, accessibility, token lint, contrast)
+- [ ] Design sign-off (design lead)
+- [ ] Product adoption clear (consuming side)
+- [ ] Implementation approach reviewed
+
+## 7. Arbitration log
+
+| Date       | Question (as asked)                          | Decision (verbatim)                                                                                                                         | Decided by       |
+| ---------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| 2026-12-15 | Scope and method for the rest of the library | « pars en full autonomie. Le but est de faire toute la librairie, pas sur figma mais de l'avoir rdy en dev / token et composant pour l'IA » | Louis Tinthilier |
+
+Choices made by the agent under that delegation, open to review: 640 pixels for the centred window (the site's 940 holds a two-column drawing);
+the title in `type/h2`; a backdrop of the page colour at 75%, from
+`opacity/ornament`, without the blur; dashed rules between head, body and
+footer; the opener is read while rendering, behind a server guard, because an
+`autoFocus` child takes the focus before any effect runs.

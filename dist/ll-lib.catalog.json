@@ -1212,7 +1212,7 @@
     {
       "name": "LetterNav",
       "category": "navigation",
-      "status": "draft",
+      "status": "stable",
       "description": "A row of square chips, one per letter. A letter with no entry stays visible but is not a link.",
       "useWhen": "Jumping to a letter in a long A to Z list such as the glossary. For the titled sections of a page, use Toc.",
       "renders": [],

@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "LetterNav",
   "rfc": "LetterNav.rfc.md",
@@ -18,7 +18,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "A nav named by label, holding a list. Each link is named Jump to followed by its letter. A letter without a link is plain text.",
     "keyboard": "Tab reaches each link, Enter follows it. All native. Letters without a link are skipped.",
     "decisions": "Chips are 32 pixels square, 8 apart. A letter without a link loses its box, so it differs by shape as well as colour."

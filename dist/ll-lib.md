@@ -97,7 +97,7 @@ They use the bare component name: write `LL.Button` in a page without a build st
 | --- | --- | --- |
 | [ArrowLink](#arrowlink) | A quiet link to the next thing to read, at the foot of a card or a section. For the main action of a page, use Button. | stable |
 | [Breadcrumb](#breadcrumb) | Where the page sits in the site, above its title. For moving through the sections of one page, use Toc. | stable |
-| [LetterNav](#letternav) | Jumping to a letter in a long A to Z list such as the glossary. For the titled sections of a page, use Toc. | draft |
+| [LetterNav](#letternav) | Jumping to a letter in a long A to Z list such as the glossary. For the titled sections of a page, use Toc. | stable |
 | [Menu](#menu) | A short list that opens from a button, in a header or a toolbar: the role guides, the language. For a choice inside a form, use a select field. For two to four views of one content, use Tabs. | draft |
 | [Tabs](#tabs) | Two to four versions of the same content, where people read one at a time: one build per archetype. If they need to compare them, show them all. For links to other pages, use Menu or plain links. | draft |
 | [Toc](#toc) | The contents list of a long page with titled sections, such as a role guide. For a path through the site, use Breadcrumb. For an A to Z list, use LetterNav. | draft |

@@ -106,7 +106,7 @@ They use the bare component name: write `LL.Button` in a page without a build st
 
 | Component | Use it for | Status |
 | --- | --- | --- |
-| [Checkbox](#checkbox) | A yes or no that is submitted with a form, several answers to one question, or a line to tick off a checklist (variant row). For a setting that applies at once, use Switch. For one answer among several, use ChoiceGroup. | draft |
+| [Checkbox](#checkbox) | A yes or no that is submitted with a form, several answers to one question, or a line to tick off a checklist (variant row). For a setting that applies at once, use Switch. For one answer among several, use ChoiceGroup. | stable |
 | [ChoiceGroup](#choicegroup) | One answer among two to six, all visible: a quiz question, a short preference. With a longer list, use SelectField. If several answers can be true, use Checkbox for each. | draft |
 | [SelectField](#selectfield) | One choice in a list of about six or more, or where space is short. With fewer options, or options that need a sentence each, use ChoiceGroup: every answer stays visible. | draft |
 | [Switch](#switch) | A setting that turns on or off and applies at once, with no submit button. If the answer is sent with a form, or ticks off a task, use Checkbox. | draft |

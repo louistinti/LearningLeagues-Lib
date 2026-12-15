@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "Checkbox",
   "rfc": "Checkbox.rfc.md",
@@ -59,7 +59,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "A label element around a native checkbox and its text. With help, the name is the label alone and the help is the description.",
     "keyboard": "Tab reaches it, Space toggles it. All native.",
     "decisions": "The input itself is 24 by 24 pixels and the label around it is clickable too. The tick is a shape, not only a colour, and is drawn with borders so that it stays visible in Windows high contrast. A ticked row keeps its text at 4.5:1 instead of the half opacity of the site."

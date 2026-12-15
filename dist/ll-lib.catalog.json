@@ -466,7 +466,7 @@
     {
       "name": "Checkbox",
       "category": "input",
-      "status": "draft",
+      "status": "stable",
       "description": "A native checkbox with its label. The row variant is the checklist line of the role guides: full width, and struck through once done.",
       "useWhen": "A yes or no that is submitted with a form, several answers to one question, or a line to tick off a checklist (variant row). For a setting that applies at once, use Switch. For one answer among several, use ChoiceGroup.",
       "renders": [],

@@ -1,0 +1,148 @@
+/* DataTable: a framed table with dashed rows. The frame stays put and the
+   table scrolls sideways inside it when it does not fit. */
+.ll-data-table {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  border: 1px solid var(--ll-border);
+  background: var(--ll-surface);
+}
+
+.ll-data-table-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--ll-s-05) var(--ll-s-2);
+  padding: var(--ll-s-2) var(--ll-s-3);
+  border-bottom: 1px dashed var(--ll-rule);
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+/* Alone in its line, the note keeps its side. */
+.ll-data-table-note:only-child {
+  margin-inline-start: auto;
+}
+
+.ll-data-table-scroll {
+  position: relative;
+  overflow-x: auto;
+}
+.ll-data-table-scroll:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: -2px;
+}
+
+.ll-data-table-table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+.ll-data-table-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Text columns keep a readable width, so a table of sentences scrolls instead
+   of collapsing into one word per line. */
+.ll-data-table-cell {
+  box-sizing: border-box;
+  min-width: calc(var(--ll-s-8) * 2);
+  padding: var(--ll-s-15) var(--ll-s-2);
+  border: 0;
+  border-bottom: 1px dashed var(--ll-rule);
+  background: transparent;
+  color: var(--ll-fg-dim);
+  text-align: start;
+  vertical-align: baseline;
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  line-height: var(--ll-type-body-sm-line-height);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+}
+.ll-data-table-cell:first-child {
+  padding-inline-start: var(--ll-s-3);
+}
+.ll-data-table-cell:last-child {
+  padding-inline-end: var(--ll-s-3);
+}
+.ll-data-table-row:last-child > .ll-data-table-cell {
+  border-bottom: 0;
+}
+.ll-data-table-cell--end {
+  text-align: end;
+}
+
+.ll-data-table-name {
+  color: var(--ll-fg);
+  font-family: var(--ll-type-h3-family);
+  font-size: var(--ll-type-h3-size);
+  font-weight: var(--ll-type-h3-weight);
+  font-style: var(--ll-type-h3-style);
+  line-height: var(--ll-type-h3-line-height);
+  letter-spacing: var(--ll-type-h3-tracking);
+}
+.ll-data-table-cell--mono,
+.ll-data-table-th,
+.ll-data-table-you {
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+}
+.ll-data-table-cell--mono {
+  min-width: 0;
+  white-space: nowrap;
+}
+.ll-data-table-th {
+  color: var(--ll-fg-mute);
+  text-transform: uppercase;
+}
+
+.ll-data-table-row--you {
+  background: var(--ll-accent-soft);
+}
+.ll-data-table-row--you > .ll-data-table-cell {
+  color: var(--ll-fg);
+}
+.ll-data-table-row--you > .ll-data-table-name,
+.ll-data-table-you {
+  color: var(--ll-accent);
+}
+.ll-data-table-you {
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Phones: tighter cells. */
+@media (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-data-table-head {
+    padding-inline: var(--ll-s-2);
+  }
+  .ll-data-table-cell {
+    padding-inline: var(--ll-s-1);
+  }
+  .ll-data-table-cell:first-child {
+    padding-inline-start: var(--ll-s-2);
+  }
+  .ll-data-table-cell:last-child {
+    padding-inline-end: var(--ll-s-2);
+  }
+}

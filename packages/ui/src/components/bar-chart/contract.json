@@ -1,0 +1,39 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "BarChart",
+  "rfc": "BarChart.rfc.md",
+  "variants": [],
+  "props": {
+    "label": {
+      "type": "string",
+      "note": "names the chart for screen readers; it is not shown, so put a title above"
+    },
+    "data": {
+      "type": "{ label: string; value: number }[]",
+      "note": "two to eight bars, in display order. A negative or non-finite value draws no bar and its number is still printed. An empty list shows \"No data\""
+    },
+    "max": {
+      "type": "number",
+      "optional": true,
+      "note": "the top of the scale, cut in four; a higher value fills the whole height. Without it, the top is the next round number. 0 or less is ignored"
+    },
+    "format": {
+      "type": "(n: number) => string",
+      "optional": true,
+      "default": "up to 2 decimals, commas for thousands",
+      "note": "writes the printed values and the axis; keep it short and without the unit"
+    },
+    "unit": {
+      "type": "string",
+      "optional": true,
+      "note": "\"%\", \"LP\": shown once above the axis, read after each value"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A visually hidden list named by label, one item per bar such as \"Top: 1.8 KDA\". The whole drawing is hidden from screen readers, so nothing is read twice.",
+    "keyboard": "Nothing to do: nothing is focusable and nothing is hidden behind a hover.",
+    "decisions": "A list rather than a table: two columns do not need cell navigation, and a list needs no header words from the library. Text sits outside any viewBox, so it keeps its size at every width and at 200% zoom."
+  }
+}

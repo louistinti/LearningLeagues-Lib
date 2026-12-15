@@ -1,0 +1,117 @@
+/* LineChart: positions are SVG attributes in percent. Only the line sits in a
+   stretched viewBox, with a stroke that does not scale; the text never does. */
+.ll-line-chart {
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+}
+.ll-line-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--ll-s-8) * 2);
+  border: 1px dashed var(--ll-border);
+}
+
+/* Read, not seen. */
+.ll-line-chart-read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  list-style: none;
+}
+
+.ll-line-chart-drawing {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--ll-s-125);
+  padding-top: var(--ll-s-1);
+}
+
+/* Every tick is zero high and centred on its line, so equal gaps are exact. */
+.ll-line-chart-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ll-line-chart-tick {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 0;
+  white-space: nowrap;
+}
+
+.ll-line-chart-plot {
+  display: block;
+  width: 100%;
+  height: calc(var(--ll-s-8) * 2);
+  overflow: visible;
+}
+.ll-line-chart-frame {
+  overflow: visible;
+}
+.ll-line-chart-grid {
+  stroke: var(--ll-rule);
+  stroke-width: 1px;
+  stroke-dasharray: 3 3;
+}
+.ll-line-chart-line {
+  stroke: var(--ll-accent);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+}
+.ll-line-chart-mark {
+  fill: var(--ll-bg);
+  stroke: var(--ll-accent);
+  stroke-width: 1.25px;
+}
+.ll-line-chart-end {
+  fill: var(--ll-accent);
+}
+
+.ll-line-chart-last {
+  position: relative;
+}
+.ll-line-chart-room {
+  visibility: hidden;
+  white-space: nowrap;
+}
+.ll-line-chart-last-drawing {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ll-line-chart-value {
+  fill: var(--ll-fg);
+}
+
+.ll-line-chart-labels {
+  grid-column: 2;
+  display: block;
+  width: 100%;
+  height: var(--ll-s-2);
+  margin-top: var(--ll-s-1);
+  overflow: visible;
+}
+.ll-line-chart-label {
+  fill: var(--ll-fg-mute);
+  text-transform: uppercase;
+}

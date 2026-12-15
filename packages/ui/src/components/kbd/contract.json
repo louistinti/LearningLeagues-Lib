@@ -1,0 +1,19 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "Kbd",
+  "rfc": "Kbd.rfc.md",
+  "variants": [],
+  "props": {
+    "keys": {
+      "type": "string[]",
+      "note": "the keys pressed together, in order, such as [\"Ctrl\", \"K\"]; an empty list renders nothing"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A kbd for the combination holding one kbd per key. The plus between them is real text, so it reads \"Ctrl + K\".",
+    "keyboard": "Nothing to do: it only names keys. The page owns the shortcut.",
+    "decisions": "Keys are written as given, never put in capitals, because some screen readers spell out words in capitals."
+  }
+}

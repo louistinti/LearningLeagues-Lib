@@ -1,0 +1,106 @@
+/* Stat: one figure with its label. No frame and no padding: the page builds
+   the card or the row around it. It is positioned to hold the hidden trend
+   word. */
+.ll-stat {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ll-s-1);
+  min-width: 0;
+  margin: 0;
+}
+
+.ll-stat-label,
+.ll-stat-note {
+  margin: 0;
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  overflow-wrap: anywhere;
+}
+.ll-stat-label {
+  color: var(--ll-fg-mute);
+  text-transform: uppercase;
+}
+.ll-stat--lg .ll-stat-label {
+  order: 1;
+}
+
+.ll-stat-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--ll-s-05);
+  margin: 0;
+  color: var(--ll-fg);
+}
+/* type/h1-italic set upright: the italic is kept for the unit. */
+.ll-stat-number {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--ll-type-h1-italic-family);
+  font-size: var(--ll-type-h1-italic-size);
+  font-weight: var(--ll-type-h1-italic-weight);
+  font-style: normal;
+  line-height: var(--ll-type-h1-italic-line-height);
+  letter-spacing: var(--ll-type-h1-italic-tracking);
+}
+.ll-stat--lg .ll-stat-number {
+  font-family: var(--ll-type-display-family);
+  font-size: var(--ll-type-display-size);
+  font-weight: var(--ll-type-display-weight);
+  font-style: var(--ll-type-display-style);
+  line-height: var(--ll-type-display-line-height);
+  letter-spacing: var(--ll-type-display-tracking);
+}
+.ll-stat-unit {
+  color: var(--ll-accent);
+  font-family: var(--ll-type-h2-family);
+  font-size: var(--ll-type-h2-size);
+  font-weight: var(--ll-type-h2-weight);
+  font-style: var(--ll-type-h1-italic-style);
+  line-height: var(--ll-type-h2-line-height);
+  letter-spacing: var(--ll-type-h2-tracking);
+}
+.ll-stat--lg .ll-stat-unit {
+  font-family: var(--ll-type-h1-italic-family);
+  font-size: var(--ll-type-h1-italic-size);
+  font-weight: var(--ll-type-h1-italic-weight);
+  line-height: var(--ll-type-h1-italic-line-height);
+  letter-spacing: var(--ll-type-h1-italic-tracking);
+}
+
+.ll-stat-note {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ll-s-05);
+  color: var(--ll-fg-dim);
+}
+.ll-stat-note--up {
+  color: var(--ll-success);
+}
+.ll-stat-note--down {
+  color: var(--ll-danger);
+}
+.ll-stat-note-text {
+  min-width: 0;
+}
+.ll-stat-mark {
+  display: block;
+  flex: none;
+  width: var(--ll-s-1);
+  height: var(--ll-s-1);
+}
+/* Read, not seen: the mark already shows it. */
+.ll-stat-trend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

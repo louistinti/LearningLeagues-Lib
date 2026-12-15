@@ -1,0 +1,28 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "Badge",
+  "rfc": "Badge.rfc.md",
+  "variants": ["outline", "soft"],
+  "props": {
+    "children": { "type": "ReactNode", "note": "one or two words, in normal case" },
+    "tone": {
+      "type": "\"neutral\" | \"accent\" | \"success\" | \"danger\" | \"warn\"",
+      "default": "neutral",
+      "optional": true,
+      "note": "the colour of the text; accent follows the page accent, warn is always amber"
+    },
+    "variant": {
+      "type": "\"outline\" | \"soft\"",
+      "default": "outline",
+      "optional": true,
+      "note": "a 1px border, or a tinted fill without a visible border; both have the same size"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "One span of text. No role, no ARIA. Screen readers read the word in the author's casing.",
+    "keyboard": "Nothing to do: a badge is never focusable.",
+    "decisions": "The tone never carries the meaning alone: the word does. Neutral soft sits on the raised surface and warn soft on the accent soft fill, because no soft token exists for them."
+  }
+}

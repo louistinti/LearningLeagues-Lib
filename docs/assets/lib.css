@@ -893,6 +893,37 @@
   pointer-events: auto;
 }
 
+/* Centred: one column, for a card built around an icon or a portrait. */
+.ll-card--center .ll-card-head {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+.ll-card--center .ll-card-meta {
+  grid-column: 1;
+  grid-row: auto;
+  margin-top: var(--ll-s-1);
+  padding-left: 0;
+}
+.ll-card--center .ll-card-content {
+  text-align: center;
+}
+.ll-card--center .ll-card-meta {
+  text-align: center;
+}
+.ll-card--center .ll-card-footer {
+  justify-content: center;
+}
+
+/* Read, not seen. */
+.ll-card-hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Checkbox: the native input is the 24 pixel target; its pseudo-elements draw
    the 16 pixel box and the tick. Both are borders, so they stay visible when
    the system forces its own colours. */
@@ -1415,6 +1446,60 @@ li + li > .ll-checkbox--row {
   }
 }
 
+/* Stacked: on phones each row is a block, its name first, then one line per
+   column with the column's label. The head row stays for screen readers. */
+.ll-data-table-label {
+  display: none;
+}
+@media (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-data-table--stacked :is(.ll-data-table-table, tbody, .ll-data-table-row) {
+    display: block;
+  }
+  .ll-data-table--stacked thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ll-data-table--stacked .ll-data-table-row {
+    padding: var(--ll-s-2);
+    border-bottom: 1px dashed var(--ll-rule);
+  }
+  .ll-data-table--stacked .ll-data-table-row:last-child {
+    border-bottom: 0;
+  }
+  .ll-data-table--stacked .ll-data-table-row > .ll-data-table-cell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: baseline;
+    justify-items: start;
+    gap: var(--ll-s-15);
+    min-width: 0;
+    padding: var(--ll-s-05) 0;
+    border: 0;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ll-data-table--stacked .ll-data-table-row > .ll-data-table-name {
+    display: block;
+    padding-bottom: var(--ll-s-1);
+  }
+  .ll-data-table--stacked .ll-data-table-label {
+    display: block;
+    color: var(--ll-fg-mute);
+    font-family: var(--ll-type-meta-family);
+    font-size: var(--ll-type-meta-size);
+    font-weight: var(--ll-type-meta-weight);
+    font-style: var(--ll-type-meta-style);
+    line-height: var(--ll-type-meta-line-height);
+    letter-spacing: var(--ll-type-meta-tracking);
+    text-transform: uppercase;
+  }
+}
+
 /* DescriptionList: one term and its text per row. The term column is a
    multiple of a spacing step: 96 pixels for spec, 200 for glossary. The text
    drops under the term when the container leaves it too little room. */
@@ -1516,6 +1601,9 @@ li + li > .ll-checkbox--row {
   border-radius: 0;
   color: var(--ll-fg);
   overflow-wrap: anywhere;
+}
+.ll-dialog--lg {
+  --dialog-width: calc(var(--ll-s-8) * 15);
 }
 .ll-dialog--side {
   --dialog-width: calc(var(--ll-s-5) * 9);
@@ -1822,6 +1910,23 @@ html:has(.ll-dialog[data-gutter]:modal) {
   color: var(--ll-fg);
 }
 
+/* Direct child of a grid: the title, symptom, cause and fix of one row of
+   cards start on the same lines. Without a grid around it, nothing changes. */
+.ll-error-card--aligned {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.ll-error-card--aligned .ll-error-card-head {
+  align-content: flex-start;
+}
+.ll-error-card--aligned .ll-error-card-list {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}
+
 /* Eyebrow: Eyebrow.rfc.md §3–§4, design node 80:7 (component set `Eyebrow`,
    variants Tone=Dim 80:3 / Tone=Accent 80:5). One recipe: the type/meta
    text style (11px / 400 / 0.06em, RFC §7 Q2, 2026-09-16, and Q7,
@@ -1997,7 +2102,8 @@ html:has(.ll-dialog[data-gutter]:modal) {
   border-radius: 0;
   cursor: pointer;
 }
-.ll-icon-button:hover {
+.ll-icon-button:hover,
+.ll-icon-button[aria-expanded="true"] {
   color: var(--ll-accent);
   border-color: var(--ll-accent);
 }
@@ -3660,7 +3766,8 @@ html:has(.ll-dialog[data-gutter]:modal) {
   outline: 2px solid var(--ll-accent);
   outline-offset: 3px;
 }
-.ll-icon-button.ll-docs-force-hover {
+.ll-icon-button.ll-docs-force-hover,
+.ll-icon-button[aria-expanded="true"] {
   color: var(--ll-accent);
   border-color: var(--ll-accent);
 }

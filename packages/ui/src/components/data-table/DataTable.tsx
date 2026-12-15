@@ -21,6 +21,7 @@ export interface DataTableProps {
   columns: DataTableColumn[];
   rows: DataTableRow[];
   note?: React.ReactNode;
+  stacked?: boolean;
 }
 
 function dataTableCellClass(column: DataTableColumn): string {
@@ -33,7 +34,14 @@ function dataTableCellClass(column: DataTableColumn): string {
     .join(" ");
 }
 
-export function DataTable({ caption, hideCaption = false, columns, rows, note }: DataTableProps) {
+export function DataTable({
+  caption,
+  hideCaption = false,
+  columns,
+  rows,
+  note,
+  stacked = false,
+}: DataTableProps) {
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = React.useState(false);
   const [hasMore, setHasMore] = React.useState(false);
@@ -60,7 +68,7 @@ export function DataTable({ caption, hideCaption = false, columns, rows, note }:
   const hasNote = note !== undefined && note !== null && note !== false && note !== "";
 
   return (
-    <div className={`ll-data-table${hasMore ? " ll-data-table--more" : ""}`}>
+    <div className={`ll-data-table${stacked ? " ll-data-table--stacked" : ""}`}>
       {(!hideCaption || hasNote) && (
         <div className="ll-data-table-head">
           {/* The real caption is in the table; this copy is for the eye. */}
@@ -76,26 +84,39 @@ export function DataTable({ caption, hideCaption = false, columns, rows, note }:
         tabIndex={scrolls ? 0 : undefined}
         onScroll={(e) => readEnd(e.currentTarget)}
       >
-        <table className="ll-data-table-table">
+        {/* Stacked rows are blocks, and a browser drops the table meaning of a
+            block: the roles keep it. */}
+        <table className="ll-data-table-table" role="table">
           <caption className="ll-data-table-caption">{caption}</caption>
-          <thead>
-            <tr>
+          <thead role="rowgroup">
+            <tr role="row">
               {columns.map((c) => (
-                <th key={c.key} scope="col" className={`${dataTableCellClass(c)} ll-data-table-th`}>
+                <th
+                  key={c.key}
+                  scope="col"
+                  role="columnheader"
+                  className={`${dataTableCellClass(c)} ll-data-table-th`}
+                >
                   {c.label}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {rows.map((row) => (
               <tr
                 key={row.id}
+                role="row"
                 className={`ll-data-table-row${row.highlight ? " ll-data-table-row--you" : ""}`}
               >
                 {columns.map((c) => {
                   const content = (
                     <>
+                      {stacked && !c.rowHeader && (
+                        <span className="ll-data-table-label" aria-hidden="true">
+                          {c.label}
+                        </span>
+                      )}
                       {row.cells[c.key]}
                       {row.highlight && c.key === markKey && (
                         <span className="ll-data-table-you"> · You</span>
@@ -106,12 +127,13 @@ export function DataTable({ caption, hideCaption = false, columns, rows, note }:
                     <th
                       key={c.key}
                       scope="row"
+                      role="rowheader"
                       className={`${dataTableCellClass(c)} ll-data-table-name`}
                     >
                       {content}
                     </th>
                   ) : (
-                    <td key={c.key} className={dataTableCellClass(c)}>
+                    <td key={c.key} role="cell" className={dataTableCellClass(c)}>
                       {content}
                     </td>
                   );

@@ -83,3 +83,16 @@ test("without a title it is a plain box: no heading, no empty part", async () =>
   assert.equal(root.textContent, "A panel.");
   await unmount();
 });
+
+test("external opens a new tab and says so in the name", async () => {
+  const { root, unmount } = await mountComponent(DIR, "Card", {
+    title: "Wave control, the video",
+    href: "https://example.com/video",
+    external: true,
+  });
+  const link = root.querySelector("a") as HTMLAnchorElement;
+  assert.equal(link.target, "_blank");
+  assert.match(link.rel, /noopener/);
+  assert.equal(link.textContent, "Wave control, the video (opens in a new tab)");
+  await unmount();
+});

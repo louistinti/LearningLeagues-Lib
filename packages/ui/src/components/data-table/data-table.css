@@ -163,3 +163,57 @@
     padding-inline-end: var(--ll-s-2);
   }
 }
+
+/* Stacked: on phones each row is a block, its name first, then one line per
+   column with the column's label. The head row stays for screen readers. */
+.ll-data-table-label {
+  display: none;
+}
+@media (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-data-table--stacked :is(.ll-data-table-table, tbody, .ll-data-table-row) {
+    display: block;
+  }
+  .ll-data-table--stacked thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ll-data-table--stacked .ll-data-table-row {
+    padding: var(--ll-s-2);
+    border-bottom: 1px dashed var(--ll-rule);
+  }
+  .ll-data-table--stacked .ll-data-table-row:last-child {
+    border-bottom: 0;
+  }
+  .ll-data-table--stacked .ll-data-table-row > .ll-data-table-cell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: baseline;
+    justify-items: start;
+    gap: var(--ll-s-15);
+    min-width: 0;
+    padding: var(--ll-s-05) 0;
+    border: 0;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ll-data-table--stacked .ll-data-table-row > .ll-data-table-name {
+    display: block;
+    padding-bottom: var(--ll-s-1);
+  }
+  .ll-data-table--stacked .ll-data-table-label {
+    display: block;
+    color: var(--ll-fg-mute);
+    font-family: var(--ll-type-meta-family);
+    font-size: var(--ll-type-meta-size);
+    font-weight: var(--ll-type-meta-weight);
+    font-style: var(--ll-type-meta-style);
+    line-height: var(--ll-type-meta-line-height);
+    letter-spacing: var(--ll-type-meta-tracking);
+    text-transform: uppercase;
+  }
+}

@@ -80,3 +80,20 @@
 .ll-error-card-text b {
   color: var(--ll-fg);
 }
+
+/* Direct child of a grid: the title, symptom, cause and fix of one row of
+   cards start on the same lines. Without a grid around it, nothing changes. */
+.ll-error-card--aligned {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.ll-error-card--aligned .ll-error-card-head {
+  align-content: flex-start;
+}
+.ll-error-card--aligned .ll-error-card-list {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}

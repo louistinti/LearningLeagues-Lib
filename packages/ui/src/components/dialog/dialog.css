@@ -15,6 +15,9 @@
   color: var(--ll-fg);
   overflow-wrap: anywhere;
 }
+.ll-dialog--lg {
+  --dialog-width: calc(var(--ll-s-8) * 15);
+}
 .ll-dialog--side {
   --dialog-width: calc(var(--ll-s-5) * 9);
 }

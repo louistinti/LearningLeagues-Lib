@@ -90,3 +90,22 @@ test("the frame is a named tab stop only while the table overflows", async () =>
     delete g.ResizeObserver;
   }
 });
+
+test("stacked rows keep the table roles, and the repeated labels are for the eye only", async () => {
+  const { root, unmount } = await mountComponent(DIR, "DataTable", {
+    caption: "Matchups",
+    stacked: true,
+    columns: [
+      { key: "name", label: "Matchup", rowHeader: true },
+      { key: "win", label: "You win if" },
+    ],
+    rows: [{ id: "1", cells: { name: "Blitzcrank", win: "You stay behind minions." } }],
+  });
+  assert.equal(root.querySelector("table")?.getAttribute("role"), "table");
+  assert.equal(root.querySelector("td")?.getAttribute("role"), "cell");
+  assert.equal(root.querySelector("tbody th")?.getAttribute("role"), "rowheader");
+  const label = root.querySelector("td .ll-data-table-label");
+  assert.equal(label?.textContent, "You win if");
+  assert.equal(label?.getAttribute("aria-hidden"), "true");
+  await unmount();
+});

@@ -50,3 +50,6 @@ A native button or link, named by the required `label`. 40 pixels square.
 
 Choices made by the agent under that delegation, open to review: one size, 40
 pixels (`s-5`), for the 34 and 44 the site uses today.
+
+Added when the site adopted the library (2026-12-15): `expanded`. The page had to keep
+its own markup without it.

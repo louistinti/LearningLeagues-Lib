@@ -5,16 +5,34 @@
   "rfc": "IconButton.rfc.md",
   "variants": [],
   "props": {
-    "icon": { "type": "IconName", "note": "any name of the Icon component" },
-    "label": { "type": "string", "note": "what the button does, read by screen readers" },
-    "href": { "type": "string", "optional": true, "note": "renders a link instead of a button" },
+    "icon": {
+      "type": "IconName",
+      "note": "any name of the Icon component"
+    },
+    "label": {
+      "type": "string",
+      "note": "what the button does, read by screen readers"
+    },
+    "href": {
+      "type": "string",
+      "optional": true,
+      "note": "renders a link instead of a button"
+    },
     "type": {
       "type": "\"button\" | \"submit\" | \"reset\"",
       "default": "button",
       "optional": true,
       "note": "ignored with href"
     },
-    "onClick": { "type": "(e: MouseEvent) => void", "optional": true }
+    "onClick": {
+      "type": "(e: MouseEvent) => void",
+      "optional": true
+    },
+    "expanded": {
+      "type": "boolean",
+      "optional": true,
+      "note": "for a button that opens something in the page, such as the menu of a phone: true while it is open. Not with href"
+    }
   },
   "a11y": {
     "status": "pending",

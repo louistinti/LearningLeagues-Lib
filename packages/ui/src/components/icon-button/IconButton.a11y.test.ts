@@ -32,3 +32,16 @@ test("with href it is a link and carries no button type", async () => {
   assert.equal(root.getAttribute("type"), null);
   await unmount();
 });
+
+test("expanded is announced only when given", async () => {
+  const open = await mountComponent(DIR, "IconButton", {
+    icon: "menu",
+    label: "Menu",
+    expanded: false,
+  });
+  assert.equal(open.root.getAttribute("aria-expanded"), "false");
+  await open.unmount();
+  const plain = await mountComponent(DIR, "IconButton", { icon: "close", label: "Close" });
+  assert.equal(plain.root.getAttribute("aria-expanded"), null);
+  await plain.unmount();
+});

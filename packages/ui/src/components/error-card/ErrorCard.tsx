@@ -9,6 +9,7 @@ export interface ErrorCardProps {
   num?: string;
   headingLevel?: 2 | 3 | 4;
   labels?: { symptom?: string; cause?: string; fix?: string };
+  alignRows?: boolean;
 }
 
 export function ErrorCard({
@@ -19,6 +20,7 @@ export function ErrorCard({
   num,
   headingLevel = 3,
   labels = {},
+  alignRows = false,
 }: ErrorCardProps) {
   const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
   const rows: [string, React.ReactNode][] = [
@@ -27,7 +29,7 @@ export function ErrorCard({
     [labels.fix ?? "Fix", fix],
   ];
   return (
-    <article className="ll-error-card">
+    <article className={`ll-error-card${alignRows ? " ll-error-card--aligned" : ""}`}>
       <div className="ll-error-card-head">
         {num ? (
           <span className="ll-error-card-num" aria-hidden="true">

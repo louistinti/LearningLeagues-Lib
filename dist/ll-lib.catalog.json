@@ -756,7 +756,7 @@
     {
       "name": "Dialog",
       "category": "layout",
-      "status": "draft",
+      "status": "stable",
       "description": "A modal window, or a panel docked to the right edge. It takes the focus, keeps it, and gives it back on close. The page behind cannot be scrolled or reached.",
       "useWhen": "Something that needs the reader's whole attention before they go back to the page: a detail view, a confirmation, a short form. For content that can stay in the page use Card, for one term use Gloss.",
       "renders": [

@@ -529,9 +529,9 @@
 </div>
 </nav>
 <main id="main">
-<h1>Dialog <span class="badge badge--draft">draft</span></h1>
+<h1>Dialog <span class="badge badge--stable">stable</span></h1>
 <p>A modal window, or a panel docked to the right edge. It takes the focus, keeps it, and gives it back on close. The page behind cannot be scrolled or reached.</p>
-<p class="facts">Variants: <code>center</code> <code>side</code> · A11y: <span class="badge badge--pending">pending</span></p>
+<p class="facts">Variants: <code>center</code> <code>side</code> · A11y: <span class="badge badge--pass">pass</span></p>
 
 <p class="meta-links">RFC: <code>Dialog.rfc.md</code></p>
 <h2 id="examples">Examples</h2>
@@ -691,7 +691,7 @@ const [open, setOpen] = React.useState(false);
       </tr>
   </tbody>
 </table>
-<h2 id="accessibility">Accessibility <span class="badge badge--pending">pending</span></h2>
+<h2 id="accessibility">Accessibility <span class="badge badge--pass">pass</span></h2>
 <dl class="a11y">
     <div><dt>Semantic structure</dt><dd>A native dialog opened with showModal and named by its h2 title. The page behind is inert. A body that scrolls becomes a focusable group with the same name.</dd></div>
     <div><dt>Keyboard</dt><dd>Opening moves the focus to the close button, or to a child with autoFocus. Tab stays inside the dialog (the browser's own controls excepted). Escape closes. Closing returns the focus to the element that had it.</dd></div>

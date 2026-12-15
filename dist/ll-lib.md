@@ -142,7 +142,7 @@ They use the bare component name: write `LL.Button` in a page without a build st
 | [Icon](#icon) | A small line drawing next to a word, in the colour of that word. For a button that shows only an icon, use IconButton. | stable |
 | [LineChart](#linechart) | One value that changes over time: LP over a season, win rate per patch. For separate categories use BarChart, for the latest figure alone use Stat. | draft |
 | [MetaStrip](#metastrip) | The row of short facts at the foot of a hero: difficulty, read time, patch. | stable |
-| [RankedList](#rankedlist) | Results in order, best first, where the gap between them matters: quiz scores per role, top champions. For several columns use DataTable, for values without a ranking use BarChart. | draft |
+| [RankedList](#rankedlist) | Results in order, best first, where the gap between them matters: quiz scores per role, top champions. For several columns use DataTable, for values without a ranking use BarChart. | stable |
 | [Stat](#stat) | One figure people should notice: a win rate, games played, an average. For several values to compare use DataTable or BarChart, for progress towards an end use ProgressBar. | draft |
 | [TierBadge](#tierbadge) | A League of Legends rank, from Iron to Challenger, in a table, a profile or a text row. For any other short label use Badge. | draft |
 

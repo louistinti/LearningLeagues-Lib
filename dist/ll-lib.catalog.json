@@ -1623,7 +1623,7 @@
     {
       "name": "RankedList",
       "category": "data-display",
-      "status": "draft",
+      "status": "stable",
       "description": "An ordered list where each row shows its position, a label, a thin bar and the value as text. The first row takes the accent.",
       "useWhen": "Results in order, best first, where the gap between them matters: quiz scores per role, top champions. For several columns use DataTable, for values without a ranking use BarChart.",
       "renders": [],

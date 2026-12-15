@@ -1,0 +1,88 @@
+/* Switch: the native input is the track; the thumb moves from the start to the
+   end. The thumb is a solid border, so it stays visible when the system forces
+   its own colours. */
+.ll-switch {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ll-s-15);
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  cursor: pointer;
+}
+.ll-switch-control {
+  box-sizing: border-box;
+  position: relative;
+  flex: none;
+  width: var(--ll-s-5);
+  height: var(--ll-s-3);
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: var(--ll-bg);
+  border: 1px solid var(--ll-fg-mute);
+  border-radius: 0;
+  cursor: inherit;
+}
+.ll-switch-control::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  width: var(--ll-s-2);
+  height: var(--ll-s-2);
+  border: var(--ll-s-1) solid var(--ll-fg-mute);
+}
+.ll-switch-control:checked {
+  border-color: var(--ll-accent);
+}
+.ll-switch-control:checked::before {
+  inset-inline: auto 3px;
+  border-color: var(--ll-accent);
+}
+.ll-switch:hover .ll-switch-control:enabled {
+  border-color: var(--ll-accent);
+}
+.ll-switch-control:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-switch-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-switch-label {
+  color: var(--ll-fg-dim);
+  font-family: var(--ll-type-body-family);
+  font-size: var(--ll-type-body-size);
+  font-weight: var(--ll-type-body-weight);
+  font-style: var(--ll-type-body-style);
+  letter-spacing: var(--ll-type-body-tracking);
+  line-height: var(--ll-type-body-line-height);
+}
+.ll-switch-help {
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-body-sm-family);
+  font-size: var(--ll-type-body-sm-size);
+  font-weight: var(--ll-type-body-sm-weight);
+  font-style: var(--ll-type-body-sm-style);
+  letter-spacing: var(--ll-type-body-sm-tracking);
+  line-height: var(--ll-type-body-sm-line-height);
+}
+.ll-switch:has(.ll-switch-control:disabled) {
+  cursor: not-allowed;
+}
+.ll-switch-control:disabled {
+  border-color: var(--ll-border);
+}
+.ll-switch-control:disabled::before {
+  border-color: var(--ll-fg-mute);
+}
+.ll-switch-control:disabled ~ .ll-switch-text .ll-switch-label {
+  color: var(--ll-fg-mute);
+}

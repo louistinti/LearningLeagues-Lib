@@ -133,6 +133,33 @@
       "fg": "Semantic/status/danger",
       "bg": "Semantic/surface/raised",
       "usage": "normal-text"
+    },
+    {
+      "fg": "Semantic/status/success",
+      "bg": "Semantic/surface/default",
+      "usage": "normal-text"
+    },
+    {
+      "fg": "Semantic/status/warn",
+      "bg": "Semantic/surface/default",
+      "usage": "normal-text"
+    },
+    {
+      "fg": "Semantic/status/warn",
+      "bg": "Semantic/accent/soft",
+      "base": "Semantic/surface/default",
+      "usage": "normal-text"
+    },
+    {
+      "fg": "Semantic/fg/default",
+      "bg": "Semantic/accent/soft",
+      "base": "Semantic/surface/default",
+      "usage": "normal-text"
+    },
+    {
+      "fg": "Semantic/fg/mute",
+      "bg": "Semantic/border/soft",
+      "usage": "ui-component"
     }
   ]
 }

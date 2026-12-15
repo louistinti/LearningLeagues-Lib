@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "Icon",
   "rfc": "Icon.rfc.md",
@@ -23,7 +23,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "One svg. Without a label it carries aria-hidden and no role. With a label it has role img and that name.",
     "keyboard": "Nothing to do: an icon is never focusable.",
     "decisions": "Colour comes from the surrounding text, so its contrast is that text's contrast."

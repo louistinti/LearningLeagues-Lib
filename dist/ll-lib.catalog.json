@@ -1061,7 +1061,7 @@
     {
       "name": "Icon",
       "category": "data-display",
-      "status": "draft",
+      "status": "stable",
       "description": "The library's line icons, drawn on one 24-unit grid and coloured by the text around them. Decorative by default; a label turns the icon into an image with a name.",
       "useWhen": "A small line drawing next to a word, in the colour of that word. For a button that shows only an icon, use IconButton.",
       "renders": [],

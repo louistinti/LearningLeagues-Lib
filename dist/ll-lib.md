@@ -128,7 +128,7 @@ They use the bare component name: write `LL.Button` in a page without a build st
 | [Callout](#callout) | One takeaway set apart from the prose: a key concept, a pro tip or a trap to avoid. | stable |
 | [EmptyState](#emptystate) | The place of a list, a table or a result that has nothing to show yet, with what to do next. For a message about what just happened use Notice, for a tip next to content use Callout. | draft |
 | [Notice](#notice) | A message of the product about what just happened or needs attention: settings saved, connection lost, patch out of date. For advice inside a guide use Callout, for one field use its error prop. | draft |
-| [ProgressBar](#progressbar) | How far a known task has gone: a checklist, a quiz, an XP rail. Not a measurement or a score. | draft |
+| [ProgressBar](#progressbar) | How far a known task has gone: a checklist, a quiz, an XP rail. Not a measurement or a score. | stable |
 
 ### data-display
 

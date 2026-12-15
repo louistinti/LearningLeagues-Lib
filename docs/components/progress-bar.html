@@ -529,9 +529,9 @@
 </div>
 </nav>
 <main id="main">
-<h1>ProgressBar <span class="badge badge--draft">draft</span></h1>
+<h1>ProgressBar <span class="badge badge--stable">stable</span></h1>
 <p>The thin bar that tells how far a task has got: a 4px border/soft track holding an accent fill whose length is value / max. Always announced as a named progressbar with a readable value; no states, no animation — the parent places it and prints the counter beside it.</p>
-<p class="facts">Variants: — · A11y: <span class="badge badge--pending">pending</span></p>
+<p class="facts">Variants: — · A11y: <span class="badge badge--pass">pass</span></p>
 <p class="notes">No states: nothing hovers, nothing focuses (RFC §3.3). value is clamped to [0, max]; a max ≤ 0 or a non-finite value draws an empty fill and announces 0 (RFC §3.5 point 5). The fill is an aria-hidden SVG rect whose width attribute is value / max — no inline style (RFC §3.4).</p>
 <p class="meta-links">RFC: <code>ProgressBar.rfc.md</code> · Figma node: <a href="https://www.figma.com/design/6zp7CvEjdiFXzwh6ZGGwB8/Lib?node-id=106-31"><code>106:31</code></a></p>
 <h2 id="examples">Examples</h2>
@@ -642,7 +642,7 @@
       </tr>
   </tbody>
 </table>
-<h2 id="accessibility">Accessibility <span class="badge badge--pending">pending</span></h2>
+<h2 id="accessibility">Accessibility <span class="badge badge--pass">pass</span></h2>
 <dl class="a11y">
     <div><dt>Semantic structure</dt><dd>Exactly one &lt;div class=&quot;ll-progress-bar&quot; role=&quot;progressbar&quot;&gt; carrying an accessible name (aria-label from label, or aria-labelledby from labelledBy — exactly one), aria-valuemin=&quot;0&quot;, aria-valuemax, aria-valuenow (the clamped value) and aria-valuetext (valueText, required) on every render (RFC §3.4, §4.1). Its only child is an aria-hidden &lt;svg&gt; holding one &lt;rect class=&quot;ll-progress-bar-fill&quot;&gt; whose width attribute is value / max; no text of its own. Always announced — no decorative mode (§7 Q5). No live region: a value changes as the result of the user's own action and is read on request.</dd></div>
     <div><dt>Keyboard</dt><dd>Nothing to do: a progressbar is not interactive and nothing is focusable — no a, button, input or tabindex is rendered by the component (RFC §3.3, §4.2); the local suite asserts it.</dd></div>

@@ -1,0 +1,153 @@
+/* Dialog: one frame, centred or docked to the right edge. The widths are the
+   site's 640 and 360 pixels, as steps of the spacing ladder. */
+.ll-dialog {
+  --dialog-width: calc(var(--ll-s-8) * 10);
+  box-sizing: border-box;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--dialog-width);
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  border-radius: 0;
+  color: var(--ll-fg);
+  overflow-wrap: anywhere;
+}
+.ll-dialog--side {
+  --dialog-width: calc(var(--ll-s-5) * 9);
+}
+/* Keyed on the attribute, so a closed dialog keeps its native display: none. */
+.ll-dialog[open] {
+  display: flex;
+}
+
+/* Before the script runs, and in a static render: a plain block in the flow. */
+.ll-dialog:not(:modal) {
+  position: relative;
+  inset: auto;
+}
+
+.ll-dialog:modal {
+  position: fixed;
+  inset: 0;
+  width: calc(100% - 2 * var(--ll-s-2));
+  height: fit-content;
+  max-height: calc(100dvh - 2 * var(--ll-s-2));
+  margin: auto;
+}
+.ll-dialog--side:modal {
+  width: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  border-width: 0 0 0 1px;
+}
+.ll-dialog::backdrop {
+  background: var(--ll-bg);
+  opacity: calc(1 - var(--ll-opacity-ornament));
+}
+html:has(.ll-dialog:modal) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* Corner brackets, as on the Card. */
+.ll-dialog::before,
+.ll-dialog::after {
+  content: "";
+  position: absolute;
+  width: var(--ll-s-275);
+  height: var(--ll-s-275);
+  border: 0 solid var(--ll-accent);
+  pointer-events: none;
+}
+.ll-dialog::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+.ll-dialog::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 1px 1px 0;
+}
+.ll-dialog--side:modal::before {
+  top: 0;
+}
+.ll-dialog--side:modal::after {
+  right: 0;
+  bottom: 0;
+}
+
+/* The close button moves above the title when the longest word of the title
+   does not fit beside it. wrap-reverse also turns flex-end into the top. */
+.ll-dialog-head {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap-reverse;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: var(--ll-s-2);
+  padding: var(--ll-s-3);
+}
+.ll-dialog-heading {
+  flex: 1 1 min-content;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.ll-dialog-eyebrow {
+  display: flex;
+  margin-bottom: var(--ll-s-1);
+}
+.ll-dialog-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--ll-type-h2-family);
+  font-size: var(--ll-type-h2-size);
+  font-weight: var(--ll-type-h2-weight);
+  font-style: var(--ll-type-h2-style);
+  line-height: var(--ll-type-h2-line-height);
+  letter-spacing: var(--ll-type-h2-tracking);
+  text-transform: var(--ll-type-h2-case);
+  color: var(--ll-fg);
+}
+
+.ll-dialog-body {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-color: var(--ll-fg-mute) var(--ll-surface);
+  padding: var(--ll-s-3);
+  border-top: 1px dashed var(--ll-rule);
+  font-family: var(--ll-type-body-family);
+  font-size: var(--ll-type-body-size);
+  font-weight: var(--ll-type-body-weight);
+  font-style: var(--ll-type-body-style);
+  line-height: var(--ll-type-body-line-height);
+  letter-spacing: var(--ll-type-body-tracking);
+  text-transform: var(--ll-type-body-case);
+  color: var(--ll-fg-dim);
+}
+.ll-dialog-body:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: -2px;
+}
+.ll-dialog-content strong,
+.ll-dialog-content b {
+  color: var(--ll-fg);
+}
+
+.ll-dialog-footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ll-s-15);
+  padding: var(--ll-s-2) var(--ll-s-3);
+  border-top: 1px dashed var(--ll-rule);
+}

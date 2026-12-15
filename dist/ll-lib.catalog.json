@@ -1175,7 +1175,7 @@
     {
       "name": "Kbd",
       "category": "typography",
-      "status": "draft",
+      "status": "stable",
       "description": "Small mono keycaps inside running text. Several keys are one combination, pressed together and joined by a plus.",
       "useWhen": "A key or a key combination named in a sentence or a hint line. For a short label that is not a key use Badge.",
       "renders": [],

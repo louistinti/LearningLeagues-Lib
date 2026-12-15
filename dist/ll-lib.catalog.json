@@ -14,7 +14,7 @@
     {
       "name": "ArrowLink",
       "category": "navigation",
-      "status": "draft",
+      "status": "stable",
       "description": "A small mono link in the accent colour, with an arrow. It can point back, or open another site in a new tab.",
       "useWhen": "A quiet link to the next thing to read, at the foot of a card or a section. For the main action of a page, use Button.",
       "renders": [

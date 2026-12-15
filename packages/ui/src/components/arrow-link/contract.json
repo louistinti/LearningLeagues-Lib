@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "ArrowLink",
   "rfc": "ArrowLink.rfc.md",
@@ -32,7 +32,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "A native link named by its words. The icon is hidden. An external link adds the hidden text (opens in a new tab) to its name.",
     "keyboard": "Tab reaches it, Enter follows it. All native.",
     "decisions": "At least 24 pixels high. Hover is an underline, so it does not depend on colour."

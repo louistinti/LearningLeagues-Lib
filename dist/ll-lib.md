@@ -95,7 +95,7 @@ They use the bare component name: write `LL.Button` in a page without a build st
 
 | Component | Use it for | Status |
 | --- | --- | --- |
-| [ArrowLink](#arrowlink) | A quiet link to the next thing to read, at the foot of a card or a section. For the main action of a page, use Button. | draft |
+| [ArrowLink](#arrowlink) | A quiet link to the next thing to read, at the foot of a card or a section. For the main action of a page, use Button. | stable |
 | [Breadcrumb](#breadcrumb) | Where the page sits in the site, above its title. For moving through the sections of one page, use Toc. | draft |
 | [LetterNav](#letternav) | Jumping to a letter in a long A to Z list such as the glossary. For the titled sections of a page, use Toc. | draft |
 | [Menu](#menu) | A short list that opens from a button, in a header or a toolbar: the role guides, the language. For a choice inside a form, use a select field. For two to four views of one content, use Tabs. | draft |

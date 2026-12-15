@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "stable",
   "exported": false,
   "component": "Card",
   "rfc": "Card.rfc.md",
@@ -84,7 +84,7 @@
     }
   },
   "a11y": {
-    "status": "pending",
+    "status": "pass",
     "semanticStructure": "An article when it has a title, otherwise a div. The title is a heading of the given level; on a clickable card the heading holds the one link or button, stretched over the surface. The eyebrow is read before the heading, the meta after it.",
     "keyboard": "Tab reaches the title, then the controls of the body and the footer. Enter opens the link, Enter or Space presses the button. The focus ring goes around the whole card.",
     "decisions": "The control is named by the title alone, not by the whole text of the card. current is announced with aria-current: page on a link, true otherwise; its brackets are a shape, so it does not rest on colour. Text under the stretched control cannot be selected with the mouse."

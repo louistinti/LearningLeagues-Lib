@@ -347,7 +347,7 @@
     {
       "name": "Card",
       "category": "layout",
-      "status": "draft",
+      "status": "stable",
       "description": "The library's framed surface. Every part is optional: media on top, an eyebrow, a title, a small note at the top right, a body and a footer. With an address the whole card is a link named by its title.",
       "useWhen": "A framed block for one thing: a lesson, a role, a skill, a champion, a panel. For a tip or a warning inside an article use Callout, for a mistake with its fix use ErrorCard, for a screen with nothing to show use EmptyState.",
       "renders": [

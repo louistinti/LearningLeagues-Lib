@@ -11,6 +11,8 @@ const facts = [
 
 export const meta = {
   name: "MetaStrip",
+  category: "data-display",
+  useWhen: "The row of short facts at the foot of a hero: difficulty, read time, patch.",
   description:
     "The row of small mono facts at the foot of a hero: a dashed top rule, then a wrapping list of facts — each a key rendered by the library's Eyebrow, followed by an optional value in fg/mute — or in the accent, with valueTone. Text only, no states; the parent places it.",
   // The docs' generic "variant" column carries the tone, as for the Eyebrow

@@ -3,6 +3,7 @@
 // contracts and the token artefacts, never hand-added (blueprint §2.3).
 import type { TokenEntry, TokenModel } from "./docs-tokens.ts";
 import { childSnippet, type ExampleChildren } from "./example-children.ts";
+import { uniqueIds } from "./docs-ids.ts";
 
 export interface ComponentDoc {
   slug: string; // folder name, kebab-case
@@ -17,7 +18,16 @@ export interface ComponentDoc {
     // semantic (design record 2026-09-16 §2.6).
     states?: { state: string; note: string; attribute?: { name: string; value: string } }[];
     notes?: string;
-    examples: { label: string; props: Record<string, unknown>; children?: ExampleChildren }[];
+    // "block" gives each example the full width of its stage and tile, one
+    // under the other: for a component that fills its container (a table, a
+    // field, a card) instead of sitting inline.
+    stage?: "block";
+    examples: {
+      label: string;
+      props: Record<string, unknown>;
+      children?: ExampleChildren;
+      code?: string; // JSX printed under the stage when props hold elements or functions
+    }[];
     guidelines?: {
       golden: { rule: string; detail: string }[];
       do: string[];
@@ -59,7 +69,8 @@ const GENERATED =
 // JSX source of a contract example, shown under its demo stage: string
 // children are derived from the example; the element form prints its
 // hand-written snippet (scripts/lib/example-children.ts).
-function jsxSource(name: string, e: ComponentDoc["meta"]["examples"][number]): string {
+export function jsxSource(name: string, e: ComponentDoc["meta"]["examples"][number]): string {
+  if (e.code !== undefined) return e.code;
   const attrs = Object.entries(e.props)
     .map(([k, v]) => (typeof v === "string" ? ` ${k}="${v}"` : ` ${k}={${JSON.stringify(v)}}`))
     .join("");
@@ -258,8 +269,10 @@ export function componentPage(
 ): string {
   // Top stage: every example live in one row (interactive — all CSS states
   // work here), with the JSX each one came from underneath.
-  const exampleStage = `<div class="stage">
-${c.renderedExamples.map((html) => `  ${html}`).join("\n")}
+  const stageClass = c.meta.stage === "block" ? "stage stage--block" : "stage";
+  const tileClass = c.meta.stage === "block" ? "accent-tile accent-tile--block" : "accent-tile";
+  const exampleStage = `<div class="${stageClass}">
+${c.renderedExamples.map((html, i) => `  ${uniqueIds(html, `ex${i}`)}`).join("\n")}
 </div>
 <pre class="code"><code>${c.meta.examples.map((e) => esc(jsxSource(c.meta.name, e))).join("\n")}</code></pre>`;
   // Guidelines: golden rules as a numbered card, do/dont as ✓/✗ columns —
@@ -292,9 +305,9 @@ ${g.dont.map((d) => `      <li>${esc(d)}</li>`).join("\n")}
   const firstExample = c.renderedExamples[0] ?? "";
   const accentTiles = accents
     .map(
-      (a) => `    <div class="accent-tile" data-accent="${esc(a)}">
+      (a) => `    <div class="${tileClass}" data-accent="${esc(a)}">
       <span class="accent-name">${esc(a)}</span>
-      ${firstExample}
+      ${uniqueIds(firstExample, `ac-${a}`)}
     </div>`,
     )
     .join("\n");
@@ -304,8 +317,8 @@ ${g.dont.map((d) => `      <li>${esc(d)}</li>`).join("\n")}
     .map(
       (s) => `<h3 id="state-${esc(s.state)}"><code>${esc(s.state)}</code></h3>
 <p>${esc(s.note)}</p>
-<div class="stage">
-${c.renderedExamples.map((html) => `  ${withForcedState(html, s.state, s.attribute)}`).join("\n")}
+<div class="${stageClass}">
+${c.renderedExamples.map((html, i) => `  ${uniqueIds(withForcedState(html, s.state, s.attribute), `st-${s.state}-${i}`)}`).join("\n")}
 </div>`,
     )
     .join("\n");

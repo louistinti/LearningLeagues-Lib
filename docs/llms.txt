@@ -1,0 +1,20 @@
+# LearningLeagues component library
+
+> 9 React components and their design tokens for LearningLeagues. One dark theme, five accents, square corners.
+
+## Read first
+
+- [Full catalogue](https://raw.githubusercontent.com/louistinti/LearningLeagues-Lib/main/dist/ll-lib.md): rules, every component with props and examples, every token
+- [Catalogue as JSON](https://raw.githubusercontent.com/louistinti/LearningLeagues-Lib/main/dist/ll-lib.catalog.json): the same content, structured
+
+## Components
+
+- [Button](https://louistinti.github.io/LearningLeagues-Lib/components/button.html): A click that does something or leads somewhere important: start, submit, open a page. One primary per view.
+- [Callout](https://louistinti.github.io/LearningLeagues-Lib/components/callout.html): One takeaway set apart from the prose: a key concept, a pro tip or a trap to avoid.
+- [Eyebrow](https://louistinti.github.io/LearningLeagues-Lib/components/eyebrow.html): A short uppercase label above a title or inside a card or a row. Never a sentence.
+- [Icon](https://louistinti.github.io/LearningLeagues-Lib/components/icon.html): A small line drawing next to a word, in the colour of that word. For a button that shows only an icon, use IconButton.
+- [IconButton](https://louistinti.github.io/LearningLeagues-Lib/components/icon-button.html): A compact action whose icon everyone knows: close, menu, search, previous, next. If the meaning needs a word, use Button.
+- [MetaStrip](https://louistinti.github.io/LearningLeagues-Lib/components/meta-strip.html): The row of short facts at the foot of a hero: difficulty, read time, patch.
+- [ProgressBar](https://louistinti.github.io/LearningLeagues-Lib/components/progress-bar.html): How far a known task has gone: a checklist, a quiz, an XP rail. Not a measurement or a score.
+- [SectionHead](https://louistinti.github.io/LearningLeagues-Lib/components/section-head.html): The numbered head that opens each section of a long page: number, title, optional lede.
+- [Sigil](https://louistinti.github.io/LearningLeagues-Lib/components/sigil.html): The framed square that carries decorative art in a hero. Never for content that must be read.

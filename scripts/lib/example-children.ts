@@ -22,6 +22,30 @@ export function childNode(c: ExampleChildren): unknown {
   return isElementForm(c) ? c.node : c;
 }
 
+// A prop holding a React element, a function or an array of either has no
+// printable JSON form: the example then carries `code`, the JSX shown to
+// readers. Required in that case, or the docs would print raw JSON.
+const printable = (v: unknown): boolean => {
+  if (typeof v === "function" || typeof v === "symbol") return false;
+  if (typeof v !== "object" || v === null) return true;
+  if ("$$typeof" in v) return false;
+  return Object.values(v).every(printable);
+};
+
+/** null when the example can be printed, otherwise the defect to report. */
+export function validateExampleCode(
+  name: string,
+  e: { props?: Record<string, unknown>; code?: unknown },
+): string | null {
+  if (e.code === undefined)
+    return printable(e.props ?? {})
+      ? null
+      : "a prop holds an element or a function: add `code`, the JSX to print";
+  if (typeof e.code !== "string" || !e.code.includes(`<${name}`))
+    return `code must be a JSX string that renders <${name}`;
+  return null;
+}
+
 /** null when well-formed, otherwise the defect to report. */
 export function validateExampleChildren(c: unknown): string | null {
   if (c === undefined || typeof c === "string") return null;

@@ -1,0 +1,30 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "Icon",
+  "rfc": "Icon.rfc.md",
+  "variants": ["sm", "md", "lg"],
+  "props": {
+    "name": {
+      "type": "\"arrow-left\" | \"arrow-right\" | \"check\" | \"chevron-down\" | \"chevron-right\" | \"close\" | \"compass\" | \"crown\" | \"dot\" | \"external\" | \"eye\" | \"globe\" | \"hex\" | \"menu\" | \"minus\" | \"play\" | \"plus\" | \"search\" | \"shield\" | \"spark\" | \"sword\" | \"ward\"",
+      "note": "which drawing to show"
+    },
+    "size": {
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "md",
+      "optional": true,
+      "note": "12, 16 or 24 pixels, from the spacing ladder"
+    },
+    "label": {
+      "type": "string",
+      "optional": true,
+      "note": "the meaning, for an icon that stands alone; leave it out beside a word"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "One svg. Without a label it carries aria-hidden and no role. With a label it has role img and that name.",
+    "keyboard": "Nothing to do: an icon is never focusable.",
+    "decisions": "Colour comes from the surrounding text, so its contrast is that text's contrast."
+  }
+}

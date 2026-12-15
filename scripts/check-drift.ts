@@ -13,6 +13,7 @@ const GENERATORS: { name: string; args: string[] }[] = [
   { name: "tokens.css (transform)", args: ["scripts/extract-tokens/transform.ts", "--check"] },
   { name: "docs site (generate-docs)", args: ["scripts/generate-docs.ts", "--check"] },
   { name: "consumer dist (generate-dist)", args: ["scripts/generate-dist.ts", "--check"] },
+  { name: "AI catalogue (generate-catalog)", args: ["scripts/generate-catalog.ts", "--check"] },
 ];
 
 const results = GENERATORS.map((g) => {

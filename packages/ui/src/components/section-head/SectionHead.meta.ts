@@ -1,5 +1,8 @@
 export const meta = {
   name: "SectionHead",
+  category: "layout",
+  useWhen:
+    "The numbered head that opens each section of a long page: number, title, optional lede.",
   description:
     "The numbered head that opens a section: a serif italic number in the live accent with a short accent underline, alone in its own column beside an h2 title and an optional lede, the title's first line on the number's baseline; on narrow viewports the number and the title share one row and the lede runs full width below. One layout, no variant, no states — the page places it.",
   // One layout, no variant (RFC §7 Q1): the grid is empty on purpose.

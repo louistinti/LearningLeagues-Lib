@@ -42,6 +42,9 @@ const compass = () =>
 
 export const meta = {
   name: "Sigil",
+  category: "layout",
+  useWhen:
+    "The framed square that carries decorative art in a hero. Never for content that must be read.",
   description:
     "The framed decorative square beside a hero title: a bordered surface square, two inset rings, and the page's art inside the accent ring, drawn in the live accent. Decorative (aria-hidden), no label, no states — the parent grid sizes it.",
   variants: [],

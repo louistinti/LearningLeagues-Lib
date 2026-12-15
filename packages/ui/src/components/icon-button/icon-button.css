@@ -1,0 +1,25 @@
+/* IconButton: a square, bordered button that holds one icon. */
+.ll-icon-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--ll-s-5);
+  height: var(--ll-s-5);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ll-fg-dim);
+  border: 1px solid var(--ll-border);
+  border-radius: 0;
+  cursor: pointer;
+}
+.ll-icon-button:hover {
+  color: var(--ll-accent);
+  border-color: var(--ll-accent);
+}
+.ll-icon-button:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}

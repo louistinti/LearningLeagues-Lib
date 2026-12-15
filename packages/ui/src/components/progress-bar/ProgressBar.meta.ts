@@ -4,6 +4,9 @@
 // first example has a non-empty fill: the accent tiles render it.
 export const meta = {
   name: "ProgressBar",
+  category: "feedback",
+  useWhen:
+    "How far a known task has gone: a checklist, a quiz, an XP rail. Not a measurement or a score.",
   description:
     "The thin bar that tells how far a task has got: a 4px border/soft track holding an accent fill whose length is value / max. Always announced as a named progressbar with a readable value; no states, no animation — the parent places it and prints the counter beside it.",
   variants: [],

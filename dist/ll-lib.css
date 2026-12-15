@@ -396,6 +396,50 @@
   color: var(--ll-accent);
 }
 
+/* Icon: a line drawing in the surrounding text colour. The box is a spacing
+   step; the stroke is the drawing's own geometry, not a design value. */
+.ll-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  width: var(--ll-s-2);
+  height: var(--ll-s-2);
+}
+.ll-icon--sm {
+  width: var(--ll-s-15);
+  height: var(--ll-s-15);
+}
+.ll-icon--lg {
+  width: var(--ll-s-3);
+  height: var(--ll-s-3);
+}
+
+/* IconButton: a square, bordered button that holds one icon. */
+.ll-icon-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--ll-s-5);
+  height: var(--ll-s-5);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ll-fg-dim);
+  border: 1px solid var(--ll-border);
+  border-radius: 0;
+  cursor: pointer;
+}
+.ll-icon-button:hover {
+  color: var(--ll-accent);
+  border-color: var(--ll-accent);
+}
+.ll-icon-button:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+
 /* MetaStrip: MetaStrip.rfc.md §3–§4, design node 106:29 (component set
    `MetaStrip`, variants Tone × Values: Dim/Mute 106:3, Accent/Mute 106:16,
    Dim/Accent 112:8, Accent/Accent 112:21: Values added 2026-10-14). A wrapping

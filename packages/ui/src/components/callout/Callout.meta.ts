@@ -1,5 +1,7 @@
 export const meta = {
   name: "Callout",
+  category: "feedback",
+  useWhen: "One takeaway set apart from the prose: a key concept, a pro tip or a trap to avoid.",
   description:
     "An emphasised aside inside a guide section: a typed tag (Key concept / Pro tip / Trap — a decorative glyph and a mono label in the live accent), an optional serif title, a body of rich inline content. Not interactive.",
   // The docs' generic "variant" column carries the editorial type (RFC §7 Q6:

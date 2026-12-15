@@ -63,7 +63,9 @@ scaffold never touches, not a violation to fix afterwards.
 Fill `contract.json` in full: status stays `draft`; the a11y block restates
 RFC §4 as checkable facts (semantic structure, keyboard interaction,
 component-specific decisions) — never `pass` by assertion. Fill
-`<ComponentName>.meta.ts` with the real variant grid.
+`<ComponentName>.meta.ts` with the real variant grid. It also
+carries `category` and `useWhen`, the two fields an AI agent chooses a
+component from (`pnpm catalog:build` refuses a component without them).
 
 ## Step 6 — Gates, executed
 

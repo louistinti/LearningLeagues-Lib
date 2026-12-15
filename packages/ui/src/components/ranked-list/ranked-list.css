@@ -1,0 +1,127 @@
+/* RankedList: rows share their columns through subgrid, so every bar starts
+   and ends at the same place whatever the labels are. The outer box is measured
+   as a container, so the list also fits a narrow card on a wide screen. */
+.ll-ranked-list {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  container-type: inline-size;
+}
+
+.ll-ranked-list-rows {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto fit-content(40%) minmax(0, 1fr) auto;
+  column-gap: var(--ll-s-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ll-border);
+  background: var(--ll-surface);
+  list-style: none;
+}
+.ll-ranked-list-rows--icons {
+  grid-template-columns: auto auto fit-content(40%) minmax(0, 1fr) auto;
+}
+
+.ll-ranked-list-item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  margin: 0;
+  padding: var(--ll-s-2) var(--ll-s-3);
+  border-bottom: 1px dashed var(--ll-rule);
+}
+.ll-ranked-list-item:last-child {
+  border-bottom: 0;
+}
+
+.ll-ranked-list-position,
+.ll-ranked-list-value {
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+}
+.ll-ranked-list-value {
+  text-align: end;
+  text-transform: uppercase;
+}
+
+.ll-ranked-list-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ll-s-4);
+  height: var(--ll-s-4);
+  color: var(--ll-fg-mute);
+}
+.ll-ranked-list-icon > * {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.ll-ranked-list-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ll-fg-dim);
+  font-family: var(--ll-type-h3-family);
+  font-size: var(--ll-type-h3-size);
+  font-weight: var(--ll-type-h3-weight);
+  font-style: var(--ll-type-h3-style);
+  line-height: var(--ll-type-h3-line-height);
+  letter-spacing: var(--ll-type-h3-tracking);
+}
+
+.ll-ranked-list-bar {
+  display: block;
+  width: 100%;
+  height: var(--ll-s-05);
+  background: var(--ll-border-soft);
+}
+.ll-ranked-list-fill {
+  fill: var(--ll-fg-mute);
+}
+
+.ll-ranked-list-item--first > .ll-ranked-list-label {
+  color: var(--ll-fg);
+}
+.ll-ranked-list-item--first > .ll-ranked-list-position,
+.ll-ranked-list-item--first > .ll-ranked-list-icon,
+.ll-ranked-list-item--first > .ll-ranked-list-value {
+  color: var(--ll-accent);
+}
+.ll-ranked-list-item--first .ll-ranked-list-fill {
+  fill: var(--ll-accent);
+}
+
+/* Narrow: the bar and the value move under the label. */
+@container (width <= 768px) /* --ll-breakpoint-md */ {
+  .ll-ranked-list-rows {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--ll-s-15);
+  }
+  .ll-ranked-list-rows--icons {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+  }
+  .ll-ranked-list-item {
+    row-gap: var(--ll-s-05);
+    padding: var(--ll-s-15) var(--ll-s-2);
+  }
+  .ll-ranked-list-label {
+    grid-column: -3 / -1;
+  }
+  .ll-ranked-list-bar {
+    grid-row: 2;
+    grid-column: -3 / -2;
+  }
+  .ll-ranked-list-value {
+    grid-row: 2;
+    grid-column: -2 / -1;
+  }
+}

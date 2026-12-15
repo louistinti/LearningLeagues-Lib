@@ -1,0 +1,25 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "DescriptionList",
+  "rfc": "DescriptionList.rfc.md",
+  "variants": ["spec", "glossary"],
+  "props": {
+    "items": {
+      "type": "{ term: ReactNode; description: ReactNode }[]",
+      "note": "one row each, in display order"
+    },
+    "variant": {
+      "type": "\"spec\" | \"glossary\"",
+      "default": "spec",
+      "optional": true,
+      "note": "spec is a 96 pixel mono term in capitals with small text, glossary a 200 pixel serif term with body text"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A native dl. Each row is a div holding one dt and one dd, the grouping HTML allows.",
+    "keyboard": "Nothing to do: nothing is focusable unless the caller passes a link.",
+    "decisions": "Stacking on phones is CSS only, so the reading order never changes."
+  }
+}

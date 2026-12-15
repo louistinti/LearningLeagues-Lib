@@ -1,0 +1,83 @@
+/* TierBadge: a rank. The tier colour paints the crest only; several tier
+   colours are too dark to read as text. */
+.ll-tier-badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ll-s-1);
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: var(--ll-type-meta-case);
+}
+.ll-tier-badge--lg {
+  flex-direction: column;
+  gap: var(--ll-s-15);
+  text-align: center;
+}
+
+.ll-tier-badge-crest {
+  display: block;
+  flex: none;
+  width: var(--ll-s-3);
+  height: var(--ll-s-3);
+}
+.ll-tier-badge--lg .ll-tier-badge-crest {
+  width: var(--ll-s-7);
+  height: var(--ll-s-7);
+}
+/* The same line weight at 24 and at 56 pixels. */
+.ll-tier-badge-crest path {
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+
+.ll-tier-badge-text {
+  min-width: 0;
+}
+.ll-tier-badge-name {
+  color: var(--ll-fg);
+}
+.ll-tier-badge-lp {
+  color: var(--ll-fg-mute);
+}
+.ll-tier-badge--lg .ll-tier-badge-lp {
+  display: block;
+}
+
+.ll-tier-badge-crest--iron {
+  color: var(--ll-tier-iron);
+}
+.ll-tier-badge-crest--bronze {
+  color: var(--ll-tier-bronze);
+}
+.ll-tier-badge-crest--silver {
+  color: var(--ll-tier-silver);
+}
+.ll-tier-badge-crest--gold {
+  color: var(--ll-tier-gold);
+}
+.ll-tier-badge-crest--platinum {
+  color: var(--ll-tier-platinum);
+}
+.ll-tier-badge-crest--emerald {
+  color: var(--ll-tier-emerald);
+}
+.ll-tier-badge-crest--diamond {
+  color: var(--ll-tier-diamond);
+}
+.ll-tier-badge-crest--master {
+  color: var(--ll-tier-master);
+}
+.ll-tier-badge-crest--grandmaster {
+  color: var(--ll-tier-grandmaster);
+}
+.ll-tier-badge-crest--challenger {
+  color: var(--ll-tier-challenger);
+}

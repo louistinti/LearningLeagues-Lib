@@ -1,0 +1,31 @@
+/* Kbd: one keycap per key, joined by a written plus. */
+.ll-kbd {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ll-fg-mute);
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: none;
+  white-space: nowrap;
+}
+.ll-kbd-key {
+  box-sizing: border-box;
+  display: inline-block;
+  min-width: var(--ll-s-275);
+  margin: 0;
+  padding: 1px var(--ll-s-05);
+  border: 1px solid var(--ll-border);
+  border-radius: 0;
+  background: var(--ll-surface-2);
+  color: var(--ll-fg-dim);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: center;
+}

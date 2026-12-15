@@ -3,6 +3,7 @@
   "exported": false,
   "component": "Menu",
   "rfc": "Menu.rfc.md",
+  "designSource": "code",
   "variants": ["start", "end"],
   "props": {
     "label": {

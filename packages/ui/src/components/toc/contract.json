@@ -3,6 +3,7 @@
   "exported": false,
   "component": "Toc",
   "rfc": "Toc.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
     "items": {

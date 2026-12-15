@@ -3,13 +3,17 @@
   "exported": false,
   "component": "Tabs",
   "rfc": "Tabs.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
     "items": {
       "type": "{ id: string; label: ReactNode; tag?: string; panel: ReactNode }[]",
       "note": "one tab each, with unique ids; tag is a short mark before the label, such as 01"
     },
-    "label": { "type": "string", "note": "what the tabs choose, read by screen readers" },
+    "label": {
+      "type": "string",
+      "note": "what the tabs choose, read by screen readers"
+    },
     "value": {
       "type": "string",
       "optional": true,

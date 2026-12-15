@@ -3,6 +3,7 @@
   "exported": false,
   "component": "Kbd",
   "rfc": "Kbd.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
     "keys": {

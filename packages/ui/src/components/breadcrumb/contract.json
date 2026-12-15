@@ -3,6 +3,7 @@
   "exported": false,
   "component": "Breadcrumb",
   "rfc": "Breadcrumb.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
     "items": {

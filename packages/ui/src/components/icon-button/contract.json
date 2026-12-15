@@ -3,6 +3,7 @@
   "exported": false,
   "component": "IconButton",
   "rfc": "IconButton.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
     "icon": {

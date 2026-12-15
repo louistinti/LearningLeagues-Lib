@@ -3,16 +3,24 @@
   "exported": false,
   "component": "EmptyState",
   "rfc": "EmptyState.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
-    "title": { "type": "ReactNode", "note": "what is missing, as a short sentence" },
+    "title": {
+      "type": "ReactNode",
+      "note": "what is missing, as a short sentence"
+    },
     "headingLevel": {
       "type": "2 | 3 | 4",
       "default": "3",
       "optional": true,
       "note": "the rank of the title in the page; the look does not change"
     },
-    "eyebrow": { "type": "string", "optional": true, "note": "short label above the title" },
+    "eyebrow": {
+      "type": "string",
+      "optional": true,
+      "note": "short label above the title"
+    },
     "children": {
       "type": "ReactNode",
       "optional": true,
@@ -23,7 +31,11 @@
       "optional": true,
       "note": "a decorative drawing, hidden from screen readers; the library's line sigil when left out. An svg drawn in currentColor takes the accent"
     },
-    "action": { "type": "ReactNode", "optional": true, "note": "one Button, or one link" }
+    "action": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "one Button, or one link"
+    }
   },
   "a11y": {
     "status": "pending",

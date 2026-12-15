@@ -3,6 +3,7 @@
   "exported": false,
   "component": "Card",
   "rfc": "Card.rfc.md",
+  "designSource": "code",
   "variants": ["corners none", "corners pair", "corners all", "rail"],
   "props": {
     "children": {

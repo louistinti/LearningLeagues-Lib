@@ -3,10 +3,17 @@
   "exported": false,
   "component": "ArrowLink",
   "rfc": "ArrowLink.rfc.md",
+  "designSource": "code",
   "variants": ["forward", "back"],
   "props": {
-    "href": { "type": "string", "note": "where the link goes" },
-    "children": { "type": "ReactNode", "note": "the words of the link, without an arrow" },
+    "href": {
+      "type": "string",
+      "note": "where the link goes"
+    },
+    "children": {
+      "type": "ReactNode",
+      "note": "the words of the link, without an arrow"
+    },
     "direction": {
       "type": "\"forward\" | \"back\"",
       "default": "forward",
@@ -19,7 +26,10 @@
       "optional": true,
       "note": "opens a new tab, shows the external icon and says so to screen readers"
     },
-    "onClick": { "type": "(e: MouseEvent) => void", "optional": true }
+    "onClick": {
+      "type": "(e: MouseEvent) => void",
+      "optional": true
+    }
   },
   "a11y": {
     "status": "pending",

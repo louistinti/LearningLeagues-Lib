@@ -3,6 +3,7 @@
   "exported": false,
   "component": "TierBadge",
   "rfc": "TierBadge.rfc.md",
+  "designSource": "code",
   "variants": ["sm", "lg"],
   "props": {
     "tier": {

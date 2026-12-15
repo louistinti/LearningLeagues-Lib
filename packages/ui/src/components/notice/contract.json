@@ -3,6 +3,7 @@
   "exported": false,
   "component": "Notice",
   "rfc": "Notice.rfc.md",
+  "designSource": "code",
   "variants": ["info", "success", "warn", "danger"],
   "props": {
     "tone": {
@@ -11,13 +12,21 @@
       "optional": true,
       "note": "danger for an error. Success, Warning or Error is read before the text"
     },
-    "title": { "type": "ReactNode", "optional": true, "note": "the fact, one short sentence" },
+    "title": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "the fact, one short sentence"
+    },
     "children": {
       "type": "ReactNode",
       "optional": true,
       "note": "the next step, or the whole message when there is no title"
     },
-    "action": { "type": "ReactNode", "optional": true, "note": "one Button or ArrowLink" },
+    "action": {
+      "type": "ReactNode",
+      "optional": true,
+      "note": "one Button or ArrowLink"
+    },
     "onDismiss": {
       "type": "() => void",
       "optional": true,

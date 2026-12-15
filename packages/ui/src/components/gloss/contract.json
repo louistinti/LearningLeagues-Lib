@@ -3,6 +3,7 @@
   "exported": false,
   "component": "Gloss",
   "rfc": "Gloss.rfc.md",
+  "designSource": "code",
   "variants": [],
   "props": {
     "children": {

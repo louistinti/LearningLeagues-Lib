@@ -3,9 +3,13 @@
   "exported": false,
   "component": "Badge",
   "rfc": "Badge.rfc.md",
+  "designSource": "code",
   "variants": ["outline", "soft"],
   "props": {
-    "children": { "type": "ReactNode", "note": "one or two words, in normal case" },
+    "children": {
+      "type": "ReactNode",
+      "note": "one or two words, in normal case"
+    },
     "tone": {
       "type": "\"neutral\" | \"accent\" | \"success\" | \"danger\" | \"warn\"",
       "default": "neutral",

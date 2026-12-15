@@ -3,6 +3,7 @@
   "exported": false,
   "component": "DescriptionList",
   "rfc": "DescriptionList.rfc.md",
+  "designSource": "code",
   "variants": ["spec", "glossary"],
   "props": {
     "items": {

@@ -73,7 +73,7 @@
     {
       "name": "Badge",
       "category": "data-display",
-      "status": "draft",
+      "status": "stable",
       "description": "A one or two word label in mono capitals, outlined or on a soft fill, in five tones. It is static: it never filters, opens or removes anything.",
       "useWhen": "A short fact attached to something: a difficulty, a result, a region, a patch. For a rank use TierBadge, for a label above a title use Eyebrow, for something to click use Button.",
       "renders": [],

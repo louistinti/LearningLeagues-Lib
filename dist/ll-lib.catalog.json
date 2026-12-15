@@ -655,7 +655,7 @@
     {
       "name": "DataTable",
       "category": "data-display",
-      "status": "draft",
+      "status": "stable",
       "description": "A framed table with mono headers and dashed rows. It can highlight the reader's own row, and it scrolls sideways inside its frame when it is too wide. It does not sort.",
       "useWhen": "Rows that share the same columns, to compare or look up: a ladder, matchups, match history. For one name and one text per row use DescriptionList, for a ranking with bars use RankedList.",
       "renders": [

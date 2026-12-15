@@ -201,7 +201,9 @@ function Card({
   rail = false,
   href,
   onClick,
-  current = false
+  current = false,
+  align = "start",
+  external = false
 }) {
   const action = Boolean(title) && (href !== void 0 || onClick !== void 0);
   const Root = title ? "article" : "div";
@@ -211,17 +213,21 @@ function Card({
     `ll-card--corners-${corners}`,
     rail && "ll-card--rail",
     action && "ll-card--action",
-    current && "ll-card--current"
+    current && "ll-card--current",
+    align === "center" && "ll-card--center"
   ].filter(Boolean).join(" ");
   let heading = title;
   if (action) {
     heading = href !== void 0 ? <a
       className="ll-card-link"
       href={href}
+      target={external ? "_blank" : void 0}
+      rel={external ? "noopener noreferrer" : void 0}
       aria-current={current ? "page" : void 0}
       onClick={onClick}
     >
           {title}
+          {external && <span className="ll-card-hint"> (opens in a new tab)</span>}
         </a> : <button
       className="ll-card-link"
       type="button"
@@ -383,7 +389,14 @@ function dataTableCellClass(column) {
     column.mono && "ll-data-table-cell--mono"
   ].filter(Boolean).join(" ");
 }
-function DataTable({ caption, hideCaption = false, columns, rows, note }) {
+function DataTable({
+  caption,
+  hideCaption = false,
+  columns,
+  rows,
+  note,
+  stacked = false
+}) {
   const scrollRef = React.useRef(null);
   const [scrolls, setScrolls] = React.useState(false);
   const [hasMore, setHasMore] = React.useState(false);
@@ -404,7 +417,7 @@ function DataTable({ caption, hideCaption = false, columns, rows, note }) {
   }, []);
   const markKey = (columns.find((c) => c.rowHeader) ?? columns[0])?.key;
   const hasNote = note !== void 0 && note !== null && note !== false && note !== "";
-  return <div className={`ll-data-table${hasMore ? " ll-data-table--more" : ""}`}>
+  return <div className={`ll-data-table${stacked ? " ll-data-table--stacked" : ""}`}>
       {(!hideCaption || hasNote) && <div className="ll-data-table-head">
           {
     /* The real caption is in the table; this copy is for the eye. */
@@ -420,32 +433,46 @@ function DataTable({ caption, hideCaption = false, columns, rows, note }) {
     tabIndex={scrolls ? 0 : void 0}
     onScroll={(e) => readEnd(e.currentTarget)}
   >
-        <table className="ll-data-table-table">
+        {
+    /* Stacked rows are blocks, and a browser drops the table meaning of a
+       block: the roles keep it. */
+  }
+        <table className="ll-data-table-table" role="table">
           <caption className="ll-data-table-caption">{caption}</caption>
-          <thead>
-            <tr>
-              {columns.map((c) => <th key={c.key} scope="col" className={`${dataTableCellClass(c)} ll-data-table-th`}>
+          <thead role="rowgroup">
+            <tr role="row">
+              {columns.map((c) => <th
+    key={c.key}
+    scope="col"
+    role="columnheader"
+    className={`${dataTableCellClass(c)} ll-data-table-th`}
+  >
                   {c.label}
                 </th>)}
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {rows.map((row) => <tr
     key={row.id}
+    role="row"
     className={`ll-data-table-row${row.highlight ? " ll-data-table-row--you" : ""}`}
   >
                 {columns.map((c) => {
     const content = <>
+                      {stacked && !c.rowHeader && <span className="ll-data-table-label" aria-hidden="true">
+                          {c.label}
+                        </span>}
                       {row.cells[c.key]}
                       {row.highlight && c.key === markKey && <span className="ll-data-table-you"> · You</span>}
                     </>;
     return c.rowHeader ? <th
       key={c.key}
       scope="row"
+      role="rowheader"
       className={`${dataTableCellClass(c)} ll-data-table-name`}
     >
                       {content}
-                    </th> : <td key={c.key} className={dataTableCellClass(c)}>
+                    </th> : <td key={c.key} role="cell" className={dataTableCellClass(c)}>
                       {content}
                     </td>;
   })}
@@ -484,6 +511,7 @@ function DialogWindow({
   children,
   footer,
   placement = "center",
+  size = "md",
   closeLabel = "Close",
   eyebrow
 }) {
@@ -520,7 +548,7 @@ function DialogWindow({
   return <dialog
     ref={dialogRef}
     open
-    className={`ll-dialog ll-dialog--${placement}`}
+    className={`ll-dialog ll-dialog--${placement}${size === "lg" ? " ll-dialog--lg" : ""}`}
     aria-labelledby={titleId}
     onCancel={(e) => {
       if (e.target !== e.currentTarget) return;
@@ -606,7 +634,8 @@ function ErrorCard({
   fix,
   num,
   headingLevel = 3,
-  labels = {}
+  labels = {},
+  alignRows = false
 }) {
   const Heading = `h${headingLevel}`;
   const rows = [
@@ -614,7 +643,7 @@ function ErrorCard({
     [labels.cause ?? "Cause", cause],
     [labels.fix ?? "Fix", fix]
   ];
-  return <article className="ll-error-card">
+  return <article className={`ll-error-card${alignRows ? " ll-error-card--aligned" : ""}`}>
       <div className="ll-error-card-head">
         {num ? <span className="ll-error-card-num" aria-hidden="true">
             {num}
@@ -790,13 +819,26 @@ function Icon({ name, size = "md", label }) {
 }
 
 // ── IconButton (icon-button) ──
-function IconButton({ icon, label, href, type = "button", onClick }) {
+function IconButton({
+  icon,
+  label,
+  href,
+  type = "button",
+  onClick,
+  expanded
+}) {
   if (href !== void 0) {
     return <a className="ll-icon-button" href={href} aria-label={label} onClick={onClick}>
         <Icon name={icon} />
       </a>;
   }
-  return <button className="ll-icon-button" type={type} aria-label={label} onClick={onClick}>
+  return <button
+    className="ll-icon-button"
+    type={type}
+    aria-label={label}
+    aria-expanded={expanded}
+    onClick={onClick}
+  >
       <Icon name={icon} />
     </button>;
 }

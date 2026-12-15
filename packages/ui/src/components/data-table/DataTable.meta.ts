@@ -57,6 +57,7 @@ export const meta = {
       label: "Sentences in the cells",
       props: {
         caption: "Support matchups",
+        stacked: true,
         hideCaption: true,
         columns: [
           { key: "champion", label: "Matchup", rowHeader: true },
@@ -87,6 +88,7 @@ export const meta = {
       },
       code: `<DataTable
   caption="Support matchups"
+  stacked
   hideCaption
   columns={[
     { key: "champion", label: "Matchup", rowHeader: true },
@@ -132,12 +134,9 @@ export const meta = {
     do: [
       "Align numbers to the end and set mono on them.",
       "Give the rows in the order you want: the table does not sort.",
+      "Set stacked when the cells hold sentences; leave it out for figures, which people compare down a column.",
       "Keep the caption even when a title is above: hide it with hideCaption.",
     ],
-    dont: [
-      "Don't use it to lay out a page.",
-      "Don't put red text in the highlighted row: the contrast is too low on that fill.",
-      "Don't add your own scrolling box around it.",
-    ],
+    dont: ["Don't use it to lay out a page.", "Don't add your own scrolling box around it."],
   },
 };

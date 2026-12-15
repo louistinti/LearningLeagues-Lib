@@ -61,3 +61,6 @@ padding, 24 pixels; on hover and when current, the border takes 45% of the
 accent, as `.ft-card` does, so the full-accent brackets still read on it; the
 site's lift, glow and pulse on hover are left out; the centred layout of
 `.role-card` is not covered.
+
+Added when the site adopted the library (2026-12-15): `align="center"` and `external`. The page had to keep
+its own markup without it.

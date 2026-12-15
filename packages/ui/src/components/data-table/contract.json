@@ -27,6 +27,12 @@
       "type": "ReactNode",
       "optional": true,
       "note": "a short text at the right of the caption line, such as the number of players"
+    },
+    "stacked": {
+      "type": "boolean",
+      "default": "false",
+      "optional": true,
+      "note": "on phones, turns each row into a block with the column labels, for a table of sentences. Without it the table scrolls sideways, better for figures to compare"
     }
   },
   "a11y": {

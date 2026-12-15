@@ -5,13 +5,22 @@
   "rfc": "Dialog.rfc.md",
   "variants": ["center", "side"],
   "props": {
-    "open": { "type": "boolean", "note": "renders nothing when false; modal when true" },
+    "open": {
+      "type": "boolean",
+      "note": "renders nothing when false; modal when true"
+    },
     "onClose": {
       "type": "() => void",
       "note": "called by Escape, the close button and a press on the backdrop; must set open to false"
     },
-    "title": { "type": "ReactNode", "note": "the h2 at the top, which names the dialog" },
-    "children": { "type": "ReactNode", "note": "the body; it scrolls when it is too tall" },
+    "title": {
+      "type": "ReactNode",
+      "note": "the h2 at the top, which names the dialog"
+    },
+    "children": {
+      "type": "ReactNode",
+      "note": "the body; it scrolls when it is too tall"
+    },
     "footer": {
       "type": "ReactNode",
       "optional": true,
@@ -29,7 +38,17 @@
       "optional": true,
       "note": "the name of the close button, to translate"
     },
-    "eyebrow": { "type": "string", "optional": true, "note": "short category above the title" }
+    "eyebrow": {
+      "type": "string",
+      "optional": true,
+      "note": "short category above the title"
+    },
+    "size": {
+      "type": "\"md\" | \"lg\"",
+      "default": "md",
+      "optional": true,
+      "note": "width of a centred window: 640 or 960 pixels at most. lg is for two columns side by side"
+    }
   },
   "a11y": {
     "status": "pending",

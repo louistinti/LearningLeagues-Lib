@@ -53,3 +53,6 @@ the heading.
 Choices made by the agent under that delegation, open to review: the number in `type/h1-italic` (44 pixels) at full accent and the title in
 `type/h3` (22 pixels), as in SectionHead; without the subgrid the three parts no
 longer line up from one card to the next, only the cards do.
+
+Added when the site adopted the library (2026-12-15): `alignRows`. The page had to keep
+its own markup without it.

@@ -15,7 +15,8 @@
   border-radius: 0;
   cursor: pointer;
 }
-.ll-icon-button:hover {
+.ll-icon-button:hover,
+.ll-icon-button[aria-expanded="true"] {
   color: var(--ll-accent);
   border-color: var(--ll-accent);
 }

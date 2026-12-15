@@ -5,11 +5,27 @@
   "rfc": "ErrorCard.rfc.md",
   "variants": [],
   "props": {
-    "title": { "type": "ReactNode", "note": "the mistake, in a few words" },
-    "symptom": { "type": "ReactNode", "note": "what the player sees" },
-    "cause": { "type": "ReactNode", "note": "why it happens" },
-    "fix": { "type": "ReactNode", "note": "what to do instead" },
-    "num": { "type": "string", "optional": true, "note": "shown as given, such as 01; decorative" },
+    "title": {
+      "type": "ReactNode",
+      "note": "the mistake, in a few words"
+    },
+    "symptom": {
+      "type": "ReactNode",
+      "note": "what the player sees"
+    },
+    "cause": {
+      "type": "ReactNode",
+      "note": "why it happens"
+    },
+    "fix": {
+      "type": "ReactNode",
+      "note": "what to do instead"
+    },
+    "num": {
+      "type": "string",
+      "optional": true,
+      "note": "shown as given, such as 01; decorative"
+    },
     "headingLevel": {
       "type": "2 | 3 | 4",
       "default": "3",
@@ -21,6 +37,12 @@
       "default": "{ symptom: \"Symptom\", cause: \"Cause\", fix: \"Fix\" }",
       "optional": true,
       "note": "to translate or reword the three labels; a missing one keeps its default"
+    },
+    "alignRows": {
+      "type": "boolean",
+      "default": "false",
+      "optional": true,
+      "note": "for cards side by side in a grid: their symptoms, causes and fixes start on the same lines. The card must be a direct child of the grid"
     }
   },
   "a11y": {

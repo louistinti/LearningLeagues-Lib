@@ -11,6 +11,8 @@ interface CardBaseProps {
   corners?: "none" | "pair" | "all";
   rail?: boolean;
   current?: boolean;
+  align?: "start" | "center";
+  external?: boolean;
 }
 
 // A clickable card needs a title: the title is the link, so it is the name.
@@ -33,6 +35,8 @@ export function Card({
   href,
   onClick,
   current = false,
+  align = "start",
+  external = false,
 }: CardProps) {
   const action = Boolean(title) && (href !== undefined || onClick !== undefined);
   const Root = title ? "article" : "div";
@@ -43,6 +47,7 @@ export function Card({
     rail && "ll-card--rail",
     action && "ll-card--action",
     current && "ll-card--current",
+    align === "center" && "ll-card--center",
   ]
     .filter(Boolean)
     .join(" ");
@@ -54,10 +59,13 @@ export function Card({
         <a
           className="ll-card-link"
           href={href}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
           aria-current={current ? "page" : undefined}
           onClick={onClick}
         >
           {title}
+          {external && <span className="ll-card-hint"> (opens in a new tab)</span>}
         </a>
       ) : (
         <button

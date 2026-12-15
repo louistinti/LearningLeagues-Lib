@@ -59,3 +59,6 @@ the title in `type/h2`; a backdrop of the page colour at 75%, from
 `opacity/ornament`, without the blur; dashed rules between head, body and
 footer; the opener is read while rendering, behind a server guard, because an
 `autoFocus` child takes the focus before any effect runs.
+
+Added when the site adopted the library (2026-12-15): `size="lg"` (960 pixels) for a window with two columns. The page had to keep
+its own markup without it.

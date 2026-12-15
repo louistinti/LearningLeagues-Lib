@@ -417,6 +417,18 @@
           "default": "false",
           "optional": true,
           "note": "marks the card of the page or item being viewed: four corners, accent border and aria-current"
+        },
+        "align": {
+          "type": "\"start\" | \"center\"",
+          "default": "start",
+          "optional": true,
+          "note": "center for a card built around an icon or a portrait"
+        },
+        "external": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "with href, opens a new tab and says so to screen readers"
         }
       },
       "examples": [
@@ -672,6 +684,12 @@
           "type": "ReactNode",
           "optional": true,
           "note": "a short text at the right of the caption line, such as the number of players"
+        },
+        "stacked": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "on phones, turns each row into a block with the column labels, for a table of sentences. Without it the table scrolls sideways, better for figures to compare"
         }
       },
       "examples": [
@@ -681,17 +699,17 @@
         },
         {
           "label": "Sentences in the cells",
-          "code": "<DataTable\n  caption=\"Support matchups\"\n  hideCaption\n  columns={[\n    { key: \"champion\", label: \"Matchup\", rowHeader: true },\n    { key: \"level\", label: \"Difficulty\", mono: true },\n    { key: \"win\", label: \"You win if\" },\n    { key: \"lose\", label: \"You lose if\" },\n  ]}\n  rows={[\n    {\n      id: \"blitzcrank\",\n      cells: {\n        champion: \"Blitzcrank\",\n        level: \"Hard\",\n        win: <strong>You stay behind your minions</strong>,\n        lose: \"You walk up before his hook is down\",\n      },\n    },\n    {\n      id: \"soraka\",\n      cells: {\n        champion: \"Soraka\",\n        level: \"Easy\",\n        win: <strong>You force short trades at level 2</strong>,\n        lose: \"You let her heal for ten minutes\",\n      },\n    },\n  ]}\n/>"
+          "code": "<DataTable\n  caption=\"Support matchups\"\n  stacked\n  hideCaption\n  columns={[\n    { key: \"champion\", label: \"Matchup\", rowHeader: true },\n    { key: \"level\", label: \"Difficulty\", mono: true },\n    { key: \"win\", label: \"You win if\" },\n    { key: \"lose\", label: \"You lose if\" },\n  ]}\n  rows={[\n    {\n      id: \"blitzcrank\",\n      cells: {\n        champion: \"Blitzcrank\",\n        level: \"Hard\",\n        win: <strong>You stay behind your minions</strong>,\n        lose: \"You walk up before his hook is down\",\n      },\n    },\n    {\n      id: \"soraka\",\n      cells: {\n        champion: \"Soraka\",\n        level: \"Easy\",\n        win: <strong>You force short trades at level 2</strong>,\n        lose: \"You let her heal for ten minutes\",\n      },\n    },\n  ]}\n/>"
         }
       ],
       "do": [
         "Align numbers to the end and set mono on them.",
         "Give the rows in the order you want: the table does not sort.",
+        "Set stacked when the cells hold sentences; leave it out for figures, which people compare down a column.",
         "Keep the caption even when a title is above: hide it with hideCaption."
       ],
       "dont": [
         "Don't use it to lay out a page.",
-        "Don't put red text in the highlighted row: the contrast is too low on that fill.",
         "Don't add your own scrolling box around it."
       ],
       "keyboard": "Nothing to do while the table fits. When it is wider than its frame, the frame becomes a tab stop and the arrow keys scroll it."
@@ -783,6 +801,12 @@
           "type": "string",
           "optional": true,
           "note": "short category above the title"
+        },
+        "size": {
+          "type": "\"md\" | \"lg\"",
+          "default": "md",
+          "optional": true,
+          "note": "width of a centred window: 640 or 960 pixels at most. lg is for two columns side by side"
         }
       },
       "examples": [
@@ -911,6 +935,12 @@
           "default": "{ symptom: \"Symptom\", cause: \"Cause\", fix: \"Fix\" }",
           "optional": true,
           "note": "to translate or reword the three labels; a missing one keeps its default"
+        },
+        "alignRows": {
+          "type": "boolean",
+          "default": "false",
+          "optional": true,
+          "note": "for cards side by side in a grid: their symptoms, causes and fixes start on the same lines. The card must be a direct child of the grid"
         }
       },
       "examples": [
@@ -1112,6 +1142,11 @@
         "onClick": {
           "type": "(e: MouseEvent) => void",
           "optional": true
+        },
+        "expanded": {
+          "type": "boolean",
+          "optional": true,
+          "note": "for a button that opens something in the page, such as the menu of a phone: true while it is open. Not with href"
         }
       },
       "examples": [

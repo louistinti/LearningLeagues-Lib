@@ -370,6 +370,8 @@ The library's framed surface. Every part is optional: media on top, an eyebrow, 
 | `href` | `string` |  | no | makes the whole card a link, carried by the title |
 | `onClick` | `(e: MouseEvent) => void` |  | no | without href the title is a button and the whole card presses it |
 | `current` | `boolean` | `false` | no | marks the card of the page or item being viewed: four corners, accent border and aria-current |
+| `align` | `"start" \| "center"` | `start` | no | center for a card built around an icon or a portrait |
+| `external` | `boolean` | `false` | no | with href, opens a new tab and says so to screen readers |
 
 ```jsx
 // Lesson card, the whole card is a link
@@ -511,6 +513,7 @@ A framed table with mono headers and dashed rows. It can highlight the reader's 
 | `columns` | `{ key: string; label: ReactNode; align?: "start" \| "end"; mono?: boolean; rowHeader?: boolean }[]` |  | yes | in display order. key reads the cell from row.cells. align "end" for numbers. mono for codes, ranks and numbers, which then never wrap. rowHeader on the one column that names the row |
 | `rows` | `{ id: string; cells: Record<string, ReactNode>; highlight?: boolean }[]` |  | yes | already sorted. id is unique. cells is keyed by column key; a missing key leaves an empty cell. highlight marks the reader's own row and writes "· You" after its name |
 | `note` | `ReactNode` |  | no | a short text at the right of the caption line, such as the number of players |
+| `stacked` | `boolean` | `false` | no | on phones, turns each row into a block with the column labels, for a table of sentences. Without it the table scrolls sideways, better for figures to compare |
 
 ```jsx
 // A ladder, with the reader's own row
@@ -518,6 +521,7 @@ A framed table with mono headers and dashed rows. It can highlight the reader's 
 // Sentences in the cells
 <DataTable
   caption="Support matchups"
+  stacked
   hideCaption
   columns={[
     { key: "champion", label: "Matchup", rowHeader: true },
@@ -550,9 +554,9 @@ A framed table with mono headers and dashed rows. It can highlight the reader's 
 
 - Do: Align numbers to the end and set mono on them.
 - Do: Give the rows in the order you want: the table does not sort.
+- Do: Set stacked when the cells hold sentences; leave it out for figures, which people compare down a column.
 - Do: Keep the caption even when a title is above: hide it with hideCaption.
 - Don't: use it to lay out a page.
-- Don't: put red text in the highlighted row: the contrast is too low on that fill.
 - Don't: add your own scrolling box around it.
 
 Keyboard: Nothing to do while the table fits. When it is wider than its frame, the frame becomes a tab stop and the arrow keys scroll it.
@@ -600,6 +604,7 @@ A modal window, or a panel docked to the right edge. It takes the focus, keeps i
 | `placement` | `"center" \| "side"` | `center` | no | a centred window up to 640 pixels wide, or a full-height panel of 360 pixels on the right |
 | `closeLabel` | `string` | `Close` | no | the name of the close button, to translate |
 | `eyebrow` | `string` |  | no | short category above the title |
+| `size` | `"md" \| "lg"` | `md` | no | width of a centred window: 640 or 960 pixels at most. lg is for two columns side by side |
 
 ```jsx
 // Window with actions
@@ -699,6 +704,7 @@ The mistake template of the role guides: a title, then Symptom, Cause and Fix in
 | `num` | `string` |  | no | shown as given, such as 01; decorative |
 | `headingLevel` | `2 \| 3 \| 4` | `3` | no | the rank of the title in the page; the look does not change |
 | `labels` | `{ symptom?: string; cause?: string; fix?: string }` | `{ symptom: "Symptom", cause: "Cause", fix: "Fix" }` | no | to translate or reword the three labels; a missing one keeps its default |
+| `alignRows` | `boolean` | `false` | no | for cards side by side in a grid: their symptoms, causes and fixes start on the same lines. The card must be a direct child of the grid |
 
 ```jsx
 // Numbered mistake
@@ -820,6 +826,7 @@ A square button that shows one icon. Its label is required and read by screen re
 | `href` | `string` |  | no | renders a link instead of a button |
 | `type` | `"button" \| "submit" \| "reset"` | `button` | no | ignored with href |
 | `onClick` | `(e: MouseEvent) => void` |  | no |  |
+| `expanded` | `boolean` |  | no | for a button that opens something in the page, such as the menu of a phone: true while it is open. Not with href |
 
 ```jsx
 // Close

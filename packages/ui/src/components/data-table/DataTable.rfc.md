@@ -57,3 +57,6 @@ table scrolls on phones instead of turning into cards, so it stays a table for
 screen readers; text columns keep at least 128 pixels; row headers use `type/h3`
 (22 pixels) for the 16 pixel serif of the site, which no text style holds;
 figures use `type/meta` (11 pixels) for the 13 of the site.
+
+Added when the site adopted the library (2026-12-15): `stacked`. The page had to keep
+its own markup without it.

@@ -7,9 +7,17 @@ export interface IconButtonProps {
   href?: string;
   type?: "button" | "submit" | "reset";
   onClick?: (e: React.MouseEvent) => void;
+  expanded?: boolean;
 }
 
-export function IconButton({ icon, label, href, type = "button", onClick }: IconButtonProps) {
+export function IconButton({
+  icon,
+  label,
+  href,
+  type = "button",
+  onClick,
+  expanded,
+}: IconButtonProps) {
   if (href !== undefined) {
     return (
       <a className="ll-icon-button" href={href} aria-label={label} onClick={onClick}>
@@ -18,7 +26,13 @@ export function IconButton({ icon, label, href, type = "button", onClick }: Icon
     );
   }
   return (
-    <button className="ll-icon-button" type={type} aria-label={label} onClick={onClick}>
+    <button
+      className="ll-icon-button"
+      type={type}
+      aria-label={label}
+      aria-expanded={expanded}
+      onClick={onClick}
+    >
       <Icon name={icon} />
     </button>
   );

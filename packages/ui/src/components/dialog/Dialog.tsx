@@ -9,6 +9,7 @@ export interface DialogProps {
   children: React.ReactNode;
   footer?: React.ReactNode;
   placement?: "center" | "side";
+  size?: "md" | "lg";
   closeLabel?: string;
   eyebrow?: string;
 }
@@ -33,6 +34,7 @@ function DialogWindow({
   children,
   footer,
   placement = "center",
+  size = "md",
   closeLabel = "Close",
   eyebrow,
 }: Omit<DialogProps, "open">) {
@@ -79,7 +81,7 @@ function DialogWindow({
     <dialog
       ref={dialogRef}
       open
-      className={`ll-dialog ll-dialog--${placement}`}
+      className={`ll-dialog ll-dialog--${placement}${size === "lg" ? " ll-dialog--lg" : ""}`}
       aria-labelledby={titleId}
       onCancel={(e) => {
         if (e.target !== e.currentTarget) return;

@@ -138,7 +138,7 @@ They use the bare component name: write `LL.Button` in a page without a build st
 | [BarChart](#barchart) | One value for each of two to eight categories, to compare their size: KDA per role, games per day of the week. For a value over time use LineChart, for a ranking with long names use RankedList. | draft |
 | [DataTable](#datatable) | Rows that share the same columns, to compare or look up: a ladder, matchups, match history. For one name and one text per row use DescriptionList, for a ranking with bars use RankedList. | stable |
 | [DescriptionList](#descriptionlist) | Pairs of a name and its text: a rune page, a build path, glossary entries. For several values per line use DataTable, for one key figure use Stat. | stable |
-| [ErrorCard](#errorcard) | A common mistake taught in three steps: what it looks like, why it happens, how to fix it. It is lesson content. For a message about a problem in the product use Notice. | draft |
+| [ErrorCard](#errorcard) | A common mistake taught in three steps: what it looks like, why it happens, how to fix it. It is lesson content. For a message about a problem in the product use Notice. | stable |
 | [Icon](#icon) | A small line drawing next to a word, in the colour of that word. For a button that shows only an icon, use IconButton. | draft |
 | [LineChart](#linechart) | One value that changes over time: LP over a season, win rate per patch. For separate categories use BarChart, for the latest figure alone use Stat. | draft |
 | [MetaStrip](#metastrip) | The row of short facts at the foot of a hero: difficulty, read time, patch. | stable |

@@ -1,0 +1,55 @@
+/* Breadcrumb: a wrapping row of mono links. The chevron belongs to the item it
+   follows, so a wrapped line never starts with a separator. */
+.ll-breadcrumb {
+  min-width: 0;
+  font-family: var(--ll-type-meta-family);
+  font-size: var(--ll-type-meta-size);
+  font-weight: var(--ll-type-meta-weight);
+  font-style: var(--ll-type-meta-style);
+  line-height: var(--ll-type-meta-line-height);
+  letter-spacing: var(--ll-type-meta-tracking);
+  text-transform: var(--ll-type-meta-case);
+  color: var(--ll-fg-mute);
+}
+.ll-breadcrumb-list {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--ll-s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ll-breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ll-s-1);
+  min-width: 0;
+  min-height: var(--ll-s-3);
+  margin: 0;
+  padding: 0;
+}
+.ll-breadcrumb-link,
+.ll-breadcrumb-text,
+.ll-breadcrumb-current {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ll-breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ll-s-3);
+  color: inherit;
+  text-decoration: none;
+  border-radius: 0;
+}
+.ll-breadcrumb-link:hover {
+  color: var(--ll-accent);
+}
+.ll-breadcrumb-link:focus-visible {
+  outline: 2px solid var(--ll-accent);
+  outline-offset: 3px;
+}
+.ll-breadcrumb-current {
+  color: var(--ll-fg);
+}

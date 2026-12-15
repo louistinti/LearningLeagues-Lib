@@ -1,0 +1,45 @@
+{
+  "status": "draft",
+  "exported": false,
+  "component": "Menu",
+  "rfc": "Menu.rfc.md",
+  "variants": ["start", "end"],
+  "props": {
+    "label": {
+      "type": "string",
+      "note": "name of the button and of the list; it must contain the words trigger shows, such as Language: EN"
+    },
+    "trigger": {
+      "type": "ReactNode",
+      "default": "label",
+      "optional": true,
+      "note": "what the button shows before its chevron: text, or text with an Icon"
+    },
+    "items": {
+      "type": "({ label: ReactNode; href: string; current?: boolean; hint?: string } | { label: ReactNode; value: string; hint?: string })[]",
+      "note": "items with href are links, items with value are a choice; current marks the page you are on, hint is a short mono prefix such as a language code"
+    },
+    "value": {
+      "type": "string",
+      "optional": true,
+      "note": "the checked value of a choice; left out, the menu remembers the last one chosen"
+    },
+    "onSelect": {
+      "type": "(value: string) => void",
+      "optional": true,
+      "note": "called with the value of the chosen item; links do not call it"
+    },
+    "align": {
+      "type": "\"start\" | \"end\"",
+      "default": "start",
+      "optional": true,
+      "note": "side of the button the list lines up with; it shifts by itself to stay in the window"
+    }
+  },
+  "a11y": {
+    "status": "pending",
+    "semanticStructure": "A button with aria-haspopup menu and aria-expanded. The open list is a menu named by label, with menuitem links or menuitemradio buttons. The current link carries aria-current page, and the button then carries aria-current true. The list is in the page only while it is open.",
+    "keyboard": "Enter, Space and Down open the menu on its first item, Up on its last; a choice opens on the checked item. Up and Down wrap, Home and End jump, a letter goes to the next item that starts with it. Enter and Space choose. Escape closes and returns to the button. Tab closes and moves on from the button.",
+    "decisions": "A press outside closes the menu. The checked item has a check mark and the current link a bar, so neither depends on colour. Items are over 37 pixels high."
+  }
+}

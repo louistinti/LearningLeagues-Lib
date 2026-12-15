@@ -717,7 +717,7 @@
     {
       "name": "DescriptionList",
       "category": "data-display",
-      "status": "draft",
+      "status": "stable",
       "description": "Rows of a term and its description, separated by dashed lines. Spec has a narrow mono term for settings, glossary a wide serif term for definitions. The two stack on phones.",
       "useWhen": "Pairs of a name and its text: a rune page, a build path, glossary entries. For several values per line use DataTable, for one key figure use Stat.",
       "renders": [],

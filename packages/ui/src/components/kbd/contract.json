@@ -1,6 +1,6 @@
 {
   "status": "stable",
-  "exported": false,
+  "exported": true,
   "component": "Kbd",
   "rfc": "Kbd.rfc.md",
   "designSource": "code",

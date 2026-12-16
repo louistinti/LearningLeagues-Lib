@@ -1,6 +1,6 @@
 {
   "status": "stable",
-  "exported": false,
+  "exported": true,
   "component": "Tabs",
   "rfc": "Tabs.rfc.md",
   "designSource": "code",

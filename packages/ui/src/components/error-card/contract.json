@@ -1,6 +1,6 @@
 {
   "status": "stable",
-  "exported": false,
+  "exported": true,
   "component": "ErrorCard",
   "rfc": "ErrorCard.rfc.md",
   "designSource": "code",

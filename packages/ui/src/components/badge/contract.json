@@ -1,6 +1,6 @@
 {
   "status": "stable",
-  "exported": false,
+  "exported": true,
   "component": "Badge",
   "rfc": "Badge.rfc.md",
   "designSource": "code",

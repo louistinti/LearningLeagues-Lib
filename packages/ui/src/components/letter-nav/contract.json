@@ -1,6 +1,6 @@
 {
   "status": "stable",
-  "exported": false,
+  "exported": true,
   "component": "LetterNav",
   "rfc": "LetterNav.rfc.md",
   "designSource": "code",

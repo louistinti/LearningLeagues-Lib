@@ -1,6 +1,6 @@
 {
   "status": "stable",
-  "exported": false,
+  "exported": true,
   "component": "Icon",
   "rfc": "Icon.rfc.md",
   "designSource": "code",

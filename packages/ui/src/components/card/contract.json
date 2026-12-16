@@ -1,6 +1,6 @@
 {
   "status": "stable",
-  "exported": false,
+  "exported": true,
   "component": "Card",
   "rfc": "Card.rfc.md",
   "designSource": "code",

@@ -1,6 +1,6 @@
 {
   "status": "stable",
-  "exported": false,
+  "exported": true,
   "component": "Gloss",
   "rfc": "Gloss.rfc.md",
   "designSource": "code",

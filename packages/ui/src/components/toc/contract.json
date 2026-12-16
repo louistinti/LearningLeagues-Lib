@@ -1,6 +1,6 @@
 {
   "status": "stable",
-  "exported": false,
+  "exported": true,
   "component": "Toc",
   "rfc": "Toc.rfc.md",
   "designSource": "code",

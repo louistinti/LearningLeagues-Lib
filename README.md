@@ -26,7 +26,7 @@ stylesheet (130 tokens — colours, spacing, layout (one viewport breakpoint inc
 `type/*` text styles), the conformity CI job blocks on 11 executable gates
 (including the accessibility engine, the docs-site structural audit and the
 real-browser smoke of every docs page), 36 components are implemented:
-26 are `stable` (four of them, Button, Callout, Eyebrow and Sigil, also exported),
+26 are `stable` and exported (a product may depend on them),
 the other 10 are `draft` until a product page uses them. The documentation site is generated from the component
 contracts. A component's rules are either authored first on a Figma page
 `Docs / <Component>` and imported once at RFC time, or arbitrated in session

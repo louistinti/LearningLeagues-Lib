@@ -994,7 +994,7 @@ The row of small mono facts at the foot of a hero: a dashed top rule, then a wra
 | --- | --- | --- | --- | --- |
 | `items` | `ReadonlyArray<{ label: ReactNode; value?: ReactNode }>` |  | yes | the facts, in reading order, one <li> each. label is the key, rendered by the library's Eyebrow; value is optional inline content after it: omitted (or null) for a key alone, then no space and no value span. Product content, passed through untouched. Empty → the component renders nothing. `label`, not `key`: key is reserved by React |
 | `tone` | `"dim" \| "accent"` | `dim` | no | the key colour for the whole strip, forwarded to every key's Eyebrow as its own tone: fg/dim by default, or accent/default, which follows the accent axis. One tone per strip |
-| `valueTone` | `"mute" \| "accent"` | `mute` | no | the value colour for the whole strip: fg/mute by default: the value span carries no modifier and inherits the strip's colour: or accent/default, which follows the accent axis (the value span adds ll-meta-strip-value--accent). Independent of tone (the keys'). The name is proposed by the implementing session, for the design lead's confirmation at PR. No other prop: no children, size, as, separator, rating, className or layout prop |
+| `valueTone` | `"mute" \| "accent"` | `mute` | no | the value colour for the whole strip: fg/mute by default: the value span carries no modifier and inherits the strip's colour: or accent/default, which follows the accent axis (the value span adds ll-meta-strip-value--accent). Independent of tone (the keys'). No other prop: no children, size, as, separator, rating, className or layout prop |
 
 ```jsx
 // Accent keys

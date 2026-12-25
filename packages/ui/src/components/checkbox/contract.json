@@ -1,6 +1,6 @@
 {
   "status": "stable",
-  "exported": false,
+  "exported": true,
   "component": "Checkbox",
   "rfc": "Checkbox.rfc.md",
   "designSource": "code",

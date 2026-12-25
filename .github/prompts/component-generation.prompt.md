@@ -21,7 +21,8 @@ Read, in this order, before writing anything:
 3. `process/LEARNINGS.md`
 4. `process/ORCHESTRATION.md` — re-consult at each trigger event below
 5. `process/PLAYBOOK.md`
-6. `packages/ui/src/STATE-MANIFEST.md`
+6. `packages/ui/src/STATE-MANIFEST.md`: the component's row only
+   (command in `AGENTS.md`, documentation map)
 7. The RFC itself, in full — §3 API and §4 Accessibility are the contract
    you implement; §7 Arbitration log is decisions already made, not open.
 

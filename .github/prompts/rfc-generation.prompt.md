@@ -32,7 +32,8 @@ Read, in this order, before writing anything:
 3. `process/LEARNINGS.md`
 4. `process/ORCHESTRATION.md` — re-consult at each trigger event below
 5. `process/PLAYBOOK.md`
-6. `packages/ui/src/STATE-MANIFEST.md`
+6. `packages/ui/src/STATE-MANIFEST.md`: the component's row only
+   (command in `AGENTS.md`, documentation map)
 
 ## Step 1 — Claim ownership (BLOCKING)
 

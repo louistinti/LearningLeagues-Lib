@@ -28,6 +28,22 @@ everything else.
 | 6     | `packages/ui/src/STATE-MANIFEST.md`                                                           | Current state: every component's status, owner, open work.  |
 | 7     | The touched component's own RFC and machine contract (`.rfc.md`, `contract.json`, `.meta.ts`) | Per-component truth.                                        |
 
+Read the state manifest by row, never in full (87 KB, one long row per
+component). Its four usage rules are restated below; the row holds the status,
+owner, notes and conflicts of a component. With the Grep tool, set
+`output_mode` to `content`; in a shell:
+
+```sh
+grep -E '^\| (Component|<kebab-name>) ' packages/ui/src/STATE-MANIFEST.md
+```
+
+Not reading material, unless the task names them: `docs/components/`, `dist/`
+and `docs/assets/` (generated, 1.8 MB), `process/archives/`, `pnpm-lock.yaml`,
+and the folders of components you do not touch.
+
+A change that moves or renames a file named in this map updates the map in the
+same commit.
+
 `README.md` is the entry point that routes here; its Status paragraph is a
 summary, never a source. The two generation prompts in `.github/prompts/` repeat this
 order — a divergence between them and this table is a defect.
